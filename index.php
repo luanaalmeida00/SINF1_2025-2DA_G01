@@ -203,19 +203,6 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
   <!-- Função que actualiza o contador a cada segundo até à data do festival -->
-  <script>
-    function atualizarContagem() {
-      const diff = new Date('2026-05-03T22:00:00').getTime() - Date.now();
-      const pad = n => String(Math.max(0, n)).padStart(2, '0');
-      if (diff <= 0) { ['cd-dias','cd-horas','cd-minutos','cd-segundos'].forEach(id => document.getElementById(id).textContent = '00'); return; }
-      document.getElementById('cd-dias').textContent     = pad(Math.floor(diff / 86400000));
-      document.getElementById('cd-horas').textContent    = pad(Math.floor((diff % 86400000) / 3600000));
-      document.getElementById('cd-minutos').textContent  = pad(Math.floor((diff % 3600000) / 60000));
-      document.getElementById('cd-segundos').textContent = pad(Math.floor((diff % 60000) / 1000));
-    }
-    atualizarContagem();
-    setInterval(atualizarContagem, 1000);
-  </script>
-
+  <script src="js/countdown.js"></script>
 </body>
 </html>
