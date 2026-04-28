@@ -1,0 +1,118 @@
+body {
+  background: #111;
+  color: #f0f0f0;
+  font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+.navbar { background: #000 !important; border-bottom: 2px solid #6a0dad; }
+.navbar-brand { color: #6a0dad !important; font-weight: bold; font-size: 1.2rem; }
+.nav-link { color: #ccc !important; }
+.nav-link:hover { color: #6a0dad !important; }
+.btn-nav {
+  border: 1px solid #6a0dad; color: #6a0dad;
+  padding: 0.3rem 0.9rem; border-radius: 4px;
+  text-decoration: none; font-size: 0.85rem;
+}
+.btn-nav:hover { background: #6a0dad; color: #fff; }
+
+/* HERO */
+.hero { background: #000; border-bottom: 1px solid #333; padding: 80px 0 50px; }
+.hero h1 { font-size: 3rem; font-weight: bold; }
+.hero h1 span { color: #6a0dad; }
+.hero p { color: #aaa; font-size: 0.95rem; }
+.btn-roxo {
+  background: #6a0dad; color: #fff;
+  padding: 0.6rem 1.6rem; border-radius: 4px;
+  text-decoration: none; font-weight: bold;
+  display: inline-block;
+}
+.btn-roxo:hover { background: #7b1fcf; color: #fff; }
+.btn-outline-r {
+  border: 1px solid #6a0dad; color: #6a0dad;
+  padding: 0.6rem 1.6rem; border-radius: 4px;
+  text-decoration: none; font-weight: bold;
+  display: inline-block;
+}
+.btn-outline-r:hover { background: #6a0dad; color: #fff; }
+
+/* COUNTDOWN */
+.countdown {
+  background: #1a1a1a;
+  border-top: 1px solid #333; border-bottom: 1px solid #333;
+  padding: 1.5rem 0; text-align: center;
+}
+.countdown small { color: #888; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.cd-num { font-size: 2.2rem; font-weight: bold; color: #6a0dad; line-height: 1; }
+.cd-lbl { font-size: 0.65rem; color: #666; text-transform: uppercase; }
+.cd-sep { font-size: 2rem; color: #444; margin: 0 0.25rem; }
+
+/* SECÇÕES */
+section { padding: 3rem 0; }
+section h2 { font-size: 1.5rem; font-weight: bold; border-left: 4px solid #6a0dad; padding-left: 0.75rem; margin-bottom: 1.5rem; }
+.ver-todos { font-size: 0.8rem; color: #6a0dad; text-decoration: none; }
+.ver-todos:hover { color: #7b1fcf; }
+
+/* CARDS EVENTO */
+.evento-card {
+  background: #1a1a1a; border: 1px solid #2a2a2a;
+  border-radius: 6px; padding: 1rem;
+  text-decoration: none; color: #f0f0f0;
+  display: block; height: 100%; transition: border-color 0.2s;
+}
+.evento-card:hover { border-color: #6a0dad; color: #f0f0f0; }
+.evento-tipo {
+  font-size: 0.65rem; font-weight: bold; text-transform: uppercase;
+  letter-spacing: 0.1em; padding: 0.2rem 0.5rem; border-radius: 3px;
+  display: inline-block; margin-bottom: 0.5rem;
+}
+.tipo-concerto  { background: #6a0dad; color: #fff; }
+.tipo-ceremonia { background: #555; color: #fff; }
+.tipo-cultural  { background: #333; color: #ccc; }
+.evento-data { font-size: 0.75rem; color: #6a0dad; margin-bottom: 0.25rem; }
+.evento-nome { font-weight: bold; font-size: 0.95rem; margin-bottom: 0.25rem; }
+.evento-local { font-size: 0.75rem; color: #888; }
+.evento-rating { font-size: 0.75rem; color: #6a0dad; border-top: 1px solid #2a2a2a; margin-top: 0.6rem; padding-top: 0.5rem; }
+
+/* ARTISTAS */
+.artista-item {
+  background: #1a1a1a; border: 1px solid #2a2a2a;
+  border-radius: 6px; padding: 0.75rem 1rem;
+  display: flex; align-items: center; gap: 0.75rem;
+  text-decoration: none; color: #f0f0f0; transition: border-color 0.2s;
+}
+.artista-item:hover { border-color: #6a0dad; color: #f0f0f0; }
+.artista-sigla {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: #6a0dad; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: bold; font-size: 0.8rem; flex-shrink: 0;
+}
+.artista-nome { font-weight: bold; font-size: 0.9rem; }
+.artista-genero { font-size: 0.72rem; color: #888; }
+.artista-flag { margin-left: auto; }
+
+/* BARRACAS */
+.barraca-card {
+  border-radius: 6px; overflow: hidden;
+  text-decoration: none; color: #f0f0f0;
+  display: block; transition: opacity 0.2s;
+}
+.barraca-card:hover { opacity: 0.85; }
+.barraca-topo { height: 70px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.3rem; }
+.barraca-info { background: #1a1a1a; border: 1px solid #2a2a2a; border-top: none; padding: 0.5rem 0.75rem; }
+.barraca-fac { font-size: 0.72rem; color: #888; }
+.barraca-hora { font-size: 0.7rem; color: #6a0dad; }
+
+/* CTA */
+.cta { background: #1a1a1a; border-top: 1px solid #333; border-bottom: 1px solid #333; padding: 3rem 0; text-align: center; }
+.cta h2 { border: none; padding: 0; font-size: 1.8rem; }
+.cta h2 span { color: #6a0dad; }
+.cta p { color: #888; font-size: 0.9rem; max-width: 400px; margin: 0.75rem auto 1.5rem; }
+
+/* FOOTER */
+footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem; }
+.footer-titulo { font-weight: bold; color: #6a0dad; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 0.6rem; }
+.footer-link { display: block; font-size: 0.82rem; color: #888; text-decoration: none; margin-bottom: 0.3rem; }
+.footer-link:hover { color: #6a0dad; }
+.footer-copy { font-size: 0.75rem; color: #444; }
