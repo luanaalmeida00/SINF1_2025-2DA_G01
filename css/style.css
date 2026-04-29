@@ -116,3 +116,19 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
 .footer-link { display: block; font-size: 0.82rem; color: #888; text-decoration: none; margin-bottom: 0.3rem; }
 .footer-link:hover { color: #6a0dad; }
 .footer-copy { font-size: 0.75rem; color: #444; }
+
+/* AVATAR GRANDE NA PÁGINA DE DETALHE DO ARTISTA */
+.artista-avatar-grande {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #6a0dad;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 2rem;
+  margin: 0 auto;
+  border: 3px solid #2a2a2a;
+}
