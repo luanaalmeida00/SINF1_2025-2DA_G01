@@ -1,7 +1,7 @@
 <?php
 /* Dados de ligação à base de dados */
 $host     = 'localhost';
-$dbname   = 'queima_fitas';
+$dbname   = 'queima_das_fitas';
 $username = 'root';
 $password = '';
 
