@@ -1,3 +1,16 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Queima das Fitas do Porto 2026</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
 <!-- Incluir o cabeçalho a partir do ficheiro separado -->
 <?php include 'includes/header.php'; ?>
   <!-- Secção principal (hero) com o título do festival, botões e imagem -->
@@ -5,7 +18,7 @@
     <div class="container">
       <div class="row align-items-center">
         <!-- Coluna da esquerda: texto, botões e estatísticas -->
-        <div class="col-lg-7">
+        <div class="col-lg-7" style="width: 50.33333333%;">
           <p style="color:#6a0dad;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.15em">Porto · 3 a 9 de Maio de 2026</p>
           <h1>QUEIMA DAS<br><span>FITAS</span> 2026</h1>
           <p class="mt-3 mb-4">O maior festival académico do norte de Portugal.<br>7 dias de cerimónias, concertos e atividades culturais.</p>
@@ -24,7 +37,7 @@
         </div>
         <!-- Coluna da direita: imagem do festival (escondida no telemóvel) -->
         <div class="col-lg-5 d-none d-lg-block">
-          <img src="images/queima.jpg" alt="Queima das Fitas" style="width:100%;border-radius:8px;object-fit:cover;max-height:380px;">
+          <img src="images/queima.jpg" alt="Queima das Fitas" style="width:120%;border-radius:8px;object-fit:cover;max-height:380px;">
         </div>
       </div>
     </div>
@@ -140,3 +153,10 @@
   </div>
   <!-- Incluir o rodapé a partir do ficheiro separado -->
   <?php include 'includes/footer.php'; ?>
+
+  <!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/countdown.js"></script>
+
+</body>
+</html>
