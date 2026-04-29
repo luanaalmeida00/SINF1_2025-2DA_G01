@@ -1,44 +1,24 @@
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Queima das Fitas do Porto 2026</title>
-  <!-- Importação do Bootstrap para o layout e componentes -->
+
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Ícones do Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
-  <!-- CSS personalizado do projeto -->
   <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
-
-  <!-- Barra de navegação fixa no topo com links para as páginas principais -->
-  <nav class="navbar navbar-expand-lg sticky-top">
-    <div class="container">
-      <a class="navbar-brand" href="index.php">QUEIMA DAS FITAS</a>
-      <!-- Botão hamburger que aparece em ecrãs pequenos (telemóvel) -->
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
-        <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
-      </button>
-      <!-- Menu de navegação com os links e botão de login -->
-      <div class="collapse navbar-collapse" id="nav">
-        <ul class="navbar-nav ms-auto align-items-center gap-3">
-          <li class="nav-item"><a class="nav-link" href="eventos.php">Eventos</a></li>
-          <li class="nav-item"><a class="nav-link" href="artistas.php">Artistas</a></li>
-          <li class="nav-item"><a class="nav-link" href="barracas.php">Barracas</a></li>
-          <li class="nav-item"><a href="login.php" class="btn-nav">Login</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
+<!-- Incluir o cabeçalho a partir do ficheiro separado -->
+<?php include 'includes/header.php'; ?>
   <!-- Secção principal (hero) com o título do festival, botões e imagem -->
   <section class="hero">
     <div class="container">
       <div class="row align-items-center">
         <!-- Coluna da esquerda: texto, botões e estatísticas -->
-        <div class="col-lg-7">
+        <div class="col-lg-7" style="width: 50.33333333%;">
           <p style="color:#6a0dad;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.15em">Porto · 3 a 9 de Maio de 2026</p>
           <h1>QUEIMA DAS<br><span>FITAS</span> 2026</h1>
           <p class="mt-3 mb-4">O maior festival académico do norte de Portugal.<br>7 dias de cerimónias, concertos e atividades culturais.</p>
@@ -57,7 +37,7 @@
         </div>
         <!-- Coluna da direita: imagem do festival (escondida no telemóvel) -->
         <div class="col-lg-5 d-none d-lg-block">
-          <img src="images/queima.jpg" alt="Queima das Fitas" style="width:100%;border-radius:8px;object-fit:cover;max-height:380px;">
+          <img src="images/queima.jpg" alt="Queima das Fitas" style="width:120%;border-radius:8px;object-fit:cover;max-height:380px;">
         </div>
       </div>
     </div>
@@ -171,51 +151,12 @@
       </div>
     </div>
   </div>
+  <!-- Incluir o rodapé a partir do ficheiro separado -->
+  <?php include 'includes/footer.php'; ?>
 
-  <!-- Rodapé com links úteis e informação do projeto -->
-  <footer>
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-4">
-          <div style="font-weight:bold;color:#6a0dad;font-size:1.1rem;margin-bottom:0.4rem">QUEIMA DAS FITAS</div>
-          <p style="font-size:0.8rem;color:#555;line-height:1.7">Festival académico da Universidade do Porto.<br>3 a 9 de Maio de 2026 · Porto</p>
-        </div>
-        <div class="col-6 col-lg-2">
-          <div class="footer-titulo">Festival</div>
-          <a href="eventos.php"  class="footer-link">Eventos</a>
-          <a href="artistas.php" class="footer-link">Artistas</a>
-          <a href="barracas.php" class="footer-link">Barracas</a>
-        </div>
-        <div class="col-6 col-lg-2">
-          <div class="footer-titulo">Conta</div>
-          <a href="login.php"    class="footer-link">Login</a>
-          <a href="register.php" class="footer-link">Registar</a>
-          <a href="agenda.php"   class="footer-link">Minha Agenda</a>
-          <a href="perfil.php"   class="footer-link">Perfil</a>
-        </div>
-      </div>
-      <hr style="border-color:#222;margin:1.5rem 0 1rem">
-      <span class="footer-copy">© 2026 Queima das Fitas do Porto · Projeto SINF1</span>
-    </div>
-  </footer>
-
-  <!-- Bootstrap JS necessário para o menu hamburger funcionar -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-  <!-- Função que actualiza o contador a cada segundo até à data do festival -->
-  <script>
-    function atualizarContagem() {
-      const diff = new Date('2026-05-03T22:00:00').getTime() - Date.now();
-      const pad = n => String(Math.max(0, n)).padStart(2, '0');
-      if (diff <= 0) { ['cd-dias','cd-horas','cd-minutos','cd-segundos'].forEach(id => document.getElementById(id).textContent = '00'); return; }
-      document.getElementById('cd-dias').textContent     = pad(Math.floor(diff / 86400000));
-      document.getElementById('cd-horas').textContent    = pad(Math.floor((diff % 86400000) / 3600000));
-      document.getElementById('cd-minutos').textContent  = pad(Math.floor((diff % 3600000) / 60000));
-      document.getElementById('cd-segundos').textContent = pad(Math.floor((diff % 60000) / 1000));
-    }
-    atualizarContagem();
-    setInterval(atualizarContagem, 1000);
-  </script>
+  <!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/countdown.js"></script>
 
 </body>
 </html>
