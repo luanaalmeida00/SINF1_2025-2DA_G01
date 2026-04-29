@@ -58,7 +58,11 @@ foreach ($palavras as $p) {
 
       <!-- Avatar com as iniciais do artista -->
       <div class="col-md-3 text-center">
-        <div class="artista-avatar-grande"><?= htmlspecialchars($iniciais) ?></div>
+        <?php if (!empty($artista['image'])): ?>
+          <img src="../<?= $artista['image'] ?>" class="artista-avatar-grande-img">
+        <?php else: ?>
+          <div class="artista-avatar-grande"><?= htmlspecialchars($iniciais) ?></div>
+        <?php endif; ?> 
       </div>
 
       <!-- Nome, género, país e biografia -->
