@@ -56,7 +56,7 @@ foreach ($palavras as $p) {
   <div class="container">
     <div class="row align-items-center g-4">
 
-      <!-- Avatar com as iniciais do artista -->
+      <!-- Avatar com a imagem do artista -->
       <div class="col-md-3 text-center">
         <?php if (!empty($artista['image'])): ?>
           <img src="../<?= $artista['image'] ?>" class="artista-avatar-grande-img">
