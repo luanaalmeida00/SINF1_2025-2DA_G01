@@ -139,3 +139,31 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
   border-radius: 50%;
   object-fit: cover;
 }
+
+/* FORMULÁRIOS */
+.form-card {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  padding: 2rem;
+}
+
+.form-label {
+  color: #ccc;
+  font-size: 0.85rem;
+}
+
+.form-dark {
+  background: #111;
+  border: 1px solid #333;
+  color: #f0f0f0;
+  border-radius: 4px;
+}
+
+.form-dark::placeholder { color: #555; }
+.form-dark:focus {
+  background: #111;
+  border-color: #6a0dad;
+  color: #f0f0f0;
+  box-shadow: 0 0 0 2px rgba(106,13,173,0.25);
+}
