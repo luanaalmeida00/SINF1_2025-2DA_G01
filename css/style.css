@@ -560,4 +560,196 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
   cursor: pointer; font-size: 0.88rem;
 }
 .btn-danger:hover { background: #c0303b; }
+ /* =============================================
+   PERSONAL AGENDA
+   ============================================= */
+ 
+/* Filter tabs */
+.agenda-tabs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.agenda-tab {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  color: #888;
+  border-radius: 6px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.agenda-tab:hover { border-color: #6a0dad; color: #ccc; }
+.agenda-tab.active { background: #6a0dad; border-color: #6a0dad; color: #fff; }
+.agenda-tab-count {
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 0.05rem 0.45rem;
+  font-size: 0.72rem;
+  font-weight: bold;
+}
+.agenda-tab.active .agenda-tab-count { background: rgba(255,255,255,0.25); }
+ 
+/* Day group */
+.agenda-day-group { margin-bottom: 2rem; }
+.agenda-day-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #222;
+}
+.agenda-day-date { font-weight: bold; font-size: 0.9rem; color: #ccc; }
+.agenda-day-tag {
+  font-size: 0.65rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+}
+.agenda-day-tag.hoje   { background: rgba(106,13,173,0.25); color: #9b4dca; }
+.agenda-day-tag.amanha { background: rgba(233,196,106,0.15); color: #E9C46A; }
+.agenda-day-tag.passado{ background: #222; color: #555; }
+ 
+/* Agenda card */
+.agenda-card {
+  display: flex;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+  transition: border-color 0.2s;
+}
+.agenda-card:hover { border-color: #3a3a3a; }
+.agenda-card-done { opacity: 0.75; }
+.agenda-card-done:hover { opacity: 1; }
+ 
+.agenda-card-accent { width: 4px; flex-shrink: 0; }
+ 
+.agenda-card-body { flex: 1; padding: 1rem 1.1rem; }
+ 
+.agenda-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+ 
+.agenda-card-title {
+  font-weight: bold;
+  font-size: 0.95rem;
+  margin: 0.35rem 0 0.3rem;
+  color: #f0f0f0;
+}
+ 
+.agenda-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  color: #888;
+}
+.agenda-card-meta i { color: #6a0dad; }
+ 
+.agenda-card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+ 
+.agenda-card-actions { display: flex; gap: 0.3rem; }
+ 
+/* Status badges */
+.agenda-status-badge {
+  font-size: 0.65rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.status-proximo  { background: rgba(106,13,173,0.2);  color: #9b4dca; }
+.status-concluido{ background: #222; color: #555; }
+.status-avaliar  { background: rgba(233,196,106,0.15); color: #E9C46A; }
+ 
+/* Upcoming alert bar */
+.agenda-card-alert {
+  margin-top: 0.75rem;
+  padding: 0.45rem 0.75rem;
+  background: rgba(106,13,173,0.12);
+  border: 1px solid rgba(106,13,173,0.25);
+  border-radius: 5px;
+  font-size: 0.75rem;
+  color: #9b4dca;
+}
+.agenda-card-alert i { color: #9b4dca; }
+ 
+/* Rating widget (for unrated past events) */
+.agenda-rating-widget {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid #222;
+  flex-wrap: wrap;
+}
+.agenda-rating-label { font-size: 0.75rem; color: #888; }
+.star-rating { display: flex; gap: 0.2rem; }
+.star-btn {
+  font-size: 1.1rem;
+  color: #444;
+  cursor: pointer;
+  transition: color 0.1s;
+}
+.bi-star-fill.star-btn { color: #E9C46A; }
+.agenda-rating-submit {
+  background: #6a0dad;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.25rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.agenda-rating-submit:hover { background: #7b1fcf; }
+ 
+/* Rating already done */
+.agenda-rating-done {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid #222;
+  font-size: 0.8rem;
+  color: #E9C46A;
+}
+.agenda-rating-done span { color: #666; font-size: 0.75rem; margin-left: 0.3rem; }
+ 
+/* Empty state */
+.agenda-empty {
+  text-align: center;
+  padding: 4rem 0;
+  color: #444;
+}
+.agenda-empty i { font-size: 3rem; display: block; margin-bottom: 1rem; }
+.agenda-empty p { font-size: 0.9rem; margin-bottom: 1.5rem; }
+ 
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-4px); }
+  75%       { transform: translateX(4px); }
+}
  
