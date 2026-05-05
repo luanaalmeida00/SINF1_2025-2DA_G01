@@ -82,7 +82,7 @@
         </div>
         <p class="manage-card-desc">Cria, edita e remove eventos do festival. Gere cerimónias académicas, concertos e atividades culturais.</p>
         <div class="manage-actions">
-          <a href="manage_events.php" class="btn-roxo w-100 text-center mb-2"><i class="bi bi-grid me-2"></i>Gerir Eventos</a>
+          <a href="http://localhost/SINF/SINF1_queima_das_fitas/pages/admin/manage_events.php" class="btn-roxo w-100 text-center mb-2"><i class="bi bi-grid me-2"></i>Gerir Eventos</a>
           <a href="manage_events.php?action=create" class="btn-outline-r w-100 text-center" style="font-size:0.82rem"><i class="bi bi-plus-lg me-1"></i>Novo Evento</a>
         </div>
         <div class="manage-quick-links">
@@ -106,7 +106,7 @@
         </div>
         <p class="manage-card-desc">Gere os artistas que actuam no festival. Associa artistas a eventos de concerto e edita as suas biografias.</p>
         <div class="manage-actions">
-          <a href="manage_artists.php" class="btn-roxo w-100 text-center mb-2"><i class="bi bi-grid me-2"></i>Gerir Artistas</a>
+          <a href="http://localhost/SINF/SINF1_queima_das_fitas/pages/admin/manage_artists.php" class="btn-roxo w-100 text-center mb-2"><i class="bi bi-grid me-2"></i>Gerir Artistas</a>
           <a href="manage_artists.php?action=create" class="btn-outline-r w-100 text-center" style="font-size:0.82rem"><i class="bi bi-plus-lg me-1"></i>Novo Artista</a>
         </div>
         <div class="manage-quick-links">
@@ -130,7 +130,7 @@
         </div>
         <p class="manage-card-desc">Gere as barracas das faculdades, os seus horários, localizações e informações associadas a cada faculdade.</p>
         <div class="manage-actions">
-          <a href="manage_tents.php" class="btn-roxo w-100 text-center mb-2"><i class="bi bi-grid me-2"></i>Gerir Barracas</a>
+          <a href="http://localhost/SINF/SINF1_queima_das_fitas/pages/admin/manage_tents.php" class="btn-roxo w-100 text-center mb-2"><i class="bi bi-grid me-2"></i>Gerir Barracas</a>
           <a href="manage_tents.php?action=create" class="btn-outline-r w-100 text-center" style="font-size:0.82rem"><i class="bi bi-plus-lg me-1"></i>Nova Barraca</a>
         </div>
         <div class="manage-quick-links">
