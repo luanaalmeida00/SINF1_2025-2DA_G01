@@ -28,7 +28,7 @@
       <h1 class="dash-title"><i class="bi bi-music-note-list me-2" style="color:#E63946"></i>Gerir Artistas</h1>
       <p class="dash-subtitle">Cria, edita e remove artistas associados ao festival.</p>
     </div>
-    <a href="manage_artists.php?action=create" class="btn-roxo"><i class="bi bi-plus-lg me-2"></i>Novo Artista</a>
+    <a href="http://localhost/SINF/SINF1_queima_das_fitas/pages/admin/new_artist.php" class="btn-roxo"><i class="bi bi-plus-lg me-2"></i>Novo Artista</a>
   </div>
  
   <!-- Filters + search -->
