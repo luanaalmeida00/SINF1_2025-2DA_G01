@@ -107,7 +107,7 @@
         <p class="manage-card-desc">Gere os artistas que actuam no festival. Associa artistas a eventos de concerto e edita as suas biografias.</p>
         <div class="manage-actions">
           <a href="http://localhost/SINF/SINF1_queima_das_fitas/pages/admin/manage_artists.php" class="btn-roxo w-100 text-center mb-2"><i class="bi bi-grid me-2"></i>Gerir Artistas</a>
-          <a href="manage_artists.php?action=create" class="btn-outline-r w-100 text-center" style="font-size:0.82rem"><i class="bi bi-plus-lg me-1"></i>Novo Artista</a>
+          <a href="http://localhost/SINF/SINF1_queima_das_fitas/pages/admin/new_artist.php" class="btn-outline-r w-100 text-center" style="font-size:0.82rem"><i class="bi bi-plus-lg me-1"></i>Novo Artista</a>
         </div>
         <div class="manage-quick-links">
           <span class="quick-link-label">Filtrar por:</span>
