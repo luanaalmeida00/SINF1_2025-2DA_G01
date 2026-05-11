@@ -10,9 +10,37 @@
 </head>
 <body>
 
+<?php
+session_start();
+include '../includes/bll_user.php';
+
+/* se ja tiver feito o login, redireciona para a página inicial */
+if (isset($_SESSION['user_id'])) {
+    header("Location: ../index.php");
+    exit;
+}
+
+$erro   = '';
+$sucesso = '';
+
+/* aqui verifica se o formulário foi submetido */
+if (!empty($_POST['name']) && !empty($_POST['email']) && !empty($_POST['password']) && !empty($_POST['password_confirm'])) {
+
+    if ($_POST['password'] !== $_POST['password_confirm']) {
+        $erro = "As passwords não coincidem.";
+
+    } elseif (emailJaExiste($_POST['email'])) {
+        $erro = "Este email já está registado.";
+
+    } else {
+        registarUser($_POST['name'], $_POST['email'], $_POST['password']);
+        $sucesso = "Conta criada com sucesso! Podes fazer login agora.";
+    }
+}
+?>
+
 <?php include '../includes/header.php'; ?>
 
-<!-- Formulário de registo centrado na página -->
 <section>
   <div class="container">
     <div class="row justify-content-center">
@@ -20,63 +48,63 @@
 
         <h2 class="text-center mb-4">Criar Conta</h2>
 
+        <!-- mensagem de erro -->
+        <?php if (!empty($erro)): ?>
+          <div class="alerta-erro mb-3">
+            <i class="bi bi-exclamation-circle me-2"></i><?= $erro ?>
+          </div>
+        <?php endif; ?>
+
+        <!-- mensagem de sucesso -->
+        <?php if (!empty($sucesso)): ?>
+          <div class="alerta-sucesso mb-3">
+            <i class="bi bi-check-circle me-2"></i><?= $sucesso ?>
+          </div>
+        <?php endif; ?>
+
         <div class="form-card">
           <form action="register.php" method="POST">
 
-            <!-- Nome completo -->
             <div class="mb-3">
               <label class="form-label">Nome completo</label>
-              <input type="text" name="name" class="form-control form-dark" placeholder="O teu nome" required>
+              <input type="text" name="name" class="form-control form-dark"
+                     placeholder="O teu nome"
+                     value="<?= htmlspecialchars($_POST['name'] ?? '') ?>"
+                     required>
             </div>
 
-            <!-- Email -->
             <div class="mb-3">
               <label class="form-label">Email</label>
-              <input type="email" name="email" class="form-control form-dark" placeholder="o_teu@email.com" required>
+              <input type="email" name="email" class="form-control form-dark"
+                     placeholder="o_teu@email.com"
+                     value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"
+                     required>
             </div>
 
-            <!-- Faculdade -->
-            <div class="mb-3">
-              <label class="form-label">Faculdade</label>
-              <select name="faculty_id" class="form-control form-dark">
-                <option value="">-- Seleciona a tua faculdade --</option>
-                <option value="1">FEUP – Faculdade de Engenharia</option>
-                <option value="2">FBAUP – Faculdade de Belas Artes</option>
-                <option value="3">FMUP – Faculdade de Medicina</option>
-                <option value="4">FDUP – Faculdade de Direito</option>
-                <option value="5">FLUP – Faculdade de Letras</option>
-                <option value="6">FEP – Faculdade de Economia</option>
-                <option value="7">FCUP – Faculdade de Ciências</option>
-                <option value="8">ISEP – Instituto Superior de Engenharia</option>
-              </select>
-            </div>
-
-            <!-- Password -->
             <div class="mb-3">
               <label class="form-label">Password</label>
-              <input type="password" name="password" class="form-control form-dark" placeholder="••••••••" required>
+              <input type="password" name="password" class="form-control form-dark"
+                     placeholder="••••••••" required>
             </div>
 
-            <!-- Confirmar password -->
             <div class="mb-4">
               <label class="form-label">Confirmar Password</label>
-              <input type="password" name="password_confirm" class="form-control form-dark" placeholder="••••••••" required>
+              <input type="password" name="password_confirm" class="form-control form-dark"
+                     placeholder="••••••••" required>
             </div>
 
-            <!-- Botão de submissão -->
             <button type="submit" class="btn-roxo w-100">
               <i class="bi bi-person-plus me-2"></i>Criar Conta
             </button>
 
           </form>
 
-          <!-- Link para login -->
           <p class="text-center mt-3" style="font-size:0.85rem;color:#888;">
             Já tens conta?
             <a href="login.php" style="color:#6a0dad;">Inicia sessão aqui</a>
           </p>
-
         </div>
+
       </div>
     </div>
   </div>
