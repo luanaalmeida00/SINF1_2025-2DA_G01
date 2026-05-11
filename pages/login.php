@@ -10,9 +10,43 @@
 </head>
 <body>
 
+<?php
+session_start();
+include '../includes/bll_user.php';
+
+/* se ja tiver feito o login, redireciona para a página inicial */
+if (isset($_SESSION['user_id'])) {
+    header("Location: ../index.php");
+    exit;
+}
+
+$erro = '';
+
+/* Verifica se o formulário foi submetido */
+if (!empty($_POST['email']) && !empty($_POST['password'])) {
+    $user = loginUser($_POST['email'], $_POST['password']);
+
+    if ($user) {
+        /* isto guarda os dados do utilizador na sessão */
+        $_SESSION['user_id']   = $user['id'];
+        $_SESSION['user_name'] = $user['name'];
+        $_SESSION['user_role'] = $user['role_id'];
+
+        /* Redireciona consoante o role */
+        if ($user['role_id'] == 1) {
+            header("Location: admin/dashboard.php");
+        } else {
+            header("Location: ../index.php");
+        }
+        exit;
+    } else {
+        $erro = "Email ou password incorretos.";
+    }
+}
+?>
+
 <?php include '../includes/header.php'; ?>
 
-<!-- Formulário de login centrado na página -->
 <section>
   <div class="container">
     <div class="row justify-content-center">
@@ -20,29 +54,36 @@
 
         <h2 class="text-center mb-4">Login</h2>
 
+        <!-- mensagem de erro se as credenciais estiverem erradas -->
+        <?php if (!empty($erro)): ?>
+          <div class="alerta-erro mb-3">
+            <i class="bi bi-exclamation-circle me-2"></i><?= $erro ?>
+          </div>
+        <?php endif; ?>
+
         <div class="form-card">
           <form action="login.php" method="POST">
 
-            <!-- Campo de email -->
             <div class="mb-3">
               <label class="form-label">Email</label>
-              <input type="email" name="email" class="form-control form-dark" placeholder="o_teu@email.com" required>
+              <input type="email" name="email" class="form-control form-dark"
+                     placeholder="o_teu@email.com"
+                     value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"
+                     required>
             </div>
 
-            <!-- Campo de password -->
             <div class="mb-4">
               <label class="form-label">Password</label>
-              <input type="password" name="password" class="form-control form-dark" placeholder="••••••••" required>
+              <input type="password" name="password" class="form-control form-dark"
+                     placeholder="••••••••" required>
             </div>
 
-            <!-- Botão de submissão -->
             <button type="submit" class="btn-roxo w-100">
               <i class="bi bi-box-arrow-in-right me-2"></i>Entrar
             </button>
 
           </form>
 
-          <!-- Link para registo -->
           <p class="text-center mt-3" style="font-size:0.85rem;color:#888;">
             Ainda não tens conta?
             <a href="register.php" style="color:#6a0dad;">Regista-te aqui</a>
