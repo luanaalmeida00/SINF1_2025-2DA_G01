@@ -7,35 +7,6 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
   <link href="../css/style.css" rel="stylesheet">
-  <style>
-    /* ── partilhado entre todas as páginas de listagem ── */
-    .page-header { background:#000; border-bottom:1px solid #333; padding:2.5rem 0 1.75rem; }
-    .page-header h1 { font-size:2rem; font-weight:bold; }
-    .page-header h1 span { color:#6a0dad; }
-    .page-header > .container > p { color:#aaa; font-size:0.88rem; }
- 
-    .stats-bar { background:#161616; border-top:1px solid #222; border-bottom:1px solid #222; padding:1.5rem 0; text-align:center; }
-    .stat-num { font-size:1.8rem; font-weight:bold; color:#6a0dad; line-height:1; }
-    .stat-lbl { font-size:0.65rem; color:#666; text-transform:uppercase; letter-spacing:0.08em; margin-top:0.15rem; }
- 
-    .filtro-bar { background:#161616; border-bottom:1px solid #222; padding:0.85rem 0; }
-    .filtro-btn { border:1px solid #333; background:transparent; color:#aaa; padding:0.3rem 0.9rem; border-radius:20px; font-size:0.8rem; cursor:pointer; transition:all 0.2s; }
-    .filtro-btn:hover, .filtro-btn.activo { border-color:#6a0dad; background:#6a0dad; color:#fff; }
-    .search-input { background:#1a1a1a; border:1px solid #333; color:#f0f0f0; border-radius:4px; padding:0.35rem 0.75rem; font-size:0.85rem; width:220px; }
-    .search-input:focus { outline:none; border-color:#6a0dad; }
-    .search-input::placeholder { color:#555; }
- 
-    /* ── cards de artista ── */
-    .lista-card { background:#1a1a1a; border:1px solid #2a2a2a; border-radius:6px; padding:1.1rem; transition:border-color 0.2s, transform 0.15s; height:100%; }
-    .lista-card:hover { border-color:#6a0dad; transform:translateY(-2px); }
-    .avatar { width:48px; height:48px; border-radius:50%; background:#6a0dad; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:0.85rem; flex-shrink:0; }
-    .card-nome { font-weight:bold; font-size:0.95rem; margin-bottom:0.1rem; }
-    .card-sub { font-size:0.72rem; color:#888; }
-    .card-pais { font-size:0.75rem; color:#666; }
-    .card-data { font-size:0.72rem; color:#6a0dad; margin-top:0.5rem; }
-    .btn-ver { border:1px solid #6a0dad; color:#6a0dad; background:transparent; border-radius:4px; padding:0.3rem 0.9rem; font-size:0.78rem; text-decoration:none; transition:all 0.2s; white-space:nowrap; }
-    .btn-ver:hover { background:#6a0dad; color:#fff; }
-  </style>
 
 </head>
 <body>
