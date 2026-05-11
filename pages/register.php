@@ -11,7 +11,6 @@
 <body>
 
 <?php
-session_start();
 include '../includes/bll_user.php';
 
 /* se ja tiver feito o login, redireciona para a página inicial */
