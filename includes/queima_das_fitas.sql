@@ -1,9 +1,32 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Tempo de geração: 12-Maio-2026 às 11:51
+-- Versão do servidor: 10.4.32-MariaDB
+-- versão do PHP: 8.2.12
+
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
 
--- Base de dados: `queima_fitas`
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Banco de dados: `queima_das_fitas`
+--
+
+-- --------------------------------------------------------
+
+--
 -- Estrutura da tabela `artist`
+--
+
 CREATE TABLE `artist` (
   `id` int(10) UNSIGNED NOT NULL,
   `name` varchar(150) NOT NULL,
@@ -13,25 +36,33 @@ CREATE TABLE `artist` (
   `image` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO `artist` (`id`, `name`, `genre`, `country`, `biography`, `image`) VALUES
-(1, 'MC Melody', 'POP / Funk Melody', 'Brazil', 'Cantora brasileira que ficou conhecida ainda em criança e cresceu com o olhar do público em cima dela, mostrando a sua evolução ao longo dos anos.', NULL),
-(2, 'The Neighbourhood', 'Alternative rock', 'United States', 'Banda americana formada na Califórnia, conhecida pelo som sombrio que mistura rock alternativo, pop e influências de R&B.', NULL),
-(3, 'Metallica', 'Heavy metal', 'United States', 'Banda americana formada na Califórnia, conhecida pelo som pesado e pela enorme influência no desenvolvimento do thrash metal.', NULL),
-(4, 'Sabrina Carpenter', 'POP', 'United States', 'Cantora e actriz americana que ganhou popularidade através da Disney e construiu uma carreira musical com um som pop bastante cativante.', NULL),
-(5, 'Bryan Adams', 'POP rock ', 'Canada', 'Cantor e compositor canadiano conhecido pelas suas baladas rock e pela voz marcante, tendo conquistado fama mundial nos anos 80.', NULL),
-(6, 'Bruno Mars', 'POP / R&B', 'United States', 'Cantor americano conhecido pelos temas cativantes de pop, R&B e funk, bem como pelas suas actuações cheias de energia.', NULL),
-(7, 'Billie Eilish', 'Pop Alternativo', 'United States', 'Cantora americana conhecida pelo estilo único e pelo som pop sombrio e intimista, tendo conquistado fama ainda muito jovem.', NULL),
-(8, 'Tame Impala', 'Psicodélico / Rock Alternativo', 'Australia', 'Projecto musical australiano liderado por Kevin Parker, conhecido pelo som psicodélico que mistura rock e música electrónica.', NULL),
-(9, 'Scorpions', 'Hard rock', 'Germany', 'Banda alemã conhecida pelo som hard rock e pelas famosas baladas, tendo conquistado sucesso mundial ao longo de várias décadas.', NULL),
-(10, 'The Weeknd', 'Alternative R&B', 'Canada', 'Cantor canadiano conhecido pela voz suave e pela mistura de R&B, pop e música electrónica.', NULL),
-(11, 'Frank Ocean', 'Alternative R&B', 'United States', 'Cantor americano reconhecido pelas letras emotivas e pela mistura única entre R&B e música alternativa.', NULL),
-(12, 'Maroon 5', 'POP rock', 'United States', 'Banda americana conhecida pelos temas pop rock cativantes e pela forte presença nas tabelas musicais internacionais.', NULL),
-(13, 'NAPA', 'Indie rock', 'Portugal', 'Banda portuguesa conhecida pelo som indie pop e pelo estilo contemporâneo, tendo ganho destaque na cena musical nacional.', NULL),
-(14, 'Lady Gaga', 'Electropop', 'United States', 'Cantora americana conhecida pelo estilo arrojado e pela música pop marcante, tornando-se uma das maiores estrelas mundiais do género.', NULL),
-(15, 'Linkin Park', 'Alternative metal', 'United States', 'Banda americana formada em 1996, conhecida por misturar rock e rap, tendo conquistado o mundo com o álbum Hybrid Theory.', NULL),
-(16, 'Daft Punk', 'Electronic dance music', 'France', 'Duo francês conhecido pela música electrónica e pelo estilo futurista, com uma enorme influência na música de dança e pop a nível mundial.', NULL);
+--
+-- Extraindo dados da tabela `artist`
+--
 
+INSERT INTO `artist` (`id`, `name`, `genre`, `country`, `biography`, `image`) VALUES
+(1, 'MC Melody', 'POP / Funk ', 'Brasil', 'Cantora brasileira que ficou conhecida ainda em criança e cresceu com o olhar do público em cima dela, o que mostra a sua evolução ao longo dos anos.', 'images/artists/mcmelody.jpg'),
+(2, 'The Neighbourhood', 'Rock Alternativo', 'Estados Unidos', 'Banda americana formada na Califórnia, conhecida pela música que mistura rock alternativo, pop e influências de R&B.', 'images/artists/the neighbourhood.jpg'),
+(3, 'Metallica', 'Metal Pesado', 'Estados Unidos', 'Banda americana formada na Califórnia, conhecida pelo som pesado e pela enorme influência no desenvolvimento do thrash metal.', 'images/artists/metallica.jpg'),
+(4, 'Sabrina Carpenter', 'POP', 'Estados Unidos', 'Cantora e atriz americana que ganhou popularidade através da Disney e construiu uma carreira musical.', 'images/artists/sabrinacarpenter.jpg'),
+(5, 'Bryan Adams', 'POP rock ', 'Canadá', 'Cantor e compositor canadiano conhecido pelas suas baladas rock e pela voz marcante, tendo conquistado fama mundial nos anos 80.', 'images\\artists\\bryanadams.jpg'),
+(6, 'Bruno Mars', 'POP / R&B', 'Estados Unidos', 'Cantor americano conhecido pelos temas cativantes de pop, R&B e funk, bem como pelas suas atuações cheias de energia.', 'images/artists/brunomars.jpg'),
+(7, 'Billie Eilish', 'Pop Alternativo', 'Estados Unidos', 'Cantora americana conhecida pelo estilo único e pelo som pop sombrio e intimista, tendo conquistado fama ainda muito jovem.', 'images/artists/billieeilish.jpg'),
+(8, 'Tame Impala', 'Rock Alternativo', 'Austrália', 'Projeto musical australiano liderado por Kevin Parker, conhecido pelo som que mistura rock e música eletrónica.', 'images/artists/tameimpala.jpg'),
+(9, 'Scorpions', 'Rock Pesado', 'Alemanha', 'Banda alemã conhecida pelo rock pesado e pelas famosas baladas, tendo conquistado sucesso mundial ao longo de várias décadas.', 'images/artists/scorpions.jpg'),
+(10, 'The Weeknd', 'R&B Alternativo / POP', 'Canadá', 'Cantor canadiano conhecido pela voz suave e pela mistura de R&B, pop e música eletrónica.', 'images\\artists\\theweeknd.jpg'),
+(11, 'Frank Ocean', 'R&B Alternativo', 'Estados Unidos', 'Cantor americano reconhecido pelas letras emotivas e pela mistura única entre R&B e música alternativa.', 'images/artists/frankocean.jpg'),
+(12, 'Maroon 5', 'POP Rock', 'Estados Unidos', 'Banda americana conhecida pelos temas pop rock cativantes e pela forte presença nas tabelas musicais internacionais.', 'images/artists/maroon5.jpg'),
+(13, 'NAPA', 'Rock Indie', 'Portugal', 'Banda portuguesa conhecida pelo indie e pelo estilo contemporâneo, tendo ganho destaque na música nacional.', 'images/artists/NAPA.jpg'),
+(14, 'Lady Gaga', 'Electropop', 'Estados Unidos', 'Cantora americana conhecida pelo seu estilo e pela música pop marcante, tornando-se uma das maiores estrelas mundiais do género.', 'images/artists/ladygaga.jpg\r\n'),
+(15, 'Linkin Park', 'Metal Alternativo', 'Estados Unidos', 'Banda americana formada em 1996, conhecida por misturar rock e rap, tendo conquistado o mundo com o álbum Hybrid Theory.', 'images/artists/linkinpark.jpg'),
+(16, 'Daft Punk', 'Música Eletrónica', 'França', 'Duo francês conhecido pela música eletrónica e pelo estilo futurista, com uma enorme influência na música de dança e pop a nível mundial.', 'images/artists/daftpunk.jpg');
+
+-- --------------------------------------------------------
+
+--
 -- Estrutura da tabela `event`
+--
 
 CREATE TABLE `event` (
   `id` int(10) UNSIGNED NOT NULL,
@@ -44,35 +75,47 @@ CREATE TABLE `event` (
   `image` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO `event` (`id`, `name`, `description`, `date_time`, `location`, `event_type_id`, `tent_id`, `image`) VALUES
-(1, 'Serenata Monumental', 'A Serenata Monumental da Queima das Fitas do Porto é uma das tradições mais emblemáticas, com atuações de fado e música académica junto à Torre dos Clérigos.', '2026-05-03 22:00:00', 'Praça dos Leões, Porto', 1, NULL, NULL),
-(2, 'Cortejo Académico', 'Grande desfile das tunas e estudantes das diversas faculdades da Universidade do Porto pelas ruas da cidade.', '2026-05-09 15:00:00', 'Avenida dos Aliados, Porto', 1, NULL, NULL),
-(3, 'Missa da Bênção das Pastas', 'Cerimónia religiosa e académica que marca simbolicamente o início dos preparativos para as provas finais.', '2026-05-04 10:00:00', 'Igreja de Santo Ildefonso, Porto', 1, NULL, NULL),
-(4, 'Concerto de Abertura – MC Melody', 'Grande concerto de abertura da Queima das Fitas 2026 com MC Melody.', '2026-05-03 23:30:00', 'Palco Principal – Parque da Cidade', 2, NULL, NULL),
-(5, 'Noite Alternativa – The Neighbourhood', 'Uma noite de rock alternativo com The Neighbourhood.', '2026-05-04 23:00:00', 'Palco Principal – Parque da Cidade', 2, NULL, NULL),
-(6, 'Noite Heavy Metal – Metallica', 'Uma noite com os lendários Metallica.', '2026-05-05 23:30:00', 'Palco Principal – Parque da Cidade', 2, NULL, NULL),
-(7, 'Noite Pop – Sabrina Carpenter e Bruno Mars', 'Duplo concerto com Sabrina Carpenter e Bruno Mars.', '2026-05-06 22:30:00', 'Palco Principal – Parque da Cidade', 2, NULL, NULL),
-(8, 'Noite Alternativa – Bryan Adams e Billie Eilish', 'Uma noite que cruza o rock clássico com o pop alternativo.', '2026-05-07 22:00:00', 'Palco Principal – Parque da Cidade', 2, NULL, NULL),
-(9, 'Concerto de Encerramento – Tame Impala', 'Grande final da Queima das Fitas 2026 com Tame Impala.', '2026-05-08 23:00:00', 'Palco Principal – Parque da Cidade', 2, NULL, NULL),
-(10, 'Exposição de Arte – \"Porto em Fita\"', 'Exposição coletiva de alunos da FBAUP que retrata o espírito académico portuense.', '2026-05-03 10:00:00', 'Barraca da FBAUP', 3, 2, NULL),
-(11, 'Workshop de Fotografia', 'Workshop prático de fotografia de rua e documentalismo.', '2026-05-04 14:00:00', 'Barraca da FBAUP', 3, 2, NULL),
-(12, 'Concerto de Câmara – Orquestra do Norte', 'Programa de música de câmara com a Orquestra do Norte.', '2026-05-05 18:00:00', 'Salão Nobre da Reitoria da UP', 3, NULL, NULL),
-(13, 'Debate Académico – \"A Universidade do Futuro\"', 'Debate aberto com académicos e estudantes sobre o ensino superior em Portugal.', '2026-05-06 16:00:00', 'Barraca da FDUP', 3, 4, NULL),
-(14, 'Torneio de Valorant Inter-Faculdades', 'Competição de Valorant entre equipas das várias faculdades. Mostra o teu jogo e representa a tua faculdade no maior torneio da Queima.', '2026-05-07 18:00:00', 'Super Bock Arena – Pavilhão Rosa Mota, Porto', 3, NULL, NULL),
-(15, 'Noite R&B – The Weeknd', 'Uma noite intensa com The Weeknd e os seus maiores êxitos.', '2026-05-04 22:30:00', 'Palco Principal – Parque da Cidade', 2, NULL, NULL),
-(16, 'Noite Soul – Frank Ocean', 'Frank Ocean traz ao palco os seus maiores sucessos de R&B e soul.', '2026-05-05 21:00:00', 'Palco Principal – Parque da Cidade', 2, NULL, NULL),
-(17, 'Noite Pop Rock – Maroon 5', 'Maroon 5 traz os maiores hits do pop rock internacional.', '2026-05-06 21:00:00', 'Palco Principal – Parque da Cidade', 2, NULL, NULL),
-(18, 'Concerto NAPA', 'NAPA representa o indie português no maior palco da Queima.', '2026-05-07 20:00:00', 'Palco Principal – Parque da Cidade', 2, NULL, NULL),
-(19, 'Noite Pop – Lady Gaga', 'Lady Gaga apresenta um espectáculo único cheio de energia.', '2026-05-03 21:00:00', 'Palco Principal – Parque da Cidade', 2, NULL, NULL),
-(20, 'Noite Rock – Linkin Park', 'Linkin Park revisita os clássicos do metal e alternative rock.', '2026-05-08 21:00:00', 'Palco Principal – Parque da Cidade', 2, NULL, NULL),
-(21, 'Noite Electrónica – Daft Punk', 'Uma noite electrónica inesquecível com Daft Punk.', '2026-05-09 23:00:00', 'Palco Principal – Parque da Cidade', 2, NULL, NULL);
+--
+-- Extraindo dados da tabela `event`
+--
 
+INSERT INTO `event` (`id`, `name`, `description`, `date_time`, `location`, `event_type_id`, `tent_id`, `image`) VALUES
+(1, 'Serenata Monumental', 'A Serenata Monumental da Queima das Fitas do Porto é uma das tradições mais emblemáticas, com atuações de fado e música académica junto à Torre dos Clérigos.', '2026-05-03 22:00:00', 'Praça dos Leões, Porto', 1, NULL, 'images/events/serenata.jpg'),
+(2, 'Cortejo Académico', 'Grande desfile das tunas e estudantes das diversas faculdades da Universidade do Porto pelas ruas da cidade.', '2026-05-09 15:00:00', 'Avenida dos Aliados, Porto', 1, NULL, 'images/events/cortejo.jpg'),
+(3, 'Missa da Bênção das Pastas', 'Cerimónia religiosa e académica que marca simbolicamente o início dos preparativos para as provas finais.', '2026-05-04 10:00:00', 'Igreja de Santo Ildefonso, Porto', 1, NULL, 'images/events/bencaoDasPastas.jpg'),
+(4, 'Concerto de Abertura – MC Melody', 'Grande concerto de abertura da Queima das Fitas 2026 com MC Melody.', '2026-05-03 23:30:00', 'Palco Principal – Parque da Cidade', 2, NULL, 'images/events/concertomelody.jpg'),
+(5, 'Noite Alternativa – The Neighbourhood', 'Uma noite de rock alternativo com The Neighbourhood.', '2026-05-04 23:00:00', 'Palco Principal – Parque da Cidade', 2, NULL, 'images/events/concertotheneighbourhood.jpg'),
+(6, 'Noite de Metal Pesado – Metallica', 'Uma noite com os lendários Metallica.', '2026-05-05 23:30:00', 'Palco Principal – Parque da Cidade', 2, NULL, 'images/events/concertometallica.jpg'),
+(7, 'Noite POP – Sabrina Carpenter e Bruno Mars', 'Duplo concerto com Sabrina Carpenter e Bruno Mars.', '2026-05-06 22:30:00', 'Palco Principal – Parque da Cidade', 2, NULL, 'images/events/concertosabrinaebruno.jpg'),
+(8, 'Noite Alternativa – Bryan Adams e Billie Eilish', 'Uma noite que cruza o rock clássico com o pop alternativo.', '2026-05-07 22:00:00', 'Palco Principal – Parque da Cidade', 2, NULL, 'images/events/concertobryanebillie.jpg'),
+(9, 'Concerto de Encerramento – Tame Impala', 'Grande final da Queima das Fitas 2026 com Tame Impala.', '2026-05-08 23:00:00', 'Palco Principal – Parque da Cidade', 2, NULL, 'images/events/concertotameimpala.jpg'),
+(10, 'Exposição de Arte – \"Porto em Fita\"', 'Exposição coletiva de alunos da FBAUP que retrata o espírito académico portuense.', '2026-05-03 10:00:00', 'Barraca da FBAUP', 3, 2, 'images/events/exposicaoarte.jpg'),
+(11, 'Workshop de Fotografia', 'Workshop prático de fotografia de rua e documentalismo.', '2026-05-04 14:00:00', 'Barraca da FBAUP', 3, 2, 'images/events/workshopfotografia.jpg'),
+(12, 'Concerto de Câmara – Orquestra do Norte', 'Programa de música de câmara com a Orquestra do Norte.', '2026-05-05 18:00:00', 'Salão Nobre da Reitoria da UP', 3, NULL, 'images\\events\\orquestradonorte.jpg'),
+(13, 'Debate Académico – \"A Universidade do Futuro\"', 'Debate aberto com académicos e estudantes sobre o ensino superior em Portugal.', '2026-05-06 16:00:00', 'Barraca da FDUP', 3, 4, 'images/events/debateacademico.jpg'),
+(14, 'Torneio de Valorant Inter-Faculdades', 'Competição de Valorant entre equipas das várias faculdades. Mostra o teu jogo e representa a tua faculdade no maior torneio da Queima.', '2026-05-07 18:00:00', 'Super Bock Arena – Pavilhão Rosa Mota, Porto', 3, NULL, 'images/events/torneiovalorant.jpg'),
+(15, 'Noite R&B – The Weeknd', 'Uma noite intensa com The Weeknd e os seus maiores êxitos.', '2026-05-04 22:30:00', 'Palco Principal – Parque da Cidade', 2, NULL, 'images/events/concertotheweeknd.jpg'),
+(16, 'Noite Soul – Frank Ocean', 'Frank Ocean traz ao palco os seus maiores sucessos de R&B e soul.', '2026-05-05 21:00:00', 'Palco Principal – Parque da Cidade', 2, NULL, 'images/events/concertofrankocean.jpg'),
+(17, 'Noite Pop Rock – Maroon 5', 'Maroon 5 traz os maiores hits do pop rock internacional.', '2026-05-06 21:00:00', 'Palco Principal – Parque da Cidade', 2, NULL, 'images/events/concertomaroon5.jpg'),
+(18, 'Concerto NAPA', 'NAPA representa o indie português no maior palco da Queima.', '2026-05-07 20:00:00', 'Palco Principal – Parque da Cidade', 2, NULL, 'images/events/concertonapa.jpg'),
+(19, 'Noite Pop – Lady Gaga', 'Lady Gaga apresenta um espectáculo único cheio de energia.', '2026-05-03 21:00:00', 'Palco Principal – Parque da Cidade', 2, NULL, 'images/events/concertoladygaga.jpg'),
+(20, 'Noite Rock – Linkin Park', 'Linkin Park revisita os clássicos do metal e do rock alternativo.', '2026-05-08 21:00:00', 'Palco Principal – Parque da Cidade', 2, NULL, 'images/events/concertolinkinpark.jpg'),
+(21, 'Noite Eletrónica – Daft Punk', 'Uma noite eletrónica inesquecível com Daft Punk.', '2026-05-09 23:00:00', 'Palco Principal – Parque da Cidade', 2, NULL, 'images/events/concertodaftpunk.jpg');
+
+-- --------------------------------------------------------
+
+--
 -- Estrutura da tabela `event_artist`
+--
 
 CREATE TABLE `event_artist` (
   `event_id` int(10) UNSIGNED NOT NULL,
   `artist_id` int(10) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Extraindo dados da tabela `event_artist`
+--
 
 INSERT INTO `event_artist` (`event_id`, `artist_id`) VALUES
 (4, 1),
@@ -92,19 +135,31 @@ INSERT INTO `event_artist` (`event_id`, `artist_id`) VALUES
 (20, 15),
 (21, 16);
 
+-- --------------------------------------------------------
+
+--
 -- Estrutura da tabela `event_type`
+--
 
 CREATE TABLE `event_type` (
   `id` tinyint(3) UNSIGNED NOT NULL,
   `name` varchar(60) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Extraindo dados da tabela `event_type`
+--
+
 INSERT INTO `event_type` (`id`, `name`) VALUES
 (3, 'Atividade Cultural'),
 (1, 'Cerimónia Académica'),
 (2, 'Concerto');
 
+-- --------------------------------------------------------
+
+--
 -- Estrutura da tabela `faculty`
+--
 
 CREATE TABLE `faculty` (
   `id` smallint(5) UNSIGNED NOT NULL,
@@ -113,6 +168,10 @@ CREATE TABLE `faculty` (
   `description` text DEFAULT NULL,
   `color` char(7) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Extraindo dados da tabela `faculty`
+--
 
 INSERT INTO `faculty` (`id`, `name`, `acronym`, `description`, `color`) VALUES
 (1, 'Faculdade de Engenharia', 'FEUP', 'A maior faculdade de engenharia do norte de Portugal.', '#0055A5'),
@@ -124,13 +183,21 @@ INSERT INTO `faculty` (`id`, `name`, `acronym`, `description`, `color`) VALUES
 (7, 'Faculdade de Ciências', 'FCUP', 'Matemática, física, química e biologia.', '#457B9D'),
 (8, 'Instituto Superior de Engenharia do Porto', 'ISEP', 'Engenharia aplicada, tecnologia e inovação ao serviço da indústria.', '#CC0000');
 
+-- --------------------------------------------------------
+
+--
 -- Estrutura da tabela `personal_agenda`
+--
 
 CREATE TABLE `personal_agenda` (
   `id` int(10) UNSIGNED NOT NULL,
   `user_id` int(10) UNSIGNED NOT NULL,
   `event_id` int(10) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Extraindo dados da tabela `personal_agenda`
+--
 
 INSERT INTO `personal_agenda` (`id`, `user_id`, `event_id`) VALUES
 (1, 2, 1),
@@ -149,7 +216,11 @@ INSERT INTO `personal_agenda` (`id`, `user_id`, `event_id`) VALUES
 (13, 6, 10),
 (14, 6, 12);
 
+-- --------------------------------------------------------
+
+--
 -- Estrutura da tabela `rating_events`
+--
 
 CREATE TABLE `rating_events` (
   `id` int(10) UNSIGNED NOT NULL,
@@ -157,8 +228,12 @@ CREATE TABLE `rating_events` (
   `event_id` int(10) UNSIGNED NOT NULL,
   `score` int(1) NOT NULL,
   `comment` varchar(100) DEFAULT NULL,
-  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
+  `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Extraindo dados da tabela `rating_events`
+--
 
 INSERT INTO `rating_events` (`id`, `user_id`, `event_id`, `score`, `comment`, `created_at`) VALUES
 (1, 2, 1, 5, 'Espectacular, muito emotivo!', '2026-05-08 01:15:00'),
@@ -172,16 +247,24 @@ INSERT INTO `rating_events` (`id`, `user_id`, `event_id`, `score`, `comment`, `c
 (9, 5, 5, 5, 'The Neighbourhood foram incríveis!', '2026-05-09 00:45:00'),
 (10, 6, 6, 3, NULL, '2026-05-10 01:00:00');
 
+-- --------------------------------------------------------
+
+--
 -- Estrutura da tabela `rating_tent`
+--
 
 CREATE TABLE `rating_tent` (
   `id` int(10) UNSIGNED NOT NULL,
-  `user_id` int(10) UNSIGNED NOT NULL,
+  `user_id` int(11) UNSIGNED NOT NULL,
   `tent_id` int(10) UNSIGNED NOT NULL,
   `score` int(1) NOT NULL,
   `comment` varchar(100) DEFAULT NULL,
-  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
+  `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Extraindo dados da tabela `rating_tent`
+--
 
 INSERT INTO `rating_tent` (`id`, `user_id`, `tent_id`, `score`, `comment`, `created_at`) VALUES
 (1, 2, 1, 5, 'Melhor barraca da Queima!', '2026-05-08 02:30:00'),
@@ -195,20 +278,30 @@ INSERT INTO `rating_tent` (`id`, `user_id`, `tent_id`, `score`, `comment`, `crea
 (9, 5, 8, 3, NULL, '2026-05-12 03:00:00'),
 (10, 6, 1, 4, 'Voltava com certeza.', '2026-05-13 01:45:00');
 
+-- --------------------------------------------------------
+
+--
 -- Estrutura da tabela `role`
+--
 
 CREATE TABLE `role` (
   `id` tinyint(3) UNSIGNED NOT NULL,
   `name` varchar(20) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
 -- Extraindo dados da tabela `role`
+--
 
 INSERT INTO `role` (`id`, `name`) VALUES
 (1, 'Administrador'),
 (2, 'Estudante');
 
+-- --------------------------------------------------------
+
+--
 -- Estrutura da tabela `tent`
+--
 
 CREATE TABLE `tent` (
   `id` int(10) UNSIGNED NOT NULL,
@@ -217,22 +310,29 @@ CREATE TABLE `tent` (
   `location` varchar(200) NOT NULL,
   `opening_time` time NOT NULL,
   `closing_time` time NOT NULL,
-  `description` text DEFAULT NULL
+  `description` text DEFAULT NULL,
+  `image` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
 -- Extraindo dados da tabela `tent`
+--
 
-INSERT INTO `tent` (`id`, `name`, `faculty_id`, `location`, `opening_time`, `closing_time`, `description`) VALUES
-(1, 'Barraca da FEUP', 1, 'Zona A – Parque da Cidade, Stand 1', '20:00:00', '04:00:00', 'A melhor engenharia com o melhor ambiente!'),
-(2, 'Barraca da FBAUP', 2, 'Zona B – Parque da Cidade, Stand 2', '19:00:00', '03:00:00', 'Arte e criatividade em estado puro.'),
-(3, 'Barraca da FMUP', 3, 'Zona C – Parque da Cidade, Stand 3', '21:00:00', '04:00:00', 'Saúde e boa disposição, com moderação.'),
-(4, 'Barraca da FDUP', 4, 'Zona D – Parque da Cidade, Stand 4', '20:00:00', '03:30:00', 'O direito a divertir-se.'),
-(5, 'Barraca da FLUP', 5, 'Zona E – Parque da Cidade, Stand 5', '19:30:00', '03:00:00', 'Línguas, histórias e muita animação.'),
-(6, 'Barraca da FEP', 6, 'Zona F – Parque da Cidade, Stand 6', '20:00:00', '04:00:00', 'Economizamos tempo, não diversão.'),
-(7, 'Barraca da FCUP', 7, 'Zona G – Parque da Cidade, Stand 7', '20:30:00', '03:30:00', 'Ciência e diversão em equilíbrio.'),
-(8, 'Barraca do ISEP', 8, 'Zona H – Parque da Cidade, Stand 8', '20:00:00', '04:00:00', 'Os engenheiros do ISEP sabem trabalhar e sabem ainda melhor divertir-se.');
+INSERT INTO `tent` (`id`, `name`, `faculty_id`, `location`, `opening_time`, `closing_time`, `description`, `image`) VALUES
+(1, 'Barraca da FEUP', 1, 'Zona A – Parque da Cidade, Stand 1', '20:00:00', '04:00:00', 'A melhor engenharia com o melhor ambiente!', 'images/tents/feup.jpg'),
+(2, 'Barraca da FBAUP', 2, 'Zona B – Parque da Cidade, Stand 2', '19:00:00', '03:00:00', 'Arte e criatividade em estado puro.', 'images/tents/FBAUP.jpg'),
+(3, 'Barraca da FMUP', 3, 'Zona C – Parque da Cidade, Stand 3', '21:00:00', '04:00:00', 'Saúde e boa disposição, com moderação.', 'images/tents/fmup.png'),
+(4, 'Barraca da FDUP', 4, 'Zona D – Parque da Cidade, Stand 4', '20:00:00', '03:30:00', 'O direito a divertir-se.', 'images\\tents\\fdup.jpg'),
+(5, 'Barraca da FLUP', 5, 'Zona E – Parque da Cidade, Stand 5', '19:30:00', '03:00:00', 'Línguas, histórias e muita animação.', 'images/tents/flup.png'),
+(6, 'Barraca da FEP', 6, 'Zona F – Parque da Cidade, Stand 6', '20:00:00', '04:00:00', 'Economizamos tempo, não diversão.', 'images/tents/fep.png'),
+(7, 'Barraca da FCUP', 7, 'Zona G – Parque da Cidade, Stand 7', '20:30:00', '03:30:00', 'Ciência e diversão em equilíbrio.', 'images/tents/fcup.jpg'),
+(8, 'Barraca do ISEP', 8, 'Zona H – Parque da Cidade, Stand 8', '20:00:00', '04:00:00', 'Os engenheiros do ISEP sabem trabalhar e sabem ainda melhor divertir-se.', 'images/tents/isep.png');
 
+-- --------------------------------------------------------
+
+--
 -- Estrutura da tabela `user`
+--
 
 CREATE TABLE `user` (
   `id` int(10) UNSIGNED NOT NULL,
@@ -245,7 +345,9 @@ CREATE TABLE `user` (
   `bio` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
 -- Extraindo dados da tabela `user`
+--
 
 INSERT INTO `user` (`id`, `name`, `email`, `password`, `role_id`, `faculty_id`, `profile_pic`, `bio`) VALUES
 (1, 'Admin Geral', 'admin@queima.pt', '$2y$12$exampleHashAdmin123456789012345678901234567890123456', 1, NULL, NULL, NULL),
@@ -255,167 +357,210 @@ INSERT INTO `user` (`id`, `name`, `email`, `password`, `role_id`, `faculty_id`, 
 (5, 'Diogo Fernandes', 'diogo@direito.up.pt', '$2y$12$exampleHashDiogo12345678901234567890123456789012345', 2, 4, NULL, NULL),
 (6, 'Erica Santos', 'erica@letras.up.pt', '$2y$12$exampleHashErica12345678901234567890123456789012345', 2, 5, NULL, NULL);
 
--- Índices para tabela `artist`
+--
+-- Índices para tabelas despejadas
+--
 
+--
+-- Índices para tabela `artist`
+--
 ALTER TABLE `artist`
   ADD PRIMARY KEY (`id`);
 
+--
 -- Índices para tabela `event`
-
+--
 ALTER TABLE `event`
   ADD PRIMARY KEY (`id`),
   ADD KEY `fk_event_tent` (`tent_id`),
   ADD KEY `idx_event_datetime` (`date_time`),
   ADD KEY `idx_event_type` (`event_type_id`);
 
+--
 -- Índices para tabela `event_artist`
-
+--
 ALTER TABLE `event_artist`
   ADD PRIMARY KEY (`event_id`,`artist_id`),
   ADD KEY `fk_ea_artist` (`artist_id`);
 
+--
 -- Índices para tabela `event_type`
-
+--
 ALTER TABLE `event_type`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `name` (`name`);
 
+--
 -- Índices para tabela `faculty`
-
+--
 ALTER TABLE `faculty`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `acronym` (`acronym`);
 
+--
 -- Índices para tabela `personal_agenda`
-
+--
 ALTER TABLE `personal_agenda`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `uq_pa` (`user_id`,`event_id`),
   ADD KEY `fk_pa_event` (`event_id`);
 
+--
 -- Índices para tabela `rating_events`
-
+--
 ALTER TABLE `rating_events`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `uq_rating_event` (`user_id`, `event_id`),
+  ADD UNIQUE KEY `uq_rating_event` (`user_id`,`event_id`),
   ADD KEY `event_id` (`event_id`);
 
+--
 -- Índices para tabela `rating_tent`
-
+--
 ALTER TABLE `rating_tent`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `uq_rating_tent` (`user_id`, `tent_id`),
+  ADD UNIQUE KEY `uq_rating_tent` (`user_id`,`tent_id`),
   ADD KEY `tent_id` (`tent_id`);
 
+--
 -- Índices para tabela `role`
-
+--
 ALTER TABLE `role`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `name` (`name`);
 
+--
 -- Índices para tabela `tent`
-
+--
 ALTER TABLE `tent`
   ADD PRIMARY KEY (`id`),
   ADD KEY `idx_tent_faculty` (`faculty_id`);
 
+--
 -- Índices para tabela `user`
-
+--
 ALTER TABLE `user`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `email` (`email`),
   ADD KEY `fk_user_role` (`role_id`),
-  ADD KEY `fk_user_faculty` (`faculty_id`); 
+  ADD KEY `fk_user_faculty` (`faculty_id`);
 
+--
+-- AUTO_INCREMENT de tabelas despejadas
+--
+
+--
 -- AUTO_INCREMENT de tabela `artist`
-
+--
 ALTER TABLE `artist`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
+--
 -- AUTO_INCREMENT de tabela `event`
-
+--
 ALTER TABLE `event`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
+--
 -- AUTO_INCREMENT de tabela `event_type`
-
+--
 ALTER TABLE `event_type`
   MODIFY `id` tinyint(3) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
+--
 -- AUTO_INCREMENT de tabela `faculty`
-
+--
 ALTER TABLE `faculty`
   MODIFY `id` smallint(5) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
+--
 -- AUTO_INCREMENT de tabela `personal_agenda`
-
+--
 ALTER TABLE `personal_agenda`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
+--
 -- AUTO_INCREMENT de tabela `rating_events`
-
+--
 ALTER TABLE `rating_events`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
+--
 -- AUTO_INCREMENT de tabela `rating_tent`
-
+--
 ALTER TABLE `rating_tent`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
+--
 -- AUTO_INCREMENT de tabela `role`
-
+--
 ALTER TABLE `role`
   MODIFY `id` tinyint(3) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
+--
 -- AUTO_INCREMENT de tabela `tent`
-
+--
 ALTER TABLE `tent`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
+--
 -- AUTO_INCREMENT de tabela `user`
-
+--
 ALTER TABLE `user`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
--- Limitadores para a tabela `event`
+--
+-- Restrições para despejos de tabelas
+--
 
+--
+-- Limitadores para a tabela `event`
+--
 ALTER TABLE `event`
   ADD CONSTRAINT `fk_event_tent` FOREIGN KEY (`tent_id`) REFERENCES `tent` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_event_type` FOREIGN KEY (`event_type_id`) REFERENCES `event_type` (`id`);
 
+--
 -- Limitadores para a tabela `event_artist`
-
+--
 ALTER TABLE `event_artist`
   ADD CONSTRAINT `fk_ea_artist` FOREIGN KEY (`artist_id`) REFERENCES `artist` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `fk_ea_event` FOREIGN KEY (`event_id`) REFERENCES `event` (`id`) ON DELETE CASCADE;
 
+--
 -- Limitadores para a tabela `personal_agenda`
-
+--
 ALTER TABLE `personal_agenda`
   ADD CONSTRAINT `fk_pa_event` FOREIGN KEY (`event_id`) REFERENCES `event` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `fk_pa_user` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE CASCADE;
 
+--
 -- Limitadores para a tabela `rating_events`
-
+--
 ALTER TABLE `rating_events`
   ADD CONSTRAINT `rating_events_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`),
   ADD CONSTRAINT `rating_events_ibfk_2` FOREIGN KEY (`event_id`) REFERENCES `event` (`id`);
 
+--
 -- Limitadores para a tabela `rating_tent`
-
+--
 ALTER TABLE `rating_tent`
   ADD CONSTRAINT `rating_tent_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`),
   ADD CONSTRAINT `rating_tent_ibfk_2` FOREIGN KEY (`tent_id`) REFERENCES `tent` (`id`);
 
+--
 -- Limitadores para a tabela `tent`
-
+--
 ALTER TABLE `tent`
   ADD CONSTRAINT `fk_tent_faculty` FOREIGN KEY (`faculty_id`) REFERENCES `faculty` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
+--
 -- Limitadores para a tabela `user`
-
+--
 ALTER TABLE `user`
-   ADD CONSTRAINT `fk_user_role` FOREIGN KEY (`role_id`) REFERENCES `role` (`id`),
-  ADD CONSTRAINT `fk_user_faculty` FOREIGN KEY (`faculty_id`) REFERENCES `faculty` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+  ADD CONSTRAINT `fk_user_faculty` FOREIGN KEY (`faculty_id`) REFERENCES `faculty` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_user_role` FOREIGN KEY (`role_id`) REFERENCES `role` (`id`);
 COMMIT;
 
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
