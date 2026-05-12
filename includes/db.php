@@ -1,4 +1,7 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 /* Dados de ligação à base de dados */
 $host     = 'localhost';
 $dbname   = 'queima_das_fitas';
