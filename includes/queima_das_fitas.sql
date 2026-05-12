@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 12-Maio-2026 às 11:51
+-- Tempo de geração: 12-Maio-2026 às 17:47
 -- Versão do servidor: 10.4.32-MariaDB
 -- versão do PHP: 8.2.12
 
@@ -350,12 +350,12 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`id`, `name`, `email`, `password`, `role_id`, `faculty_id`, `profile_pic`, `bio`) VALUES
-(1, 'Admin Geral', 'admin@queima.pt', '$2y$12$exampleHashAdmin123456789012345678901234567890123456', 1, NULL, NULL, NULL),
-(2, 'Ana Silva', 'ana@fe.up.pt', '$2y$12$exampleHashAna12345678901234567890123456789012345678', 2, 1, NULL, NULL),
-(3, 'Bruno Costa', 'bruno@fbaup.pt', '$2y$12$exampleHashBruno123456789012345678901234567890123456', 2, 2, NULL, NULL),
-(4, 'Catarina Lopes', 'cat@fmup.pt', '$2y$12$exampleHashCat1234567890123456789012345678901234567', 2, 3, NULL, NULL),
-(5, 'Diogo Fernandes', 'diogo@direito.up.pt', '$2y$12$exampleHashDiogo12345678901234567890123456789012345', 2, 4, NULL, NULL),
-(6, 'Erica Santos', 'erica@letras.up.pt', '$2y$12$exampleHashErica12345678901234567890123456789012345', 2, 5, NULL, NULL);
+(1, 'Admin Geral', 'admin@queima.pt', 'admin123', 1, NULL, NULL, NULL),
+(2, 'Ana Silva', 'ana@fe.up.pt', 'ana123', 2, 1, NULL, NULL),
+(3, 'Bruno Costa', 'bruno@fbaup.pt', 'bruno123', 2, 2, NULL, NULL),
+(4, 'Catarina Lopes', 'cat@fmup.pt', 'catarina123', 2, 3, NULL, NULL),
+(5, 'Diogo Fernandes', 'diogo@direito.up.pt', 'diogo123', 2, 4, NULL, NULL),
+(6, 'Erica Santos', 'erica@letras.up.pt', 'erica123', 2, 5, NULL, NULL);
 
 --
 -- Índices para tabelas despejadas
