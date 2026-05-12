@@ -839,3 +839,91 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
   font-size: 0.85rem;
 }
  
+/* ── tabs ── */
+    .perfil-tabs { background:#161616; border-bottom:1px solid #222; }
+    .perfil-tab {
+      background:transparent; border:none; color:#888;
+      padding:0.85rem 1.25rem; font-size:0.85rem; cursor:pointer;
+      border-bottom:3px solid transparent; transition:all 0.2s;
+    }
+    .perfil-tab:hover { color:#f0f0f0; }
+    .perfil-tab.activo { color:#6a0dad; border-bottom-color:#6a0dad; }
+
+    /* ── cards genéricos ── */
+    .painel { background:#1a1a1a; border:1px solid #2a2a2a; border-radius:6px; padding:1.4rem; }
+    .painel-titulo { font-size:0.72rem; text-transform:uppercase; letter-spacing:0.12em; color:#666; margin-bottom:1rem; }
+
+    /* ── avatar ── */
+    .avatar-grande {
+      width:80px; height:80px; border-radius:50%;
+      background:#6a0dad; color:#fff;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.8rem; font-weight:bold; flex-shrink:0;
+    }
+    .role-badge {
+      font-size:0.68rem; font-weight:bold; text-transform:uppercase;
+      letter-spacing:0.1em; padding:0.2rem 0.6rem; border-radius:20px;
+      background:#6a0dad22; color:#6a0dad; border:1px solid #6a0dad44;
+    }
+
+    /* ── campos do formulário ── */
+    .form-label-q { font-size:0.78rem; color:#888; margin-bottom:0.3rem; }
+    .form-control-q {
+      background:#111; border:1px solid #333; color:#f0f0f0;
+      border-radius:4px; padding:0.5rem 0.75rem; font-size:0.88rem; width:100%;
+    }
+    .form-control-q:focus { outline:none; border-color:#6a0dad; background:#161616; }
+    .form-control-q::placeholder { color:#444; }
+    .form-control-q:disabled { color:#555; border-color:#222; cursor:not-allowed; }
+
+    /* ── botões ── */
+    .btn-roxo { background:#6a0dad; color:#fff; border:none; border-radius:4px; padding:0.45rem 1.1rem; font-size:0.85rem; cursor:pointer; transition:background 0.2s; }
+    .btn-roxo:hover { background:#7b1fcf; }
+    .btn-outline { background:transparent; border:1px solid #333; color:#aaa; border-radius:4px; padding:0.45rem 1.1rem; font-size:0.85rem; cursor:pointer; transition:all 0.2s; }
+    .btn-outline:hover { border-color:#6a0dad; color:#6a0dad; }
+    .btn-perigo { background:transparent; border:1px solid #c0392b44; color:#c0392b; border-radius:4px; padding:0.3rem 0.8rem; font-size:0.78rem; cursor:pointer; transition:all 0.2s; }
+    .btn-perigo:hover { background:#c0392b; color:#fff; }
+
+    /* ── agenda ── */
+    .agenda-item {
+      background:#111; border:1px solid #222; border-radius:6px;
+      padding:0.85rem 1rem; display:flex; align-items:center; gap:1rem;
+      transition:border-color 0.2s;
+    }
+    .agenda-item:hover { border-color:#6a0dad; }
+    .agenda-data { min-width:46px; text-align:center; }
+    .agenda-dia { font-size:1.3rem; font-weight:bold; color:#6a0dad; line-height:1; }
+    .agenda-mes { font-size:0.6rem; text-transform:uppercase; color:#666; letter-spacing:0.1em; }
+    .agenda-nome { font-weight:bold; font-size:0.9rem; margin-bottom:0.1rem; }
+    .agenda-meta { font-size:0.73rem; color:#888; }
+    .agenda-alerta { font-size:0.68rem; background:#6a0dad22; color:#a855f7; border:1px solid #6a0dad44; border-radius:20px; padding:0.1rem 0.5rem; }
+
+    /* ── avaliações ── */
+    .rating-item {
+      background:#111; border:1px solid #222; border-radius:6px; padding:0.85rem 1rem;
+    }
+    .rating-nome { font-weight:bold; font-size:0.88rem; margin-bottom:0.3rem; }
+    .rating-tipo { font-size:0.68rem; color:#888; margin-bottom:0.4rem; }
+    .star-fill { color:#6a0dad; }
+    .star-empty { color:#333; }
+    .rating-comentario { font-size:0.78rem; color:#777; margin-top:0.4rem; font-style:italic; border-left:2px solid #2a2a2a; padding-left:0.6rem; }
+
+    /* ── estrelas interactivas ── */
+    .star-input { display:inline-flex; gap:0.2rem; }
+    .star-input i { font-size:1.1rem; color:#333; cursor:pointer; transition:color 0.15s; }
+    .star-input i.activo, .star-input i:hover ~ i { color:#333; }
+    .star-input:hover i { color:#6a0dad; }
+    .star-input i:hover ~ i { color:#333 !important; }
+
+    /* ── secções ocultas ── */
+    .tab-content { display:none; }
+    .tab-content.activo { display:block; }
+
+    /* ── stat mini ── */
+    .mini-stat { text-align:center; }
+    .mini-num { font-size:1.5rem; font-weight:bold; color:#6a0dad; line-height:1; }
+    .mini-lbl { font-size:0.65rem; color:#555; text-transform:uppercase; letter-spacing:0.08em; margin-top:0.2rem; }
+
+    /* ── alerta 48h ── */
+    .alerta-48h { background:#6a0dad11; border:1px solid #6a0dad33; border-radius:6px; padding:0.75rem 1rem; font-size:0.82rem; color:#a855f7; }
+  
