@@ -75,6 +75,8 @@ if (!empty($_POST['email']) && !empty($_POST['password'])) {
               <label class="form-label">Password</label>
               <input type="password" name="password" class="form-control form-dark"
                      placeholder="••••••••" required>
+                     value="<?= htmlspecialchars($_POST['password'] ?? '') ?>"
+                     required>
             </div>
 
             <button type="submit" class="btn-roxo w-100">
