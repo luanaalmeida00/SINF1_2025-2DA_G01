@@ -42,7 +42,7 @@
   <section>
     <div class="container">
 
-      <!-- ══════════════ TAB: PERFIL ══════════════ -->
+      <!-- TAB: PERFIL-->
       <div id="tab-perfil" class="tab-content activo">
         <div class="row g-4">
 
