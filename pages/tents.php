@@ -1,3 +1,12 @@
+<?php
+require_once '../includes/db.php';
+$barracas = $pdo->query("
+    SELECT t.*, f.name AS fac_name, f.acronym, f.color
+    FROM tent t
+    JOIN faculty f ON f.id = t.faculty_id
+    ORDER BY f.name
+")->fetchAll();
+?>
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -7,24 +16,22 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
   <link href="../css/style.css" rel="stylesheet">
-  
 </head>
 <body>
-
   <?php include '../includes/header.php'; ?>
 
   <div class="page-header">
     <div class="container">
       <p style="color:#6a0dad;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.15em;margin-bottom:0.4rem">Parque da Cidade · Porto · 3 a 9 de Maio de 2026</p>
       <h1>Todas as <span>Barracas</span></h1>
-      <p class="mt-2">8 barracas das faculdades da UP — comida, bebida e boa disposição todas as noites.</p>
+      <p class="mt-2"><?= count($barracas) ?> barracas das faculdades da UP — comida, bebida e boa disposição todas as noites.</p>
     </div>
   </div>
 
   <div class="stats-bar">
     <div class="container">
       <div class="row g-3">
-        <div class="col-6 col-md-3"><div class="stat-num">8</div><div class="stat-lbl">Barracas</div></div>
+        <div class="col-6 col-md-3"><div class="stat-num"><?= count($barracas) ?></div><div class="stat-lbl">Barracas</div></div>
         <div class="col-6 col-md-3"><div class="stat-num">7</div><div class="stat-lbl">Noites</div></div>
         <div class="col-6 col-md-3"><div class="stat-num">19h</div><div class="stat-lbl">Abertura Mais Cedo</div></div>
         <div class="col-6 col-md-3"><div class="stat-num">4h</div><div class="stat-lbl">Encerramento Mais Tarde</div></div>
@@ -45,125 +52,30 @@
     <div class="container">
       <h2>Barracas das Faculdades</h2>
       <div class="row g-3">
-
+        <?php foreach ($barracas as $b):
+          $corTexto = in_array($b['color'], ['#E9C46A','#F4A261']) ? '#111' : '#fff';
+        ?>
         <div class="col-12 col-sm-6 col-lg-3">
           <div class="barraca-full-card">
-            <div class="barraca-full-topo" style="background:#0055A5;color:#fff">FEUP</div>
+            <div class="barraca-full-topo" style="background:<?= htmlspecialchars($b['color']) ?>;color:<?= $corTexto ?>">
+              <?= htmlspecialchars($b['acronym']) ?>
+            </div>
             <div class="barraca-full-body">
-              <div class="barraca-full-nome">Barraca da Engenharia</div>
-              <div class="barraca-full-meta"><i class="bi bi-clock"></i>Aberta das 20h às 4h</div>
-              <div class="barraca-full-meta"><i class="bi bi-people"></i>Faculdade de Engenharia da UP</div>
-              <div class="barraca-full-meta"><i class="bi bi-cup-straw"></i>Drinks · Petiscos · Música ao vivo</div>
+              <div class="barraca-full-nome"><?= htmlspecialchars($b['name']) ?></div>
+              <div class="barraca-full-meta"><i class="bi bi-clock"></i>Aberta das <?= substr($b['opening_time'],0,5) ?>h às <?= substr($b['closing_time'],0,5) ?>h</div>
+              <div class="barraca-full-meta"><i class="bi bi-people"></i><?= htmlspecialchars($b['fac_name']) ?></div>
+              <div class="barraca-full-meta"><i class="bi bi-geo-alt"></i><?= htmlspecialchars($b['location']) ?></div>
               <div class="barraca-full-hora"><i class="bi bi-calendar3 me-1"></i>3 a 9 de Maio · Todas as noites</div>
-              <a href="barraca.php?id=1" class="btn-detalhes">Ver Detalhes</a>
+              <a href="barraca.php?id=<?= $b['id'] ?>" class="btn-detalhes">Ver Detalhes</a>
             </div>
           </div>
         </div>
-
-        <div class="col-12 col-sm-6 col-lg-3">
-          <div class="barraca-full-card">
-            <div class="barraca-full-topo" style="background:#E63946;color:#fff">FBAUP</div>
-            <div class="barraca-full-body">
-              <div class="barraca-full-nome">Barraca das Belas Artes</div>
-              <div class="barraca-full-meta"><i class="bi bi-clock"></i>Aberta das 19h às 3h</div>
-              <div class="barraca-full-meta"><i class="bi bi-people"></i>Faculdade de Belas Artes da UP</div>
-              <div class="barraca-full-meta"><i class="bi bi-cup-straw"></i>Drinks · Arte ao vivo · Exposições</div>
-              <div class="barraca-full-hora"><i class="bi bi-calendar3 me-1"></i>3 a 9 de Maio · Todas as noites</div>
-              <a href="barraca.php?id=2" class="btn-detalhes">Ver Detalhes</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-lg-3">
-          <div class="barraca-full-card">
-            <div class="barraca-full-topo" style="background:#2A9D8F;color:#fff">FMUP</div>
-            <div class="barraca-full-body">
-              <div class="barraca-full-nome">Barraca da Medicina</div>
-              <div class="barraca-full-meta"><i class="bi bi-clock"></i>Aberta das 21h às 4h</div>
-              <div class="barraca-full-meta"><i class="bi bi-people"></i>Faculdade de Medicina da UP</div>
-              <div class="barraca-full-meta"><i class="bi bi-cup-straw"></i>Cocktails · Jantar · DJ</div>
-              <div class="barraca-full-hora"><i class="bi bi-calendar3 me-1"></i>3 a 9 de Maio · Todas as noites</div>
-              <a href="barraca.php?id=3" class="btn-detalhes">Ver Detalhes</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-lg-3">
-          <div class="barraca-full-card">
-            <div class="barraca-full-topo" style="background:#E9C46A;color:#111">FDUP</div>
-            <div class="barraca-full-body">
-              <div class="barraca-full-nome">Barraca do Direito</div>
-              <div class="barraca-full-meta"><i class="bi bi-clock"></i>Aberta das 20h às 3h30</div>
-              <div class="barraca-full-meta"><i class="bi bi-people"></i>Faculdade de Direito da UP</div>
-              <div class="barraca-full-meta"><i class="bi bi-cup-straw"></i>Bebidas · Petiscos · Música</div>
-              <div class="barraca-full-hora"><i class="bi bi-calendar3 me-1"></i>3 a 9 de Maio · Todas as noites</div>
-              <a href="barraca.php?id=4" class="btn-detalhes">Ver Detalhes</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-lg-3">
-          <div class="barraca-full-card">
-            <div class="barraca-full-topo" style="background:#8338EC;color:#fff">FLUP</div>
-            <div class="barraca-full-body">
-              <div class="barraca-full-nome">Barraca das Letras</div>
-              <div class="barraca-full-meta"><i class="bi bi-clock"></i>Aberta das 19h30 às 3h</div>
-              <div class="barraca-full-meta"><i class="bi bi-people"></i>Faculdade de Letras da UP</div>
-              <div class="barraca-full-meta"><i class="bi bi-cup-straw"></i>Bebidas · Fado ao vivo · Cultura</div>
-              <div class="barraca-full-hora"><i class="bi bi-calendar3 me-1"></i>3 a 9 de Maio · Todas as noites</div>
-              <a href="barraca.php?id=5" class="btn-detalhes">Ver Detalhes</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-lg-3">
-          <div class="barraca-full-card">
-            <div class="barraca-full-topo" style="background:#F4A261;color:#111">FEP</div>
-            <div class="barraca-full-body">
-              <div class="barraca-full-nome">Barraca da Economia</div>
-              <div class="barraca-full-meta"><i class="bi bi-clock"></i>Aberta das 20h às 4h</div>
-              <div class="barraca-full-meta"><i class="bi bi-people"></i>Faculdade de Economia da UP</div>
-              <div class="barraca-full-meta"><i class="bi bi-cup-straw"></i>Cocktails · Jantar · DJ Set</div>
-              <div class="barraca-full-hora"><i class="bi bi-calendar3 me-1"></i>3 a 9 de Maio · Todas as noites</div>
-              <a href="barraca.php?id=6" class="btn-detalhes">Ver Detalhes</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-lg-3">
-          <div class="barraca-full-card">
-            <div class="barraca-full-topo" style="background:#457B9D;color:#fff">FCUP</div>
-            <div class="barraca-full-body">
-              <div class="barraca-full-nome">Barraca das Ciências</div>
-              <div class="barraca-full-meta"><i class="bi bi-clock"></i>Aberta das 20h30 às 3h30</div>
-              <div class="barraca-full-meta"><i class="bi bi-people"></i>Faculdade de Ciências da UP</div>
-              <div class="barraca-full-meta"><i class="bi bi-cup-straw"></i>Bebidas · Petiscos · Música</div>
-              <div class="barraca-full-hora"><i class="bi bi-calendar3 me-1"></i>3 a 9 de Maio · Todas as noites</div>
-              <a href="barraca.php?id=7" class="btn-detalhes">Ver Detalhes</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-lg-3">
-          <div class="barraca-full-card">
-            <div class="barraca-full-topo" style="background:#06A77D;color:#fff">ICBAS</div>
-            <div class="barraca-full-body">
-              <div class="barraca-full-nome">Barraca do ICBAS</div>
-              <div class="barraca-full-meta"><i class="bi bi-clock"></i>Aberta das 21h às 4h</div>
-              <div class="barraca-full-meta"><i class="bi bi-people"></i>Instituto Biomédico Abel Salazar</div>
-              <div class="barraca-full-meta"><i class="bi bi-cup-straw"></i>Cocktails · Snacks · DJ</div>
-              <div class="barraca-full-hora"><i class="bi bi-calendar3 me-1"></i>3 a 9 de Maio · Todas as noites</div>
-              <a href="barraca.php?id=8" class="btn-detalhes">Ver Detalhes</a>
-            </div>
-          </div>
-        </div>
-
+        <?php endforeach; ?>
       </div>
     </div>
   </section>
 
   <?php include '../includes/footer.php'; ?>
-
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
