@@ -1,5 +1,3 @@
-<?php session_start(); ?>
-
 <nav class="navbar navbar-expand-lg sticky-top">
   <div class="container">
     <a class="navbar-brand" href="../index.php">QUEIMA DAS FITAS</a>
