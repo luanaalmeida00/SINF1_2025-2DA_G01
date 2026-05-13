@@ -88,7 +88,6 @@ include '../../includes/header.php'; ?>
           <div class="manage-icon" style="background:#6a0dad"><i class="bi bi-calendar-event"></i></div>
           <div>
             <div class="manage-card-title">Eventos</div>
-            <div class="manage-card-count"><?php echo $totalEventos; ?> eventos registados</div>
           </div>
         </div>
         <p class="manage-card-desc">Cria, edita e remove eventos do festival. Gere cerimónias académicas, concertos e atividades culturais.</p>
@@ -109,7 +108,6 @@ include '../../includes/header.php'; ?>
           <div class="manage-icon" style="background:#E63946"><i class="bi bi-music-note-list"></i></div>
           <div>
             <div class="manage-card-title">Artistas</div>
-            <div class="manage-card-count"><?php echo $totalArtistas; ?> artistas registados</div>
           </div>
         </div>
         <p class="manage-card-desc">Gere os artistas que actuam no festival. Associa artistas a eventos de concerto e edita as suas biografias.</p>
@@ -130,7 +128,6 @@ include '../../includes/header.php'; ?>
           <div class="manage-icon" style="background:#2A9D8F"><i class="bi bi-house-door"></i></div>
           <div>
             <div class="manage-card-title">Barracas</div>
-            <div class="manage-card-count"><?php echo $totalBarracas; ?> barracas registadas</div>
           </div>
         </div>
         <p class="manage-card-desc">Gere as barracas das faculdades, os seus horários, localizações e informações associadas a cada faculdade.</p>
