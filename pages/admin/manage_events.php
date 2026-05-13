@@ -10,7 +10,30 @@
 </head>
 <body>
  
-<?php include '../../includes/header.php'; ?>
+<?php 
+include '../../includes/db.php';        
+include '../../includes/bll_events.php'; 
+include '../../includes/header.php'; 
+$events = getAllEventsForTable($pdo); 
+
+if (isset($_GET['delete_id'])) {
+    $deleteId = (int) $_GET['delete_id'];
+    if ($deleteId > 0) {
+        setEventState($pdo, $deleteId, 0);
+    }
+    header('Location: manage_events.php');
+    exit;
+}
+
+if (isset($_GET['restore_id'])) {
+    $restoreId = (int) $_GET['restore_id'];
+    if ($restoreId > 0) {
+        setEventState($pdo, $restoreId, 1);
+    }
+    header('Location: manage_events.php');
+    exit;
+}
+?>
  
 <!-- Breadcrumb -->
 <div class="admin-breadcrumb">
@@ -28,7 +51,7 @@
       <h1 class="dash-title"><i class="bi bi-calendar-event me-2" style="color:#6a0dad"></i>Gerir Eventos</h1>
       <p class="dash-subtitle">Cria, edita e remove eventos do programa do festival.</p>
     </div>
-    <a href="manage_events.php?action=create" class="btn-roxo"><i class="bi bi-plus-lg me-2"></i>Novo Evento</a>
+    <a href="http://localhost/SINF/SINF1_queima_das_fitas/pages/admin/new_event.php" class="btn-roxo"><i class="bi bi-plus-lg me-2"></i>Novo Evento</a>
   </div>
  
   <!-- Filters + search -->
@@ -40,20 +63,27 @@
     <div class="manage-filters">
       <select id="filterType" onchange="filterTable()" class="manage-select">
         <option value="">Todos os tipos</option>
-        <option value="concerto">Concerto</option>
-        <option value="ceremonia">Cerimónia</option>
-        <option value="cultural">Cultural</option>
+        <?php foreach (getEventTypes($pdo) as $type): ?>
+          <option value="<?= $type['id'] ?>">
+              <?= htmlspecialchars($type['name']) ?>
+          </option>
+        <?php endforeach; ?>
       </select>
       <select id="filterDay" onchange="filterTable()" class="manage-select">
         <option value="">Todos os dias</option>
-        <option value="3 Mai">3 Mai</option>
-        <option value="4 Mai">4 Mai</option>
-        <option value="5 Mai">5 Mai</option>
-        <option value="6 Mai">6 Mai</option>
-        <option value="7 Mai">7 Mai</option>
-        <option value="8 Mai">8 Mai</option>
-        <option value="9 Mai">9 Mai</option>
-      </select>
+        <?php foreach (getEventDays($pdo) as $day):
+            // "2026-05-03" → "3 Mai" para mostrar e filtrar
+            $label = date('j M', strtotime($day['day']));
+            // Traduzir o mês de inglês para português
+            $label = str_replace(
+                ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+                ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],
+                $label
+            );
+        ?>
+            <option value="<?= $label ?>"><?= $label ?></option>
+        <?php endforeach; ?>
+    </select>
     </div>
   </div>
  
@@ -67,126 +97,72 @@
           <th>Data & Hora</th>
           <th>Local</th>
           <th>Rating</th>
+          <th>Estado</th>
           <th>Ações</th>
         </tr>
       </thead>
       <tbody>
-        <tr data-type="ceremonia" data-day="3 Mai">
-          <td><span class="evento-tipo tipo-ceremonia">Cerimónia</span></td>
-          <td><span class="tbl-name">Serenata Monumental</span></td>
-          <td><span class="tbl-date"><i class="bi bi-calendar3 me-1"></i>3 Mai · 22h00</span></td>
-          <td><span class="tbl-local"><i class="bi bi-geo-alt me-1"></i>Praça dos Leões</span></td>
-          <td><span class="tbl-rating"><i class="bi bi-star-fill"></i> 4.5</span></td>
-          <td class="tbl-actions">
-            <a href="evento.php?id=1" class="tbl-btn tbl-btn-view" title="Ver"><i class="bi bi-eye"></i></a>
-            <a href="manage_events.php?action=edit&id=1" class="tbl-btn tbl-btn-edit" title="Editar"><i class="bi bi-pencil"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('Serenata Monumental')"><i class="bi bi-trash"></i></button>
-          </td>
+        <?php
+        // Mapa de tipo_id → classes CSS
+        $typeCssClass = [
+            1 => ['class' => 'tipo-ceremonia', 'label' => 'Cerimónia'],
+            2 => ['class' => 'tipo-concerto',  'label' => 'Concerto'],
+            3 => ['class' => 'tipo-cultural',  'label' => 'Cultural'],
+        ];
+
+        // Tradução dos meses
+        $monthMap = [
+            'Jan'=>'Jan','Feb'=>'Fev','Mar'=>'Mar','Apr'=>'Abr',
+            'May'=>'Mai','Jun'=>'Jun','Jul'=>'Jul','Aug'=>'Ago',
+            'Sep'=>'Set','Oct'=>'Out','Nov'=>'Nov','Dec'=>'Dez'
+        ];
+
+        foreach (getAllEventsForTable($pdo) as $ev):
+            $dt       = new DateTime($ev['date_time']);
+            $dayLabel = str_replace(array_keys($monthMap), array_values($monthMap), $dt->format('j M'));
+            $hour     = $dt->format('H\hi');
+            $typeId   = (int) $ev['event_type_id'];
+            $css      = $typeCssClass[$typeId] ?? ['class' => 'tipo-cultural', 'label' => $ev['type_name']];
+            $rating   = $ev['avg_rating'] > 0 ? $ev['avg_rating'] : '—';
+            $name     = htmlspecialchars($ev['name']);
+            $location = htmlspecialchars($ev['location']);
+        ?>
+        <tr data-type="<?= $typeId ?>" data-day="<?= $dayLabel ?>">
+            <td><span class="evento-tipo <?= $css['class'] ?>"><?= $css['label'] ?></span></td>
+            <td><span class="tbl-name"><?= $name ?></span></td>
+            <td><span class="tbl-date"><i class="bi bi-calendar3 me-1"></i><?= $dayLabel ?> · <?= $hour ?></span></td>
+            <td><span class="tbl-local"><i class="bi bi-geo-alt me-1"></i><?= $location ?></span></td>
+            <td>
+                <?php if ($ev['state']): ?>
+                    <span class="state-badge state-active"><i class="bi bi-check-lg"></i> Ativo</span>
+                <?php else: ?>
+                    <span class="state-badge state-inactive"><i class="bi bi-x-lg"></i> Inativo</span>
+                <?php endif; ?>
+            </td>
+            <td><span class="tbl-rating"><i class="bi bi-star-fill"></i> <?= $rating ?></span></td>
+            <td class="tbl-actions">
+                <a href="../event_detail.php?id=<?= $ev['id'] ?>" class="tbl-btn tbl-btn-view" title="Ver"><i class="bi bi-eye"></i></a>
+                <a href="edit_event.php?id=<?= $ev['id'] ?>" class="tbl-btn tbl-btn-edit" title="Editar"><i class="bi bi-pencil"></i></a>
+                <?php if ($ev['state']): ?>
+                    <a href="manage_events.php?delete_id=<?= $ev['id'] ?>" class="tbl-btn tbl-btn-del" title="Desativar">
+                        <i class="bi bi-x-lg"></i>
+                    </a>
+                <?php else: ?>
+                    <a href="manage_events.php?restore_id=<?= $ev['id'] ?>" class="tbl-btn tbl-btn-restore" title="Ativar">
+                        <i class="bi bi-check-lg"></i>
+                    </a>
+                <?php endif; ?>
+            </td>
         </tr>
-        <tr data-type="concerto" data-day="3 Mai">
-          <td><span class="evento-tipo tipo-concerto">Concerto</span></td>
-          <td><span class="tbl-name">Concerto de Abertura – MC Melody</span></td>
-          <td><span class="tbl-date"><i class="bi bi-calendar3 me-1"></i>3 Mai · 23h30</span></td>
-          <td><span class="tbl-local"><i class="bi bi-geo-alt me-1"></i>Parque da Cidade</span></td>
-          <td><span class="tbl-rating"><i class="bi bi-star-fill"></i> 4.0</span></td>
-          <td class="tbl-actions">
-            <a href="evento.php?id=4" class="tbl-btn tbl-btn-view" title="Ver"><i class="bi bi-eye"></i></a>
-            <a href="manage_events.php?action=edit&id=4" class="tbl-btn tbl-btn-edit" title="Editar"><i class="bi bi-pencil"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('Concerto de Abertura – MC Melody')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
-        <tr data-type="ceremonia" data-day="4 Mai">
-          <td><span class="evento-tipo tipo-ceremonia">Cerimónia</span></td>
-          <td><span class="tbl-name">Cortejo Académico</span></td>
-          <td><span class="tbl-date"><i class="bi bi-calendar3 me-1"></i>4 Mai · 15h00</span></td>
-          <td><span class="tbl-local"><i class="bi bi-geo-alt me-1"></i>Reitoria UP</span></td>
-          <td><span class="tbl-rating"><i class="bi bi-star-fill"></i> 4.7</span></td>
-          <td class="tbl-actions">
-            <a href="evento.php?id=2" class="tbl-btn tbl-btn-view" title="Ver"><i class="bi bi-eye"></i></a>
-            <a href="manage_events.php?action=edit&id=2" class="tbl-btn tbl-btn-edit" title="Editar"><i class="bi bi-pencil"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('Cortejo Académico')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
-        <tr data-type="concerto" data-day="4 Mai">
-          <td><span class="evento-tipo tipo-concerto">Concerto</span></td>
-          <td><span class="tbl-name">Concerto Bruno Mars</span></td>
-          <td><span class="tbl-date"><i class="bi bi-calendar3 me-1"></i>4 Mai · 23h30</span></td>
-          <td><span class="tbl-local"><i class="bi bi-geo-alt me-1"></i>Parque da Cidade</span></td>
-          <td><span class="tbl-rating"><i class="bi bi-star-fill"></i> 4.6</span></td>
-          <td class="tbl-actions">
-            <a href="evento.php?id=5" class="tbl-btn tbl-btn-view" title="Ver"><i class="bi bi-eye"></i></a>
-            <a href="manage_events.php?action=edit&id=5" class="tbl-btn tbl-btn-edit" title="Editar"><i class="bi bi-pencil"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('Concerto Bruno Mars')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
-        <tr data-type="concerto" data-day="5 Mai">
-          <td><span class="evento-tipo tipo-concerto">Concerto</span></td>
-          <td><span class="tbl-name">Noite Heavy Metal – Metallica</span></td>
-          <td><span class="tbl-date"><i class="bi bi-calendar3 me-1"></i>5 Mai · 23h30</span></td>
-          <td><span class="tbl-local"><i class="bi bi-geo-alt me-1"></i>Parque da Cidade</span></td>
-          <td><span class="tbl-rating"><i class="bi bi-star-fill"></i> 4.8</span></td>
-          <td class="tbl-actions">
-            <a href="evento.php?id=6" class="tbl-btn tbl-btn-view" title="Ver"><i class="bi bi-eye"></i></a>
-            <a href="manage_events.php?action=edit&id=6" class="tbl-btn tbl-btn-edit" title="Editar"><i class="bi bi-pencil"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('Noite Heavy Metal – Metallica')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
-        <tr data-type="cultural" data-day="5 Mai">
-          <td><span class="evento-tipo tipo-cultural">Cultural</span></td>
-          <td><span class="tbl-name">Exposição de Arte Académica</span></td>
-          <td><span class="tbl-date"><i class="bi bi-calendar3 me-1"></i>5 Mai · 18h00</span></td>
-          <td><span class="tbl-local"><i class="bi bi-geo-alt me-1"></i>Reitoria UP</span></td>
-          <td><span class="tbl-rating"><i class="bi bi-star-fill"></i> 3.9</span></td>
-          <td class="tbl-actions">
-            <a href="evento.php?id=7" class="tbl-btn tbl-btn-view" title="Ver"><i class="bi bi-eye"></i></a>
-            <a href="manage_events.php?action=edit&id=7" class="tbl-btn tbl-btn-edit" title="Editar"><i class="bi bi-pencil"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('Exposição de Arte Académica')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
-        <tr data-type="concerto" data-day="6 Mai">
-          <td><span class="evento-tipo tipo-concerto">Concerto</span></td>
-          <td><span class="tbl-name">Noite Electrónica – Daft Punk</span></td>
-          <td><span class="tbl-date"><i class="bi bi-calendar3 me-1"></i>6 Mai · 23h00</span></td>
-          <td><span class="tbl-local"><i class="bi bi-geo-alt me-1"></i>Parque da Cidade</span></td>
-          <td><span class="tbl-rating"><i class="bi bi-star-fill"></i> 4.3</span></td>
-          <td class="tbl-actions">
-            <a href="evento.php?id=8" class="tbl-btn tbl-btn-view" title="Ver"><i class="bi bi-eye"></i></a>
-            <a href="manage_events.php?action=edit&id=8" class="tbl-btn tbl-btn-edit" title="Editar"><i class="bi bi-pencil"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('Noite Electrónica – Daft Punk')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
-        <tr data-type="ceremonia" data-day="9 Mai">
-          <td><span class="evento-tipo tipo-ceremonia">Cerimónia</span></td>
-          <td><span class="tbl-name">Queima das Fitas – Encerramento</span></td>
-          <td><span class="tbl-date"><i class="bi bi-calendar3 me-1"></i>9 Mai · 21h00</span></td>
-          <td><span class="tbl-local"><i class="bi bi-geo-alt me-1"></i>Praça dos Leões</span></td>
-          <td><span class="tbl-rating"><i class="bi bi-star-fill"></i> 4.9</span></td>
-          <td class="tbl-actions">
-            <a href="evento.php?id=21" class="tbl-btn tbl-btn-view" title="Ver"><i class="bi bi-eye"></i></a>
-            <a href="manage_events.php?action=edit&id=21" class="tbl-btn tbl-btn-edit" title="Editar"><i class="bi bi-pencil"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('Queima das Fitas – Encerramento')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
+        <?php endforeach; ?>
       </tbody>
     </table>
     <div class="manage-table-footer">
-      <span id="tableCount">8 eventos</span>
+      <span id="tableCount"><?= count($events) ?> eventos</span>
     </div>
   </div>
 </div>
  
-<!-- Delete confirmation modal -->
-<div class="modal-overlay" id="deleteModal">
-  <div class="modal-box">
-    <div class="modal-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
-    <h3>Eliminar Evento</h3>
-    <p>Tens a certeza que queres eliminar <strong id="deleteTarget"></strong>? Esta ação não pode ser desfeita.</p>
-    <div class="modal-actions">
-      <button class="btn-outline-r" onclick="closeModal()">Cancelar</button>
-      <button class="btn-danger">Eliminar</button>
-    </div>
-  </div>
-</div>
  
 <?php include '../../includes/footer.php'; ?>
  
@@ -212,13 +188,6 @@ function filterTable() {
   document.getElementById('tableCount').textContent = visible + ' evento' + (visible !== 1 ? 's' : '');
 }
  
-function confirmDelete(name) {
-  document.getElementById('deleteTarget').textContent = name;
-  document.getElementById('deleteModal').classList.add('active');
-}
-function closeModal() {
-  document.getElementById('deleteModal').classList.remove('active');
-}
 </script>
 </body>
 </html>
