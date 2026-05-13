@@ -11,17 +11,17 @@
 
       <div class="col-6 col-lg-2">
         <div class="footer-titulo">Festival</div>
-        <a href="eventos.php"  class="footer-link">Eventos</a>
-        <a href="artistas.php" class="footer-link">Artistas</a>
-        <a href="barracas.php" class="footer-link">Barracas</a>
+        <a href="/SINF1/SINF1_queima_das_fitas/pages/events.php"   class="footer-link">Eventos</a>
+        <a href="/SINF1/SINF1_queima_das_fitas/pages/artists.php"  class="footer-link">Artistas</a>
+        <a href="/SINF1/SINF1_queima_das_fitas/pages/tents.php"    class="footer-link">Barracas</a>
       </div>
 
       <div class="col-6 col-lg-2">
         <div class="footer-titulo">Conta</div>
-        <a href="login.php"    class="footer-link">Login</a>
-        <a href="register.php" class="footer-link">Registar</a>
-        <a href="agenda.php"   class="footer-link">Minha Agenda</a>
-        <a href="perfil.php"   class="footer-link">Perfil</a>
+        <a href="/SINF1/SINF1_queima_das_fitas/pages/login.php"    class="footer-link">Login</a>
+        <a href="/SINF1/SINF1_queima_das_fitas/pages/register.php" class="footer-link">Registar</a>
+        <a href="/SINF1/SINF1_queima_das_fitas/pages/agenda.php"   class="footer-link">Minha Agenda</a>
+        <a href="/SINF1/SINF1_queima_das_fitas/pages/profile.php"  class="footer-link">Perfil</a>
       </div>
     </div>
 
@@ -29,4 +29,3 @@
     <span class="footer-copy">© 2026 Queima das Fitas do Porto · Projeto SINF1</span>
   </div>
 </footer>
-

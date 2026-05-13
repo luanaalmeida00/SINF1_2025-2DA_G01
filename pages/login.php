@@ -15,7 +15,7 @@ include '../includes/bll_user.php';
 
 /* se ja tiver feito o login, redireciona para a página inicial */
 if (isset($_SESSION['user_id'])) {
-    header("Location: ../index.php");
+    header("Location: /SINF1/SINF1_queima_das_fitas/index.php");
     exit;
 }
 
@@ -33,9 +33,9 @@ if (!empty($_POST['email']) && !empty($_POST['password'])) {
 
         /* Redireciona consoante o role */
         if ($user['role_id'] == 1) {
-            header("Location: admin/dashboard.php");
+            header("Location: /SINF1/SINF1_queima_das_fitas/pages/admin/dashboard.php");
         } else {
-            header("Location: ../index.php");
+            header("Location: /SINF1/SINF1_queima_das_fitas/index.php");
         }
         exit;
     } else {
@@ -61,7 +61,7 @@ if (!empty($_POST['email']) && !empty($_POST['password'])) {
         <?php endif; ?>
 
         <div class="form-card">
-          <form action="login.php" method="POST">
+          <form action="/SINF1/SINF1_queima_das_fitas/pages/login.php" method="POST">
 
             <div class="mb-3">
               <label class="form-label">Email</label>
@@ -85,7 +85,7 @@ if (!empty($_POST['email']) && !empty($_POST['password'])) {
 
           <p class="text-center mt-3" style="font-size:0.85rem;color:#888;">
             Ainda não tens conta?
-            <a href="register.php" style="color:#6a0dad;">Regista-te aqui</a>
+            <a href="/SINF1/SINF1_queima_das_fitas/pages/register.php" style="color:#6a0dad;">Regista-te aqui</a>
           </p>
         </div>
 
