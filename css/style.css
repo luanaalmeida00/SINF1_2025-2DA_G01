@@ -838,4 +838,135 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
   padding: 0.75rem 1rem;
   font-size: 0.85rem;
 }
+
+.role-badge {
+  font-size: 0.7rem;
+  font-weight: bold;
+  padding: 0.2rem 0.55rem;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.role-admin   { background: rgba(106,13,173,0.2); color: #9b4dca; }
+.role-student { background: #222; color: #888; }
  
+/* Faculty colour dot */
+.faculty-color-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+ 
+/* =============================================
+   RATING DETAIL PAGE
+   ============================================= */
+
+.rating-detail-card {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.rating-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.25rem;
+  border-bottom: 1px solid #222;
+  background: #161616;
+}
+
+.rating-detail-avatar {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: #457B9D; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: bold; font-size: 0.85rem; flex-shrink: 0;
+}
+
+.rating-detail-user  { font-weight: bold; font-size: 0.95rem; }
+.rating-detail-email { font-size: 0.75rem; color: #888; }
+.rating-big-stars    { font-size: 1.3rem; color: #E9C46A; }
+.rating-big-num      { font-size: 0.75rem; color: #888; text-align: right; }
+
+.rating-detail-meta {
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  border-bottom: 1px solid #222;
+}
+
+.rating-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+.rating-meta-label { color: #666; display: flex; align-items: center; flex-shrink: 0; }
+.rating-meta-label i { color: #6a0dad; }
+.rating-meta-val   { color: #ccc; }
+.rating-meta-link  { color: #6a0dad; text-decoration: none; font-size: 0.8rem; }
+.rating-meta-link:hover { color: #9b4dca; text-decoration: underline; }
+
+.rating-comment-wrap { padding: 1.25rem; }
+
+.rating-panel-title {
+  font-weight: bold;
+  font-size: 0.88rem;
+  margin-bottom: 0.75rem;
+  color: #ccc;
+}
+
+.rating-comment-body {
+  background: #141414;
+  border: 1px solid #222;
+  border-left: 3px solid #6a0dad;
+  border-radius: 4px;
+  padding: 1rem 1.1rem;
+  font-size: 0.88rem;
+  color: #ccc;
+  line-height: 1.65;
+  font-style: italic;
+}
+
+.rating-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+}
+.rating-nav-btn {
+  font-size: 0.78rem;
+  color: #6a0dad;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+.rating-nav-btn:hover { color: #9b4dca; }
+.rating-nav-pos { font-size: 0.75rem; color: #555; }
+.alert-feedback {
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+.alert-success-feedback { background: rgba(42,157,143,0.12); border: 1px solid #2A9D8F; color: #2A9D8F; }
+.alert-error-feedback   { background: rgba(230,57,70,0.12);  border: 1px solid #E63946; color: #E63946; }
+
+.state-badge {
+    font-size: 0.72rem; font-weight: bold;
+    padding: 0.2rem 0.55rem; border-radius: 3px;
+    white-space: nowrap; display: inline-flex;
+    align-items: center; gap: 0.25rem;
+}
+.state-active   { background: rgba(42,157,143,0.15); color: #2A9D8F; }
+.state-inactive { background: rgba(230,57,70,0.12);  color: #E63946; }
+.tbl-btn-restore:hover { background: #2A9D8F; border-color: #2A9D8F; color: #fff; }
