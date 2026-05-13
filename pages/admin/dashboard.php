@@ -36,7 +36,7 @@ include '../../includes/header.php'; ?>
   <!-- Welcome header -->
   <div class="dash-welcome">
     <div>
-      <h1 class="dash-title">Olá, Administrador <span>👋</span></h1>
+      <h1 class="dash-title">Olá, Administrador</h1>
       <p class="dash-subtitle">Bem-vindo ao painel de controlo da Queima das Fitas 2026. Gere todos os conteúdos do festival a partir daqui.</p>
     </div>
     <div class="dash-date">
