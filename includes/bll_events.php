@@ -94,4 +94,40 @@ function createEvent(PDO $pdo, array $data): int {
     ]);
     return (int) $pdo->lastInsertId();
 }
+
+/* Vai buscar os dados completos de um evento para a página de detalhe */
+function getEventDetail(PDO $pdo, int $id): array|false {
+    $evento = db_getEventById($pdo, $id);
+    if (!$evento) return false;
+
+    /* Define a classe do badge consoante o tipo */
+    $badge_class = 'tipo-cultural';
+    if ($evento['event_type_id'] == 2) $badge_class = 'tipo-concerto';
+    if ($evento['event_type_id'] == 1) $badge_class = 'tipo-ceremonia';
+    $evento['badge_class'] = $badge_class;
+
+    return $evento;
+}
+/*Parte dos details do evento
+/* Vai buscar os artistas do evento e gera as iniciais de cada um */
+function getEventArtistsWithIniciais(PDO $pdo, int $eventId): array {
+    $artistas = db_getEventArtists($pdo, $eventId);
+
+    foreach ($artistas as &$artista) {
+        $palavras = explode(' ', $artista['name']);
+        $iniciais = '';
+        foreach ($palavras as $p) {
+            $iniciais .= strtoupper($p[0]);
+            if (strlen($iniciais) >= 2) break;
+        }
+        $artista['iniciais'] = $iniciais;
+    }
+
+    return $artistas;
+}
+
+/* Vai buscar o rating do evento */
+function getEventRating(PDO $pdo, int $eventId): array {
+    return db_getEventRating($pdo, $eventId);
+}
 ?>

@@ -84,4 +84,28 @@ function updateTent(PDO $pdo, int $id, array $data): void {
         ':id'           => $id,
     ]);
 }
+/* parte dos details */
+/* Vai buscar os dados completos de uma barraca para a página de detalhe */
+function getTentDetail(PDO $pdo, int $id): array|false {
+    return db_getTentById($pdo, $id);
+}
+
+/* Vai buscar os eventos da barraca e define o badge de cada um */
+function getTentEventsWithBadge(PDO $pdo, int $tentId): array {
+    $eventos = db_getTentEvents($pdo, $tentId);
+
+    foreach ($eventos as &$evento) {
+        $badge_class = 'tipo-cultural';
+        if ($evento['event_type_id'] == 2) $badge_class = 'tipo-concerto';
+        if ($evento['event_type_id'] == 1) $badge_class = 'tipo-ceremonia';
+        $evento['badge_class'] = $badge_class;
+    }
+
+    return $eventos;
+}
+
+/* Vai buscar o rating da barraca */
+function getTentRating(PDO $pdo, int $tentId): array {
+    return db_getTentRating($pdo, $tentId);
+}
 ?>

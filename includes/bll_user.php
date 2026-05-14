@@ -1,36 +1,31 @@
 <?php
 include_once 'db.php';
+include_once 'dal_user.php';
 
-/* aqui verifica se o utilizador existe e se a password está correta
-   Retorna o array do utilizador se ok, false se não. */
-function loginUser($email, $password) {
+/* Verifica se o utilizador existe e a password está correta */
+function loginUser(string $email, string $password): array|false {
     global $pdo;
-    $stmt = $pdo->prepare("SELECT * FROM user WHERE email = ?");
-    $stmt->execute([$email]);
-    $user = $stmt->fetch();
-
+    $user = db_getUserByEmail($pdo, $email);
     if ($user && password_verify($password, $user['password'])) {
         return $user;
     }
     return false;
 }
 
-/* aqui verifica se o email já existe na BD */
-function emailJaExiste($email) {
+/* Verifica se o email já existe na base de dados */
+function emailJaExiste(string $email): bool {
     global $pdo;
-    $stmt = $pdo->prepare("SELECT id FROM user WHERE email = ?");
-    $stmt->execute([$email]);
-    return $stmt->fetch() !== false;
+    return db_getUserByEmail($pdo, $email) !== false;
 }
 
-/* aqui regista um novo utilizador na BD */
-function registarUser($name, $email, $password) {
+/* Regista um novo utilizador na base de dados */
+function registarUser(string $name, string $email, string $password): void {
     global $pdo;
     $passwordHash = password_hash($password, PASSWORD_BCRYPT);
-    $stmt = $pdo->prepare("INSERT INTO user (name, email, password, role_id) VALUES (?, ?, ?, 2)");
-    $stmt->execute([$name, $email, $passwordHash]);
+    db_createUser($pdo, $name, $email, $passwordHash);
 }
 
+/* Vai buscar todos os utilizadores para a tabela do dashboard */
 function getAllUsersForTable(PDO $pdo): array {
     $stmt = $pdo->query("
         SELECT
@@ -48,11 +43,13 @@ function getAllUsersForTable(PDO $pdo): array {
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+/* Activa ou desactiva um utilizador */
 function setUserState(PDO $pdo, int $id, int $state): void {
     $stmt = $pdo->prepare("UPDATE user SET state = :state WHERE id = :id");
     $stmt->execute([':state' => $state, ':id' => $id]);
 }
 
+/* Muda o role de um utilizador */
 function setUserRole(PDO $pdo, int $id, int $roleId): void {
     $stmt = $pdo->prepare("UPDATE user SET role_id = :role_id WHERE id = :id");
     $stmt->execute([':role_id' => $roleId, ':id' => $id]);

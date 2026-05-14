@@ -13,41 +13,22 @@
 <?php include '../includes/header.php'; ?>
 
 <?php
-/* Ligação à base de dados */
 include '../includes/db.php';
+include '../includes/dal_artist.php';
+include '../includes/bll_artist.php';
 
-/* Vai buscar o id do artista que vem no URL (ex: artist_detail.php?id=6) */
+/* Vai buscar o id do artista que vem no URL */
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
-/* Vai buscar os dados do artista */
-$stmt = $pdo->prepare("SELECT * FROM artist WHERE id = ?");
-$stmt->execute([$id]);
-$artista = $stmt->fetch();
+/* Chama a BLL para ir buscar os dados do artista */
+$artista  = getArtistDetail($pdo, $id);
+$concertos = getArtistConcerts($pdo, $id);
 
 /* Se o artista não existir, mostra mensagem de erro */
 if (!$artista) {
-  echo '<div class="container" style="padding:3rem 0"><p style="color:#aaa">Artista não encontrado.</p></div>';
-  include '../includes/footer.php';
-  exit;
-}
-
-/* Vai buscar os concertos deste artista na Queima */
-$stmt2 = $pdo->prepare("
-  SELECT e.*
-  FROM event e
-  JOIN event_artist ea ON ea.event_id = e.id
-  WHERE ea.artist_id = ?
-  ORDER BY e.date_time ASC
-");
-$stmt2->execute([$id]);
-$concertos = $stmt2->fetchAll();
-
-/* Gera as iniciais do artista para o avatar */
-$palavras = explode(' ', $artista['name']);
-$iniciais = '';
-foreach ($palavras as $p) {
-  $iniciais .= strtoupper($p[0]);
-  if (strlen($iniciais) >= 2) break;
+    echo '<div class="container" style="padding:3rem 0"><p style="color:#aaa">Artista não encontrado.</p></div>';
+    include '../includes/footer.php';
+    exit;
 }
 ?>
 
@@ -61,8 +42,8 @@ foreach ($palavras as $p) {
         <?php if (!empty($artista['image'])): ?>
           <img src="../<?= $artista['image'] ?>" class="artista-avatar-grande-img">
         <?php else: ?>
-          <div class="artista-avatar-grande"><?= htmlspecialchars($iniciais) ?></div>
-        <?php endif; ?> 
+          <div class="artista-avatar-grande"><?= htmlspecialchars($artista['iniciais']) ?></div>
+        <?php endif; ?>
       </div>
 
       <!-- Nome, género, país e biografia -->
@@ -87,9 +68,7 @@ foreach ($palavras as $p) {
     <h2>Concertos na Queima</h2>
 
     <?php if (empty($concertos)): ?>
-      <!-- Mensagem caso não haja concertos associados -->
       <p style="color:#aaa">Sem concertos associados a este artista.</p>
-
     <?php else: ?>
       <div class="row g-3">
         <?php foreach ($concertos as $concerto): ?>
