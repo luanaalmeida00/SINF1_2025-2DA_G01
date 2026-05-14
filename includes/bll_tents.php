@@ -7,6 +7,7 @@ function getAllTentsForTable(PDO $pdo): array {
             t.location,
             t.opening_time,
             t.closing_time,
+            t.image,
             t.state,
             f.name    AS faculty_name,
             f.acronym AS faculty_acronym,
@@ -15,7 +16,7 @@ function getAllTentsForTable(PDO $pdo): array {
         FROM tent t
         JOIN faculty f ON f.id = t.faculty_id
         LEFT JOIN rating_tent rt ON rt.tent_id = t.id
-        GROUP BY t.id, t.name, t.location, t.opening_time, t.closing_time, t.state,
+        GROUP BY t.id, t.name, t.location, t.opening_time, t.closing_time, t.image, t.state,
                  f.name, f.acronym, f.color
         ORDER BY f.acronym ASC
     ");
