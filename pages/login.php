@@ -13,7 +13,7 @@
 <?php
 include '../includes/bll_user.php';
 
-/* se ja tiver feito o login, redireciona para a página inicial */
+/* Se já está logado, redireciona para a página inicial */
 if (isset($_SESSION['user_id'])) {
     header("Location: /SINF1/SINF1_queima_das_fitas/index.php");
     exit;
@@ -21,12 +21,12 @@ if (isset($_SESSION['user_id'])) {
 
 $erro = '';
 
-/* Verifica se o formulário foi submetido */
+/* Verifica se o formulário foi submetido e chama a BLL */
 if (!empty($_POST['email']) && !empty($_POST['password'])) {
     $user = loginUser($_POST['email'], $_POST['password']);
 
     if ($user) {
-        /* isto guarda os dados do utilizador na sessão */
+        /* Guarda os dados do utilizador na sessão */
         $_SESSION['user_id']   = $user['id'];
         $_SESSION['user_name'] = $user['name'];
         $_SESSION['user_role'] = $user['role_id'];
@@ -53,7 +53,7 @@ if (!empty($_POST['email']) && !empty($_POST['password'])) {
 
         <h2 class="text-center mb-4">Login</h2>
 
-        <!-- mensagem de erro se as credenciais estiverem erradas -->
+        <!-- Mensagem de erro se as credenciais estiverem erradas -->
         <?php if (!empty($erro)): ?>
           <div class="alerta-erro mb-3">
             <i class="bi bi-exclamation-circle me-2"></i><?= $erro ?>
