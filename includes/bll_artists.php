@@ -96,4 +96,26 @@ function createArtist(PDO $pdo, array $data): int {
 
     return $artistId;
 }
+
+/* Vai buscar os dados do artista e gera as iniciais para o avatar */
+function getArtistDetail(PDO $pdo, int $id): array|false {
+    $artista = db_getArtistById($pdo, $id);
+    if (!$artista) return false;
+
+    /* Gera as iniciais */
+    $palavras = explode(' ', $artista['name']);
+    $iniciais = '';
+    foreach ($palavras as $p) {
+        $iniciais .= strtoupper($p[0]);
+        if (strlen($iniciais) >= 2) break;
+    }
+    $artista['iniciais'] = $iniciais;
+
+    return $artista;
+}
+
+/* Vai buscar os concertos do artista */
+function getArtistConcerts(PDO $pdo, int $artistId): array {
+    return db_getArtistConcerts($pdo, $artistId);
+}
 ?>
