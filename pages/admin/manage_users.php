@@ -140,12 +140,13 @@ $avatarColors = ['#6a0dad','#457B9D','#E63946','#2A9D8F','#8338EC','#F4A261','#0
             <?php endif; ?>
           </td>
           <td class="tbl-actions">
+            <a href="../user_detail.php?id=<?= $u['id'] ?>" class="tbl-btn tbl-btn-view" title="Ver"><i class="bi bi-eye"></i></a>
             <?php if ($u['state']): ?>
-              <a href="manage_users.php?delete_id=<?= $u['id'] ?>" class="tbl-btn tbl-btn-del" title="Desativar"><i class="bi bi-x-lg"></i></a>
+                <a href="manage_users.php?delete_id=<?= $u['id'] ?>" class="tbl-btn tbl-btn-del" title="Desativar"><i class="bi bi-x-lg"></i></a>
             <?php else: ?>
-              <a href="manage_users.php?restore_id=<?= $u['id'] ?>" class="tbl-btn tbl-btn-restore" title="Ativar"><i class="bi bi-check-lg"></i></a>
+                <a href="manage_users.php?restore_id=<?= $u['id'] ?>" class="tbl-btn tbl-btn-restore" title="Ativar"><i class="bi bi-check-lg"></i></a>
             <?php endif; ?>
-          </td>
+            </td>
         </tr>
         <?php endforeach; ?>
       </tbody>
