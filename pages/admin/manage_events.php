@@ -96,8 +96,8 @@ if (isset($_GET['restore_id'])) {
           <th>Nome</th>
           <th>Data & Hora</th>
           <th>Local</th>
-          <th>Rating</th>
           <th>Estado</th>
+          <th>Rating</th>
           <th>Ações</th>
         </tr>
       </thead>
