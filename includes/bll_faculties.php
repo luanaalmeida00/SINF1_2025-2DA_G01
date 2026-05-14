@@ -1,4 +1,5 @@
 <?php
+
 function getAllFacultiesForTable(PDO $pdo): array {
     $stmt = $pdo->query("
         SELECT
@@ -16,8 +17,55 @@ function getAllFacultiesForTable(PDO $pdo): array {
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+
+
 function setFacultyState(PDO $pdo, int $id, int $state): void {
     $stmt = $pdo->prepare("UPDATE faculty SET state = :state WHERE id = :id");
     $stmt->execute([':state' => $state, ':id' => $id]);
+}
+
+
+
+function getFacultyById(PDO $pdo, int $id): array|false {
+    $stmt = $pdo->prepare("SELECT * FROM faculty WHERE id = :id");
+    $stmt->execute([':id' => $id]);
+    return $stmt->fetch(PDO::FETCH_ASSOC);
+}
+
+
+
+function updateFaculty(PDO $pdo, int $id, array $data): void {
+    $stmt = $pdo->prepare("
+        UPDATE faculty
+        SET name        = :name,
+            acronym     = :acronym,
+            description = :description,
+            color       = :color
+        WHERE id = :id
+    ");
+    $stmt->execute([
+        ':name'        => $data['name'],
+        ':acronym'     => $data['acronym'],
+        ':description' => $data['description'],
+        ':color'       => $data['color'],
+        ':id'          => $id,
+    ]);
+
+}
+
+
+
+function createFaculty(PDO $pdo, array $data): int {
+    $stmt = $pdo->prepare("
+        INSERT INTO faculty (name, acronym, description, color, state)
+        VALUES (:name, :acronym, :description, :color, 1)
+    ");
+    $stmt->execute([
+        ':name'        => $data['name'],
+        ':acronym'     => $data['acronym'],
+        ':description' => $data['description'],
+        ':color'       => $data['color'],
+    ]);
+    return (int) $pdo->lastInsertId();
 }
 ?>
