@@ -13,21 +13,17 @@
 <?php include '../includes/header.php'; ?>
 
 <?php
-/* Ligação à base de dados */
 include '../includes/db.php';
+include '../includes/dal_tent.php';
+include '../includes/bll_tent.php';
 
-/* Vai buscar o id da barraca que vem no URL (ex: tent_detail.php?id=1) */
+/* Vai buscar o id da barraca que vem no URL */
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
-/* Vai buscar os dados da barraca e da faculdade associada */
-$stmt = $pdo->prepare("
-    SELECT t.*, f.name AS faculdade_nome, f.acronym AS faculdade_sigla, f.color AS faculdade_cor
-    FROM tent t
-    JOIN faculty f ON f.id = t.faculty_id
-    WHERE t.id = ?
-");
-$stmt->execute([$id]);
-$barraca = $stmt->fetch();
+/* Chama a BLL para ir buscar os dados */
+$barraca = getTentDetail($pdo, $id);
+$eventos = getTentEventsWithBadge($pdo, $id);
+$rating  = getTentRating($pdo, $id);
 
 /* Se a barraca não existir, mostra mensagem de erro */
 if (!$barraca) {
@@ -35,22 +31,6 @@ if (!$barraca) {
     include '../includes/footer.php';
     exit;
 }
-
-/* Vai buscar os eventos associados a esta barraca */
-$stmt2 = $pdo->prepare("
-    SELECT e.*, et.name AS tipo_nome
-    FROM event e
-    JOIN event_type et ON et.id = e.event_type_id
-    WHERE e.tent_id = ?
-    ORDER BY e.date_time ASC
-");
-$stmt2->execute([$id]);
-$eventos = $stmt2->fetchAll();
-
-/* Vai buscar a média de avaliações da barraca */
-$stmt3 = $pdo->prepare("SELECT AVG(score) AS media, COUNT(*) AS total FROM rating_tent WHERE tent_id = ?");
-$stmt3->execute([$id]);
-$rating = $stmt3->fetch();
 ?>
 
 <!-- Cabeçalho com informação principal da barraca -->
@@ -58,16 +38,16 @@ $rating = $stmt3->fetch();
   <div class="container">
     <div class="row align-items-center g-4">
 
-      <!-- Avatar com a sigla da faculdade na cor da faculdade -->
-            <div class="col-md-3 text-center">
+      <!-- Avatar com imagem ou sigla da faculdade -->
+      <div class="col-md-3 text-center">
         <?php if (!empty($barraca['image'])): ?>
-            <img src="../<?= $barraca['image'] ?>" class="artista-avatar-grande-img">
+          <img src="../<?= $barraca['image'] ?>" class="artista-avatar-grande-img">
         <?php else: ?>
-            <div class="artista-avatar-grande" style="background: <?= htmlspecialchars($barraca['faculdade_cor']) ?>;">
+          <div class="artista-avatar-grande" style="background: <?= htmlspecialchars($barraca['faculdade_cor']) ?>;">
             <?= htmlspecialchars($barraca['faculdade_sigla']) ?>
-            </div>
+          </div>
         <?php endif; ?>
-        </div>
+      </div>
 
       <!-- Nome, faculdade, horário, local e descrição -->
       <div class="col-md-9">
@@ -117,15 +97,10 @@ $rating = $stmt3->fetch();
   <div class="container">
     <h2>Eventos nesta Barraca</h2>
     <div class="row g-3">
-      <?php foreach ($eventos as $evento):
-        /* Define a classe do badge consoante o tipo */
-        $badge_class = 'tipo-cultural';
-        if ($evento['event_type_id'] == 2) $badge_class = 'tipo-concerto';
-        if ($evento['event_type_id'] == 1) $badge_class = 'tipo-ceremonia';
-      ?>
+      <?php foreach ($eventos as $evento): ?>
         <div class="col-md-6">
           <a href="event_detail.php?id=<?= $evento['id'] ?>" class="evento-card">
-            <span class="evento-tipo <?= $badge_class ?>">
+            <span class="evento-tipo <?= $evento['badge_class'] ?>">
               <?= htmlspecialchars($evento['tipo_nome']) ?>
             </span>
             <div class="evento-data">
