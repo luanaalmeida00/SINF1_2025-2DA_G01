@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 13, 2026 at 10:52 AM
+-- Generation Time: May 14, 2026 at 07:16 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -357,12 +357,12 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`id`, `name`, `email`, `password`, `role_id`, `faculty_id`, `profile_pic`, `bio`, `state`) VALUES
-(1, 'Admin Geral', 'admin@queima.pt', 'admin123', 1, NULL, NULL, NULL, 1),
-(2, 'Ana Silva', 'ana@fe.up.pt', 'ana123', 2, 1, NULL, NULL, 1),
-(3, 'Bruno Costa', 'bruno@fbaup.pt', 'bruno123', 2, 2, NULL, NULL, 1),
-(4, 'Catarina Lopes', 'cat@fmup.pt', 'catarina123', 2, 3, NULL, NULL, 1),
-(5, 'Diogo Fernandes', 'diogo@direito.up.pt', 'diogo123', 2, 4, NULL, NULL, 1),
-(6, 'Erica Santos', 'erica@letras.up.pt', 'erica123', 2, 5, NULL, NULL, 1);
+(1, 'Admin Geral', 'admin@queima.pt', 'admin123', 1, NULL, 'images/admin.jpeg', NULL, 1),
+(2, 'Ana Silva', 'ana@fe.up.pt', 'ana123', 2, 1, 'images\\ines.jpeg', NULL, 1),
+(3, 'Bruno Costa', 'bruno@fbaup.pt', 'bruno123', 2, 2, 'images\\luis.jpeg', NULL, 1),
+(4, 'Catarina Lopes', 'cat@fmup.pt', 'catarina123', 2, 3, 'images\\elisa.jpeg', NULL, 1),
+(5, 'Diogo Fernandes', 'diogo@direito.up.pt', 'diogo123', 2, 4, 'images\\danylo.jpeg', NULL, 1),
+(6, 'Erica Santos', 'erica@letras.up.pt', 'erica123', 2, 5, 'images\\luana.jpeg', NULL, 1);
 
 --
 -- Indexes for dumped tables
@@ -459,13 +459,13 @@ ALTER TABLE `user`
 -- AUTO_INCREMENT for table `artist`
 --
 ALTER TABLE `artist`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT for table `event`
 --
 ALTER TABLE `event`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 
 --
 -- AUTO_INCREMENT for table `event_type`
@@ -507,7 +507,7 @@ ALTER TABLE `role`
 -- AUTO_INCREMENT for table `tent`
 --
 ALTER TABLE `tent`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `user`
