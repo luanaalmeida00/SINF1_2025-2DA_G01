@@ -1,3 +1,42 @@
+<?php
+include '../../includes/db.php';
+include '../../includes/bll_user.php';
+include '../../includes/header.php';
+
+// Handler de estado
+if (isset($_GET['delete_id'])) {
+    $id = (int) $_GET['delete_id'];
+    if ($id > 0) setUserState($pdo, $id, 0);
+    header('Location: manage_users.php');
+    exit;
+}
+if (isset($_GET['restore_id'])) {
+    $id = (int) $_GET['restore_id'];
+    if ($id > 0) setUserState($pdo, $id, 1);
+    header('Location: manage_users.php');
+    exit;
+}
+
+// Handler de promoção a administrador
+if (isset($_GET['promote_id'])) {
+    $id = (int) $_GET['promote_id'];
+    if ($id > 0) setUserRole($pdo, $id, 1); // 1 = Administrador
+    header('Location: manage_users.php');
+    exit;
+}
+
+$users = getAllUsersForTable($pdo);
+
+function initials(string $name): string {
+    $words = explode(' ', trim($name));
+    $i = strtoupper(substr($words[0], 0, 1));
+    if (isset($words[1])) $i .= strtoupper(substr($words[1], 0, 1));
+    return $i;
+}
+
+$avatarColors = ['#6a0dad','#457B9D','#E63946','#2A9D8F','#8338EC','#F4A261','#06A77D','#E9C46A'];
+
+?>
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -9,9 +48,7 @@
   <link href="../../css/style.css" rel="stylesheet">
 </head>
 <body>
- 
-<?php include '../../includes/header.php'; ?>
- 
+
 <!-- Breadcrumb -->
 <div class="admin-breadcrumb">
   <div class="container">
@@ -19,17 +56,17 @@
     <span class="admin-badge">Admin</span>
   </div>
 </div>
- 
+
 <div class="container" style="padding: 2.5rem 0 4rem;">
- 
+
   <!-- Page header -->
   <div class="dash-welcome">
     <div>
       <h1 class="dash-title"><i class="bi bi-people-fill me-2" style="color:#6a0dad"></i>Gerir Utilizadores</h1>
-      <p class="dash-subtitle">Consulta, edita e remove utilizadores registados na plataforma.</p>
+      <p class="dash-subtitle">Consulta e gere os utilizadores registados na plataforma.</p>
     </div>
   </div>
- 
+
   <!-- Toolbar -->
   <div class="manage-toolbar">
     <div class="manage-search">
@@ -39,12 +76,17 @@
     <div class="manage-filters">
       <select id="filterRole" onchange="filterTable()" class="manage-select">
         <option value="">Todos os roles</option>
-        <option value="estudante">Estudante</option>
-        <option value="administrador">Administrador</option>
+        <option value="Administrador">Administrador</option>
+        <option value="Estudante">Estudante</option>
+      </select>
+      <select id="filterState" onchange="filterTable()" class="manage-select">
+        <option value="">Todos os estados</option>
+        <option value="1">Ativo</option>
+        <option value="0">Inativo</option>
       </select>
     </div>
   </div>
- 
+
   <!-- Table -->
   <div class="manage-table-wrap">
     <table class="manage-table" id="userTable">
@@ -54,146 +96,109 @@
           <th>Nome</th>
           <th>Email</th>
           <th>Role</th>
-          <th>Registado em</th>
+          <th>Estado</th>
           <th>Ações</th>
         </tr>
       </thead>
       <tbody>
-        <tr data-name="ana silva ana.silva@fe.up.pt" data-role="administrador">
-          <td><div class="tbl-avatar" style="background:#6a0dad">AS</div></td>
-          <td><span class="tbl-name">Ana Silva</span></td>
-          <td><span class="tbl-local">ana.silva@fe.up.pt</span></td>
-          <td><span class="role-badge role-admin">Administrador</span></td>
-          <td><span class="tbl-local">12 Jan 2026</span></td>
+        <?php foreach ($users as $i => $u):
+          $color    = $avatarColors[$i % count($avatarColors)];
+          $name     = htmlspecialchars($u['name']);
+          $email    = htmlspecialchars($u['email']);
+          $isAdmin  = $u['role_id'] == 1;
+        ?>
+        <tr data-name="<?= strtolower($u['name'] . ' ' . $u['email']) ?>"
+            data-role="<?= htmlspecialchars($u['role_name']) ?>"
+            data-state="<?= $u['state'] ?>">
+          <td>
+            <?php if (!empty($u['profile_pic'])): ?>
+                <img src="../../<?= htmlspecialchars(str_replace('\\', '/', $u['profile_pic'])) ?>"
+                    alt="<?= $name ?>"
+                    style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid <?= $color ?>;">
+            <?php else: ?>
+                <div class="tbl-avatar" style="background:<?= $color ?>"><?= initials($u['name']) ?></div>
+            <?php endif; ?>
+            </td>
+          <td><span class="tbl-name"><?= $name ?></span></td>
+          <td><span class="tbl-local"><?= $email ?></span></td>
+          <td>
+            <?php if ($isAdmin): ?>
+              <span class="role-badge role-admin"><i class="bi bi-shield-lock me-1"></i>Administrador</span>
+            <?php else: ?>
+              <span class="role-badge role-student" style="cursor:pointer"
+                    onclick="confirmPromote(<?= $u['id'] ?>, '<?= $name ?>')"
+                    title="Clica para promover a Administrador">
+                <i class="bi bi-person me-1"></i>Estudante
+              </span>
+            <?php endif; ?>
+          </td>
+          <td>
+            <?php if ($u['state']): ?>
+              <span class="state-badge state-active"><i class="bi bi-check-lg"></i> Ativo</span>
+            <?php else: ?>
+              <span class="state-badge state-inactive"><i class="bi bi-x-lg"></i> Inativo</span>
+            <?php endif; ?>
+          </td>
           <td class="tbl-actions">
-            <a href="manage_users.php?action=view&id=1" class="tbl-btn tbl-btn-view" title="Ver"><i class="bi bi-eye"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('Ana Silva')"><i class="bi bi-trash"></i></button>
+            <?php if ($u['state']): ?>
+              <a href="manage_users.php?delete_id=<?= $u['id'] ?>" class="tbl-btn tbl-btn-del" title="Desativar"><i class="bi bi-x-lg"></i></a>
+            <?php else: ?>
+              <a href="manage_users.php?restore_id=<?= $u['id'] ?>" class="tbl-btn tbl-btn-restore" title="Ativar"><i class="bi bi-check-lg"></i></a>
+            <?php endif; ?>
           </td>
         </tr>
-        <tr data-name="joão ferreira joao.ferreira@fl.up.pt" data-role="estudante">
-          <td><div class="tbl-avatar" style="background:#457B9D">JF</div></td>
-          <td><span class="tbl-name">João Ferreira</span></td>
-          <td><span class="tbl-local">joao.ferreira@fl.up.pt</span></td>
-          <td><span class="role-badge role-student">Estudante</span></td>
-          <td><span class="tbl-local">3 Fev 2026</span></td>
-          <td class="tbl-actions">
-            <a href="manage_users.php?action=view&id=2" class="tbl-btn tbl-btn-view" title="Ver"><i class="bi bi-eye"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('João Ferreira')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
-        <tr data-name="mariana costa mariana.costa@med.up.pt" data-role="estudante">
-          <td><div class="tbl-avatar" style="background:#2A9D8F">MC</div></td>
-          <td><span class="tbl-name">Mariana Costa</span></td>
-          <td><span class="tbl-local">mariana.costa@med.up.pt</span></td>
-          <td><span class="role-badge role-student">Estudante</span></td>
-          <td><span class="tbl-local">15 Fev 2026</span></td>
-          <td class="tbl-actions">
-            <a href="manage_users.php?action=view&id=3" class="tbl-btn tbl-btn-view" title="Ver"><i class="bi bi-eye"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('Mariana Costa')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
-        <tr data-name="rui pereira rui.pereira@econ.up.pt" data-role="estudante">
-          <td><div class="tbl-avatar" style="background:#E9C46A;color:#111">RP</div></td>
-          <td><span class="tbl-name">Rui Pereira</span></td>
-          <td><span class="tbl-local">rui.pereira@econ.up.pt</span></td>
-          <td><span class="role-badge role-student">Estudante</span></td>
-          <td><span class="tbl-local">20 Fev 2026</span></td>
-          <td class="tbl-actions">
-            <a href="manage_users.php?action=view&id=4" class="tbl-btn tbl-btn-view" title="Ver"><i class="bi bi-eye"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('Rui Pereira')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
-        <tr data-name="carla lopes carla.lopes@fc.up.pt" data-role="estudante">
-          <td><div class="tbl-avatar" style="background:#8338EC">CL</div></td>
-          <td><span class="tbl-name">Carla Lopes</span></td>
-          <td><span class="tbl-local">carla.lopes@fc.up.pt</span></td>
-          <td><span class="role-badge role-student">Estudante</span></td>
-          <td><span class="tbl-local">1 Mar 2026</span></td>
-          <td class="tbl-actions">
-            <a href="manage_users.php?action=view&id=5" class="tbl-btn tbl-btn-view" title="Ver"><i class="bi bi-eye"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('Carla Lopes')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
-        <tr data-name="pedro santos pedro.santos@direito.up.pt" data-role="administrador">
-          <td><div class="tbl-avatar" style="background:#E63946">PS</div></td>
-          <td><span class="tbl-name">Pedro Santos</span></td>
-          <td><span class="tbl-local">pedro.santos@direito.up.pt</span></td>
-          <td><span class="role-badge role-admin">Administrador</span></td>
-          <td><span class="tbl-local">5 Mar 2026</span></td>
-          <td class="tbl-actions">
-            <a href="manage_users.php?action=view&id=6" class="tbl-btn tbl-btn-view" title="Ver"><i class="bi bi-eye"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('Pedro Santos')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
-        <tr data-name="inês monteiro ines.monteiro@artes.up.pt" data-role="estudante">
-          <td><div class="tbl-avatar" style="background:#F4A261;color:#111">IM</div></td>
-          <td><span class="tbl-name">Inês Monteiro</span></td>
-          <td><span class="tbl-local">ines.monteiro@artes.up.pt</span></td>
-          <td><span class="role-badge role-student">Estudante</span></td>
-          <td><span class="tbl-local">10 Mar 2026</span></td>
-          <td class="tbl-actions">
-            <a href="manage_users.php?action=view&id=7" class="tbl-btn tbl-btn-view" title="Ver"><i class="bi bi-eye"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('Inês Monteiro')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
-        <tr data-name="andré vieira andre.vieira@fe.up.pt" data-role="estudante">
-          <td><div class="tbl-avatar" style="background:#06A77D">AV</div></td>
-          <td><span class="tbl-name">André Vieira</span></td>
-          <td><span class="tbl-local">andre.vieira@fe.up.pt</span></td>
-          <td><span class="role-badge role-student">Estudante</span></td>
-          <td><span class="tbl-local">18 Abr 2026</span></td>
-          <td class="tbl-actions">
-            <a href="manage_users.php?action=view&id=8" class="tbl-btn tbl-btn-view" title="Ver"><i class="bi bi-eye"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('André Vieira')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
+        <?php endforeach; ?>
       </tbody>
     </table>
     <div class="manage-table-footer">
-      <span id="tableCount">8 utilizadores</span>
+      <span id="tableCount"><?= count($users) ?> utilizador<?= count($users) !== 1 ? 'es' : '' ?></span>
     </div>
   </div>
 </div>
- 
-<!-- Delete modal -->
-<div class="modal-overlay" id="deleteModal">
+
+<!-- Promote modal -->
+<div class="modal-overlay" id="promoteModal">
   <div class="modal-box">
-    <div class="modal-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
-    <h3>Eliminar Utilizador</h3>
-    <p>Tens a certeza que queres eliminar <strong id="deleteTarget"></strong>? Esta ação não pode ser desfeita.</p>
+    <div class="modal-icon" style="color:#6a0dad"><i class="bi bi-shield-lock-fill"></i></div>
+    <h3>Promover a Administrador</h3>
+    <p>Tens a certeza que queres tornar <strong id="promoteTarget"></strong> em Administrador? Esta ação dá acesso total ao painel de gestão.</p>
     <div class="modal-actions">
       <button class="btn-outline-r" onclick="closeModal()">Cancelar</button>
-      <button class="btn-danger">Eliminar</button>
+      <a id="promoteConfirmBtn" href="#" class="btn-roxo">Promover</a>
     </div>
   </div>
 </div>
- 
+
 <?php include '../../includes/footer.php'; ?>
- 
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 function filterTable() {
   const search = document.getElementById('searchInput').value.toLowerCase();
   const role   = document.getElementById('filterRole').value;
+  const state  = document.getElementById('filterState').value;
   const rows   = document.querySelectorAll('#userTable tbody tr');
   let visible  = 0;
   rows.forEach(row => {
-    const name     = row.dataset.name;
-    const rowRole  = row.dataset.role;
-    const matchSearch = name.includes(search);
-    const matchRole   = !role || rowRole === role;
-    const show = matchSearch && matchRole;
+    const matchSearch = row.dataset.name.includes(search);
+    const matchRole   = !role  || row.dataset.role  === role;
+    const matchState  = !state || row.dataset.state === state;
+    const show = matchSearch && matchRole && matchState;
     row.style.display = show ? '' : 'none';
     if (show) visible++;
   });
-  document.getElementById('tableCount').textContent = visible + ' utilizador' + (visible !== 1 ? 'es' : '');
+  document.getElementById('tableCount').textContent =
+    visible + ' utilizador' + (visible !== 1 ? 'es' : '');
 }
-function confirmDelete(name) {
-  document.getElementById('deleteTarget').textContent = name;
-  document.getElementById('deleteModal').classList.add('active');
+
+function confirmPromote(id, name) {
+  document.getElementById('promoteTarget').textContent = name;
+  document.getElementById('promoteConfirmBtn').href = 'manage_users.php?promote_id=' + id;
+  document.getElementById('promoteModal').classList.add('active');
 }
+
 function closeModal() {
-  document.getElementById('deleteModal').classList.remove('active');
+  document.getElementById('promoteModal').classList.remove('active');
 }
 </script>
 </body>
