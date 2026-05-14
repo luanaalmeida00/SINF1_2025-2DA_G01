@@ -13,16 +13,16 @@
 <?php
 include '../includes/bll_user.php';
 
-/* se ja tiver feito o login, redireciona para a página inicial */
+/* Se já está logado, redireciona para a página inicial */
 if (isset($_SESSION['user_id'])) {
-    header("Location: ../index.php");
+    header("Location: /SINF1/SINF1_queima_das_fitas/index.php");
     exit;
 }
 
-$erro   = '';
+$erro    = '';
 $sucesso = '';
 
-/* aqui verifica se o formulário foi submetido */
+/* Chama a BLL para verificar e registar o utilizador */
 if (!empty($_POST['name']) && !empty($_POST['email']) && !empty($_POST['password']) && !empty($_POST['password_confirm'])) {
 
     if ($_POST['password'] !== $_POST['password_confirm']) {
@@ -47,14 +47,14 @@ if (!empty($_POST['name']) && !empty($_POST['email']) && !empty($_POST['password
 
         <h2 class="text-center mb-4">Criar Conta</h2>
 
-        <!-- mensagem de erro -->
+        <!-- Mensagem de erro -->
         <?php if (!empty($erro)): ?>
           <div class="alerta-erro mb-3">
             <i class="bi bi-exclamation-circle me-2"></i><?= $erro ?>
           </div>
         <?php endif; ?>
 
-        <!-- mensagem de sucesso -->
+        <!-- Mensagem de sucesso -->
         <?php if (!empty($sucesso)): ?>
           <div class="alerta-sucesso mb-3">
             <i class="bi bi-check-circle me-2"></i><?= $sucesso ?>
@@ -62,7 +62,7 @@ if (!empty($_POST['name']) && !empty($_POST['email']) && !empty($_POST['password
         <?php endif; ?>
 
         <div class="form-card">
-          <form action="register.php" method="POST">
+          <form action="/SINF1/SINF1_queima_das_fitas/pages/register.php" method="POST">
 
             <div class="mb-3">
               <label class="form-label">Nome completo</label>
@@ -100,7 +100,7 @@ if (!empty($_POST['name']) && !empty($_POST['email']) && !empty($_POST['password
 
           <p class="text-center mt-3" style="font-size:0.85rem;color:#888;">
             Já tens conta?
-            <a href="login.php" style="color:#6a0dad;">Inicia sessão aqui</a>
+            <a href="/SINF1/SINF1_queima_das_fitas/pages/login.php" style="color:#6a0dad;">Inicia sessão aqui</a>
           </p>
         </div>
 
