@@ -41,7 +41,7 @@ $tents = getAllTentsForTable($pdo);
 <div class="admin-breadcrumb">
   <div class="container">
     <span>
-      <a href="http://localhost/SINF/SINF1_queima_das_fitas/pages/admin/dashboard.php" class="admin-bc-link">
+      <a href="dashboard.php" class="admin-bc-link">
         <i class="bi bi-shield-lock me-1"></i>Dashboard
       </a>
       <span class="admin-bc-sep">/</span> Gerir Barracas

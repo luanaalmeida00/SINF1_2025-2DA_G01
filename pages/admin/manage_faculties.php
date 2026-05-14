@@ -1,3 +1,26 @@
+<?php
+include '../../includes/db.php';
+include '../../includes/bll_faculties.php';
+include '../../includes/header.php';
+
+if (isset($_GET['delete_id'])) {
+    $id = (int) $_GET['delete_id'];
+    if ($id > 0) setFacultyState($pdo, $id, 0);
+    header('Location: manage_faculties.php');
+    exit;
+}
+if (isset($_GET['restore_id'])) {
+    $id = (int) $_GET['restore_id'];
+    if ($id > 0) setFacultyState($pdo, $id, 1);
+    header('Location: manage_faculties.php');
+    exit;
+}
+
+$faculties = getAllFacultiesForTable($pdo);
+
+// Cores claras que precisam de texto escuro
+$lightColors = ['#E9C46A', '#F4A261', '#FFFFFF', '#FFD700'];
+?>
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -9,9 +32,7 @@
   <link href="../../css/style.css" rel="stylesheet">
 </head>
 <body>
- 
-<?php include '../../includes/header.php'; ?>
- 
+
 <!-- Breadcrumb -->
 <div class="admin-breadcrumb">
   <div class="container">
@@ -19,26 +40,33 @@
     <span class="admin-badge">Admin</span>
   </div>
 </div>
- 
+
 <div class="container" style="padding: 2.5rem 0 4rem;">
- 
+
   <!-- Page header -->
   <div class="dash-welcome">
     <div>
       <h1 class="dash-title"><i class="bi bi-building me-2" style="color:#2A9D8F"></i>Gerir Faculdades</h1>
       <p class="dash-subtitle">Cria, edita e remove faculdades associadas ao festival.</p>
     </div>
-    <a href="manage_faculties.php?action=create" class="btn-roxo"><i class="bi bi-plus-lg me-2"></i>Nova Faculdade</a>
+    <a href="new_faculty.php" class="btn-roxo"><i class="bi bi-plus-lg me-2"></i>Nova Faculdade</a>
   </div>
- 
+
   <!-- Toolbar -->
   <div class="manage-toolbar">
     <div class="manage-search">
       <i class="bi bi-search"></i>
       <input type="text" placeholder="Pesquisar faculdade..." id="searchInput" oninput="filterTable()">
     </div>
+    <div class="manage-filters">
+      <select id="filterState" onchange="filterTable()" class="manage-select">
+        <option value="">Todos os estados</option>
+        <option value="1">Ativa</option>
+        <option value="0">Inativa</option>
+      </select>
+    </div>
   </div>
- 
+
   <!-- Table -->
   <div class="manage-table-wrap">
     <table class="manage-table" id="facultyTable">
@@ -49,141 +77,84 @@
           <th>Nome</th>
           <th>Cor</th>
           <th>Barracas</th>
+          <th>Estado</th>
           <th>Ações</th>
         </tr>
       </thead>
       <tbody>
-        <tr data-name="feup faculdade de engenharia">
-          <td><div class="tbl-avatar" style="background:#0055A5;font-size:0.6rem">FEUP</div></td>
-          <td><span class="tbl-name">FEUP</span></td>
-          <td><span class="tbl-local">Faculdade de Engenharia</span></td>
-          <td><span class="faculty-color-dot" style="background:#0055A5"></span><span class="tbl-local">#0055A5</span></td>
-          <td><span class="tbl-count">1 barraca</span></td>
+        <?php foreach ($faculties as $f):
+          $color     = htmlspecialchars($f['color'] ?: '#6a0dad');
+          $textColor = in_array($f['color'], $lightColors) ? '#111' : '#fff';
+          $acronym   = htmlspecialchars($f['acronym']);
+          $name      = htmlspecialchars($f['name']);
+          $fontSize  = strlen($f['acronym']) > 4 ? '0.55rem' : '0.6rem';
+        ?>
+        <tr data-name="<?= strtolower($f['acronym'] . ' ' . $f['name']) ?>"
+            data-state="<?= $f['state'] ?>">
+          <td>
+            <div class="tbl-avatar"
+                 style="background:<?= $color ?>;color:<?= $textColor ?>;font-size:<?= $fontSize ?>">
+              <?= $acronym ?>
+            </div>
+          </td>
+          <td><span class="tbl-name"><?= $acronym ?></span></td>
+          <td><span class="tbl-local"><?= $name ?></span></td>
+          <td>
+            <?php if ($f['color']): ?>
+              <span class="faculty-color-dot" style="background:<?= $color ?>"></span>
+              <span class="tbl-local"><?= $color ?></span>
+            <?php else: ?>
+              <span class="tbl-local" style="color:#555">—</span>
+            <?php endif; ?>
+          </td>
+          <td>
+            <span class="tbl-count">
+              <?= $f['tent_count'] ?> barraca<?= $f['tent_count'] != 1 ? 's' : '' ?>
+            </span>
+          </td>
+          <td>
+            <?php if ($f['state']): ?>
+              <span class="state-badge state-active"><i class="bi bi-check-lg"></i> Ativa</span>
+            <?php else: ?>
+              <span class="state-badge state-inactive"><i class="bi bi-x-lg"></i> Inativa</span>
+            <?php endif; ?>
+          </td>
           <td class="tbl-actions">
-            <a href="manage_faculties.php?action=edit&id=1" class="tbl-btn tbl-btn-edit" title="Editar"><i class="bi bi-pencil"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('FEUP')"><i class="bi bi-trash"></i></button>
+            <a href="edit_faculty.php?id=<?= $f['id'] ?>" class="tbl-btn tbl-btn-edit" title="Editar"><i class="bi bi-pencil"></i></a>
+            <?php if ($f['state']): ?>
+              <a href="manage_faculties.php?delete_id=<?= $f['id'] ?>" class="tbl-btn tbl-btn-del" title="Desativar"><i class="bi bi-x-lg"></i></a>
+            <?php else: ?>
+              <a href="manage_faculties.php?restore_id=<?= $f['id'] ?>" class="tbl-btn tbl-btn-restore" title="Ativar"><i class="bi bi-check-lg"></i></a>
+            <?php endif; ?>
           </td>
         </tr>
-        <tr data-name="fbaup faculdade de belas artes">
-          <td><div class="tbl-avatar" style="background:#E63946;font-size:0.55rem">FBAUP</div></td>
-          <td><span class="tbl-name">FBAUP</span></td>
-          <td><span class="tbl-local">Faculdade de Belas Artes</span></td>
-          <td><span class="faculty-color-dot" style="background:#E63946"></span><span class="tbl-local">#E63946</span></td>
-          <td><span class="tbl-count">1 barraca</span></td>
-          <td class="tbl-actions">
-            <a href="manage_faculties.php?action=edit&id=2" class="tbl-btn tbl-btn-edit" title="Editar"><i class="bi bi-pencil"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('FBAUP')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
-        <tr data-name="fmup faculdade de medicina">
-          <td><div class="tbl-avatar" style="background:#2A9D8F;font-size:0.6rem">FMUP</div></td>
-          <td><span class="tbl-name">FMUP</span></td>
-          <td><span class="tbl-local">Faculdade de Medicina</span></td>
-          <td><span class="faculty-color-dot" style="background:#2A9D8F"></span><span class="tbl-local">#2A9D8F</span></td>
-          <td><span class="tbl-count">1 barraca</span></td>
-          <td class="tbl-actions">
-            <a href="manage_faculties.php?action=edit&id=3" class="tbl-btn tbl-btn-edit" title="Editar"><i class="bi bi-pencil"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('FMUP')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
-        <tr data-name="fdup faculdade de direito">
-          <td><div class="tbl-avatar" style="background:#E9C46A;color:#111;font-size:0.6rem">FDUP</div></td>
-          <td><span class="tbl-name">FDUP</span></td>
-          <td><span class="tbl-local">Faculdade de Direito</span></td>
-          <td><span class="faculty-color-dot" style="background:#E9C46A"></span><span class="tbl-local">#E9C46A</span></td>
-          <td><span class="tbl-count">1 barraca</span></td>
-          <td class="tbl-actions">
-            <a href="manage_faculties.php?action=edit&id=4" class="tbl-btn tbl-btn-edit" title="Editar"><i class="bi bi-pencil"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('FDUP')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
-        <tr data-name="flup faculdade de letras">
-          <td><div class="tbl-avatar" style="background:#8338EC;font-size:0.6rem">FLUP</div></td>
-          <td><span class="tbl-name">FLUP</span></td>
-          <td><span class="tbl-local">Faculdade de Letras</span></td>
-          <td><span class="faculty-color-dot" style="background:#8338EC"></span><span class="tbl-local">#8338EC</span></td>
-          <td><span class="tbl-count">1 barraca</span></td>
-          <td class="tbl-actions">
-            <a href="manage_faculties.php?action=edit&id=5" class="tbl-btn tbl-btn-edit" title="Editar"><i class="bi bi-pencil"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('FLUP')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
-        <tr data-name="fep faculdade de economia">
-          <td><div class="tbl-avatar" style="background:#F4A261;color:#111;font-size:0.65rem">FEP</div></td>
-          <td><span class="tbl-name">FEP</span></td>
-          <td><span class="tbl-local">Faculdade de Economia</span></td>
-          <td><span class="faculty-color-dot" style="background:#F4A261"></span><span class="tbl-local">#F4A261</span></td>
-          <td><span class="tbl-count">1 barraca</span></td>
-          <td class="tbl-actions">
-            <a href="manage_faculties.php?action=edit&id=6" class="tbl-btn tbl-btn-edit" title="Editar"><i class="bi bi-pencil"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('FEP')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
-        <tr data-name="fcup faculdade de ciências">
-          <td><div class="tbl-avatar" style="background:#457B9D;font-size:0.6rem">FCUP</div></td>
-          <td><span class="tbl-name">FCUP</span></td>
-          <td><span class="tbl-local">Faculdade de Ciências</span></td>
-          <td><span class="faculty-color-dot" style="background:#457B9D"></span><span class="tbl-local">#457B9D</span></td>
-          <td><span class="tbl-count">1 barraca</span></td>
-          <td class="tbl-actions">
-            <a href="manage_faculties.php?action=edit&id=7" class="tbl-btn tbl-btn-edit" title="Editar"><i class="bi bi-pencil"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('FCUP')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
-        <tr data-name="icbas instituto biomédico">
-          <td><div class="tbl-avatar" style="background:#06A77D;font-size:0.55rem">ICBAS</div></td>
-          <td><span class="tbl-name">ICBAS</span></td>
-          <td><span class="tbl-local">Instituto Biomédico</span></td>
-          <td><span class="faculty-color-dot" style="background:#06A77D"></span><span class="tbl-local">#06A77D</span></td>
-          <td><span class="tbl-count">1 barraca</span></td>
-          <td class="tbl-actions">
-            <a href="manage_faculties.php?action=edit&id=8" class="tbl-btn tbl-btn-edit" title="Editar"><i class="bi bi-pencil"></i></a>
-            <button class="tbl-btn tbl-btn-del" title="Eliminar" onclick="confirmDelete('ICBAS')"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
+        <?php endforeach; ?>
       </tbody>
     </table>
     <div class="manage-table-footer">
-      <span id="tableCount">8 faculdades</span>
+      <span id="tableCount"><?= count($faculties) ?> faculdade<?= count($faculties) !== 1 ? 's' : '' ?></span>
     </div>
   </div>
 </div>
- 
-<!-- Delete modal -->
-<div class="modal-overlay" id="deleteModal">
-  <div class="modal-box">
-    <div class="modal-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
-    <h3>Eliminar Faculdade</h3>
-    <p>Tens a certeza que queres eliminar <strong id="deleteTarget"></strong>? Esta ação irá remover também a barraca associada.</p>
-    <div class="modal-actions">
-      <button class="btn-outline-r" onclick="closeModal()">Cancelar</button>
-      <button class="btn-danger">Eliminar</button>
-    </div>
-  </div>
-</div>
- 
+
 <?php include '../../includes/footer.php'; ?>
- 
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 function filterTable() {
   const search = document.getElementById('searchInput').value.toLowerCase();
+  const state  = document.getElementById('filterState').value;
   const rows   = document.querySelectorAll('#facultyTable tbody tr');
   let visible  = 0;
   rows.forEach(row => {
-    const name = row.dataset.name;
-    const show = name.includes(search);
+    const matchSearch = row.dataset.name.includes(search);
+    const matchState  = !state || row.dataset.state === state;
+    const show = matchSearch && matchState;
     row.style.display = show ? '' : 'none';
     if (show) visible++;
   });
-  document.getElementById('tableCount').textContent = visible + ' faculdade' + (visible !== 1 ? 's' : '');
-}
-function confirmDelete(name) {
-  document.getElementById('deleteTarget').textContent = name;
-  document.getElementById('deleteModal').classList.add('active');
-}
-function closeModal() {
-  document.getElementById('deleteModal').classList.remove('active');
+  document.getElementById('tableCount').textContent =
+    visible + ' faculdade' + (visible !== 1 ? 's' : '');
 }
 </script>
 </body>
