@@ -13,22 +13,17 @@
 <?php include '../includes/header.php'; ?>
 
 <?php
-/* Ligação à base de dados */
 include '../includes/db.php';
+include '../includes/dal_event.php';
+include '../includes/bll_event.php';
 
 /* Vai buscar o id do evento que vem no URL */
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
-/* Vai buscar os dados do evento, incluindo o tipo e a barraca se existir */
-$stmt = $pdo->prepare("
-    SELECT e.*, et.name AS tipo_nome, t.name AS barraca_nome
-    FROM event e
-    JOIN event_type et ON et.id = e.event_type_id
-    LEFT JOIN tent t ON t.id = e.tent_id
-    WHERE e.id = ?
-");
-$stmt->execute([$id]);
-$evento = $stmt->fetch();
+/* Chama a BLL para ir buscar os dados */
+$evento   = getEventDetail($pdo, $id);
+$artistas = getEventArtistsWithIniciais($pdo, $id);
+$rating   = getEventRating($pdo, $id);
 
 /* Se o evento não existir, mostra mensagem de erro */
 if (!$evento) {
@@ -36,26 +31,6 @@ if (!$evento) {
     include '../includes/footer.php';
     exit;
 }
-
-/* Vai buscar os artistas associados a este evento */
-$stmt2 = $pdo->prepare("
-    SELECT a.*
-    FROM artist a
-    JOIN event_artist ea ON ea.artist_id = a.id
-    WHERE ea.event_id = ?
-");
-$stmt2->execute([$id]);
-$artistas = $stmt2->fetchAll();
-
-/* Vai buscar a média de avaliações do evento */
-$stmt3 = $pdo->prepare("SELECT AVG(score) AS media, COUNT(*) AS total FROM rating_events WHERE event_id = ?");
-$stmt3->execute([$id]);
-$rating = $stmt3->fetch();
-
-/* Define a classe do badge consoante o tipo de evento */
-$badge_class = 'tipo-cultural';
-if ($evento['event_type_id'] == 2) $badge_class = 'tipo-concerto';
-if ($evento['event_type_id'] == 1) $badge_class = 'tipo-ceremonia';
 ?>
 
 <!-- Cabeçalho com informação principal do evento -->
@@ -64,25 +39,25 @@ if ($evento['event_type_id'] == 1) $badge_class = 'tipo-ceremonia';
     <div class="row align-items-center g-4">
 
       <!-- Imagem ou ícone do evento -->
-    <div class="col-md-3 text-center">
-    <?php if (!empty($evento['image'])): ?>
-        <img src="../<?= $evento['image'] ?>" class="artista-avatar-grande-img">
-    <?php else: ?>
-        <div class="artista-avatar-grande">
-        <?php if ($evento['event_type_id'] == 2): ?>
-            <i class="bi bi-music-note-beamed"></i>
-        <?php elseif ($evento['event_type_id'] == 1): ?>
-            <i class="bi bi-mortarboard"></i>
+      <div class="col-md-3 text-center">
+        <?php if (!empty($evento['image'])): ?>
+          <img src="../<?= $evento['image'] ?>" class="artista-avatar-grande-img">
         <?php else: ?>
-            <i class="bi bi-star"></i>
+          <div class="artista-avatar-grande">
+            <?php if ($evento['event_type_id'] == 2): ?>
+              <i class="bi bi-music-note-beamed"></i>
+            <?php elseif ($evento['event_type_id'] == 1): ?>
+              <i class="bi bi-mortarboard"></i>
+            <?php else: ?>
+              <i class="bi bi-star"></i>
+            <?php endif; ?>
+          </div>
         <?php endif; ?>
-        </div>
-    <?php endif; ?>
-    </div>
+      </div>
 
       <!-- Nome, tipo, data, local e descrição -->
       <div class="col-md-9">
-        <span class="evento-tipo <?= $badge_class ?>">
+        <span class="evento-tipo <?= $evento['badge_class'] ?>">
           <?= htmlspecialchars($evento['tipo_nome']) ?>
         </span>
         <h1 style="font-size:2.2rem;font-weight:bold;margin-top:0.5rem;">
@@ -132,21 +107,13 @@ if ($evento['event_type_id'] == 1) $badge_class = 'tipo-ceremonia';
   <div class="container">
     <h2>Artistas</h2>
     <div class="row g-2">
-      <?php foreach ($artistas as $artista):
-        /* Gera as iniciais do artista para o avatar */
-        $palavras = explode(' ', $artista['name']);
-        $iniciais = '';
-        foreach ($palavras as $p) {
-          $iniciais .= strtoupper($p[0]);
-          if (strlen($iniciais) >= 2) break;
-        }
-      ?>
+      <?php foreach ($artistas as $artista): ?>
         <div class="col-md-6 col-lg-4">
           <a href="artist_detail.php?id=<?= $artista['id'] ?>" class="artista-item">
             <?php if (!empty($artista['image'])): ?>
-                <img src="../<?= $artista['image'] ?>" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+              <img src="../<?= $artista['image'] ?>" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;">
             <?php else: ?>
-                <div class="artista-sigla"><?= htmlspecialchars($iniciais) ?></div>
+              <div class="artista-sigla"><?= htmlspecialchars($artista['iniciais']) ?></div>
             <?php endif; ?>
             <div>
               <div class="artista-nome"><?= htmlspecialchars($artista['name']) ?></div>
