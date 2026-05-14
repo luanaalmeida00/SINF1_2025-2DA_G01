@@ -112,9 +112,16 @@ $tents = getAllTentsForTable($pdo);
         ?>
         <tr data-name="<?= strtolower($acronym . ' ' . $faculty) ?>" data-hours="<?= $openHour ?>">
           <td>
-            <div class="tbl-avatar" style="background:<?= $color ?>;color:<?= $textColor ?>;font-size:<?= strlen($acronym) > 4 ? '0.55rem' : '0.6rem' ?>">
-              <?= $acronym ?>
-            </div>
+            <?php if ($tent['image']): ?>
+              <img src="../../<?= htmlspecialchars(str_replace('\\', '/', $tent['image'])) ?>"
+                  alt="<?= $acronym ?>"
+                  style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid <?= $color ?>;">
+            <?php else: ?>
+              <div class="tbl-avatar"
+                  style="background:<?= $color ?>;color:<?= $textColor ?>;font-size:<?= strlen($acronym) > 4 ? '0.55rem' : '0.6rem' ?>">
+                <?= $acronym ?>
+              </div>
+            <?php endif; ?>
           </td>
           <td><span class="tbl-name"><?= $acronym ?></span></td>
           <td><span class="tbl-local"><?= $faculty ?></span></td>
