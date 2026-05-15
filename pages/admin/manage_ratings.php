@@ -164,9 +164,15 @@ $monthMap = [
             data-stars="<?= $r['score'] ?>"
             data-state="<?= $r['state'] ?>">
           <td>
-            <div class="tbl-avatar" style="background:<?= $color ?>;color:<?= $textColor ?>">
-              <?= $initials ?>
-            </div>
+            <?php if (!empty($r['profile_pic'])): ?>
+              <img src="../../<?= htmlspecialchars(str_replace('\\', '/', $r['profile_pic'])) ?>"
+                  alt="<?= $userName ?>"
+                  style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid <?= $color ?>;">
+            <?php else: ?>
+              <div class="tbl-avatar" style="background:<?= $color ?>;color:<?= $textColor ?>">
+                <?= $initials ?>
+              </div>
+            <?php endif; ?>
           </td>
           <td><span class="tbl-name"><?= $userName ?></span></td>
           <td><span class="tbl-local"><?= $target ?></span></td>
@@ -186,14 +192,18 @@ $monthMap = [
             <?php endif; ?>
           </td>
           <td class="tbl-actions">
+            <a href="rating_detail.php?id=<?= $r['id'] ?>&type=<?= $r['type'] ?>"
+              class="tbl-btn tbl-btn-view" title="Ver detalhe">
+              <i class="bi bi-eye"></i>
+            </a>
             <?php if ($r['state']): ?>
               <a href="manage_ratings.php?delete_id=<?= $r['id'] ?>&type=<?= $r['type'] ?>"
-                 class="tbl-btn tbl-btn-del" title="Desativar">
+                class="tbl-btn tbl-btn-del" title="Desativar">
                 <i class="bi bi-x-lg"></i>
               </a>
             <?php else: ?>
               <a href="manage_ratings.php?restore_id=<?= $r['id'] ?>&type=<?= $r['type'] ?>"
-                 class="tbl-btn tbl-btn-restore" title="Ativar">
+                class="tbl-btn tbl-btn-restore" title="Ativar">
                 <i class="bi bi-check-lg"></i>
               </a>
             <?php endif; ?>

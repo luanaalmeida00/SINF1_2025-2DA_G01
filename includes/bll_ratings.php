@@ -9,6 +9,7 @@ function getAllRatingsForTable(PDO $pdo): array {
             re.created_at,
             re.state,
             u.name  AS user_name,
+            u.profile_pic, 
             e.name  AS target_name,
             'evento' AS type,
             re.event_id AS target_id
@@ -24,6 +25,7 @@ function getAllRatingsForTable(PDO $pdo): array {
             rt.created_at,
             rt.state,
             u.name  AS user_name,
+            u.profile_pic, 
             t.name  AS target_name,
             'barraca' AS type,
             rt.tent_id AS target_id
