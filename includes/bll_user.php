@@ -27,31 +27,34 @@ function registarUser(string $name, string $email, string $password): void {
 
 /* Vai buscar todos os utilizadores para a tabela do dashboard */
 function getAllUsersForTable(PDO $pdo): array {
-    $stmt = $pdo->query("
-        SELECT
-            u.id,
-            u.name,
-            u.email,
-            u.profile_pic,
-            u.state,
-            r.name AS role_name,
-            r.id   AS role_id
-        FROM user u
-        JOIN role r ON r.id = u.role_id
-        ORDER BY u.name ASC
-    ");
-    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    return db_getAllUsers($pdo);
 }
 
 /* Activa ou desactiva um utilizador */
 function setUserState(PDO $pdo, int $id, int $state): void {
-    $stmt = $pdo->prepare("UPDATE user SET state = :state WHERE id = :id");
-    $stmt->execute([':state' => $state, ':id' => $id]);
+    db_setUserState($pdo, $id, $state);
 }
 
 /* Muda o role de um utilizador */
 function setUserRole(PDO $pdo, int $id, int $roleId): void {
-    $stmt = $pdo->prepare("UPDATE user SET role_id = :role_id WHERE id = :id");
-    $stmt->execute([':role_id' => $roleId, ':id' => $id]);
+    db_setUserRole($pdo, $id, $roleId);
+}
+
+/* Verifica se o formulário foi submetido e trata o registo */
+function processarRegisto(): array {
+    if (empty($_POST['name']) || empty($_POST['email']) || empty($_POST['password']) || empty($_POST['password_confirm'])) {
+        return ['erro' => '', 'sucesso' => ''];
+    }
+
+    if ($_POST['password'] !== $_POST['password_confirm']) {
+        return ['erro' => 'As passwords não coincidem.', 'sucesso' => ''];
+    }
+
+    if (emailJaExiste($_POST['email'])) {
+        return ['erro' => 'Este email já está registado.', 'sucesso' => ''];
+    }
+
+    registarUser($_POST['name'], $_POST['email'], $_POST['password']);
+    return ['erro' => '', 'sucesso' => 'Conta criada com sucesso! Podes fazer login agora.'];
 }
 ?>

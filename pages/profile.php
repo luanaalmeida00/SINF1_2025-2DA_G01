@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once '../includes/db.php';
+require_once '../includes/bll_profile.php';
 
 // Simulação de sessão — troca por autenticação real quando tiveres
 if (!isset($_SESSION['user_id'])) {
@@ -10,98 +10,66 @@ $uid = $_SESSION['user_id'];
 
 // ── Guardar perfil ──
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['acao'] === 'perfil') {
-    $stmt = $pdo->prepare("UPDATE user SET name=?, email=?, bio=?, faculty_id=? WHERE id=?");
-    $stmt->execute([
-        trim($_POST['nome'] . ' ' . $_POST['apelido']),
+    actualizarPerfil(
+        $uid,
+        trim($_POST['nome']),
+        trim($_POST['apelido']),
         trim($_POST['email']),
         trim($_POST['bio']),
-        $_POST['faculty_id'] ?: null,
-        $uid
-    ]);
+        $_POST['faculty_id']
+    );
     $msgPerfil = 'Perfil actualizado com sucesso.';
 }
 
 // ── Alterar password ──
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['acao'] === 'password') {
-    $user = $pdo->prepare("SELECT password FROM user WHERE id=?");
-    $user->execute([$uid]);
-    $hash = $user->fetchColumn();
-
-    if (!password_verify($_POST['pw_atual'], $hash)) {
-        $msgPw = ['erro', 'Palavra-passe actual incorrecta.'];
-    } elseif (strlen($_POST['pw_nova']) < 8) {
-        $msgPw = ['erro', 'A nova palavra-passe deve ter pelo menos 8 caracteres.'];
-    } elseif ($_POST['pw_nova'] !== $_POST['pw_conf']) {
-        $msgPw = ['erro', 'As palavras-passe não coincidem.'];
-    } else {
-        $stmt = $pdo->prepare("UPDATE user SET password=? WHERE id=?");
-        $stmt->execute([password_hash($_POST['pw_nova'], PASSWORD_DEFAULT), $uid]);
-        $msgPw = ['ok', 'Palavra-passe actualizada com sucesso.'];
-    }
+    $msgPw = alterarPassword($uid, $_POST['pw_atual'], $_POST['pw_nova'], $_POST['pw_conf']);
 }
 
 // ── Remover da agenda ──
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['acao'] === 'remover_agenda') {
-    $stmt = $pdo->prepare("DELETE FROM personal_agenda WHERE user_id=? AND event_id=?");
-    $stmt->execute([$uid, $_POST['event_id']]);
+    removerDaAgenda($uid, (int)$_POST['event_id']);
     header('Location: perfil.php?tab=agenda');
     exit;
 }
 
 // ── Apagar avaliação de evento ──
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['acao'] === 'apagar_av_evento') {
-    $stmt = $pdo->prepare("DELETE FROM rating_events WHERE user_id=? AND event_id=?");
-    $stmt->execute([$uid, $_POST['event_id']]);
+    apagarAvaliacaoEvento($uid, (int)$_POST['event_id']);
     header('Location: perfil.php?tab=avaliacoes');
     exit;
 }
 
 // ── Apagar avaliação de barraca ──
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['acao'] === 'apagar_av_barraca') {
-    $stmt = $pdo->prepare("DELETE FROM rating_tent WHERE user_id=? AND tent_id=?");
-    $stmt->execute([$uid, $_POST['tent_id']]);
+    apagarAvaliacaoBarraca($uid, (int)$_POST['tent_id']);
     header('Location: perfil.php?tab=avaliacoes');
     exit;
 }
 
 // ── Submeter avaliação ──
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['acao'] === 'avaliar') {
-    $score = max(1, min(5, (int)$_POST['estrelas']));
-    $comentario = trim($_POST['comentario']) ?: null;
-    if ($_POST['tipo'] === 'evento') {
-        $stmt = $pdo->prepare("INSERT INTO rating_events (user_id, event_id, score, comment) VALUES (?,?,?,?)
-                               ON DUPLICATE KEY UPDATE score=VALUES(score), comment=VALUES(comment)");
-        $stmt->execute([$uid, $_POST['item_id'], $score, $comentario]);
-    } else {
-        $stmt = $pdo->prepare("INSERT INTO rating_tent (user_id, tent_id, score, comment) VALUES (?,?,?,?)
-                               ON DUPLICATE KEY UPDATE score=VALUES(score), comment=VALUES(comment)");
-        $stmt->execute([$uid, $_POST['item_id'], $score, $comentario]);
-    }
+    submeterAvaliacao(
+        $uid,
+        $_POST['tipo'],
+        (int)$_POST['item_id'],
+        (int)$_POST['estrelas'],
+        trim($_POST['comentario']) ?: null
+    );
     header('Location: perfil.php?tab=avaliacoes');
     exit;
 }
 
-// ── Buscar dados do utilizador ──
-$stmt = $pdo->prepare("SELECT u.*, f.name AS fac_name, f.acronym, r.name AS role_name
-                        FROM user u
-                        LEFT JOIN faculty f ON f.id = u.faculty_id
-                        LEFT JOIN role r ON r.id = u.role_id
-                        WHERE u.id = ?");
-$stmt->execute([$uid]);
-$user = $stmt->fetch();
+// ── Buscar dados ──
+$user        = getPerfilUser($uid);
+$agenda      = getAgendaUser($uid);
+$avEventos   = getAvaliacoesEventos($uid);
+$avBarracas  = getAvaliacoesBarracas($uid);
+$faculdades  = getFaculdades();
+$todosEventos  = getTodosEventos();
+$todasBarracas = getTodasBarracas();
 
-// ── Agenda ──
-$agenda = $pdo->prepare("
-    SELECT e.id, e.name, e.date_time, e.location, et.name AS tipo
-    FROM personal_agenda pa
-    JOIN event e ON e.id = pa.event_id
-    JOIN event_type et ON et.id = e.event_type_id
-    WHERE pa.user_id = ?
-    ORDER BY e.date_time
-");
-$agenda->execute([$uid]);
-$agenda = $agenda->fetchAll();
-
+// ── Lógica de agenda ──
 $agora = new DateTime();
 $proxEvento = null;
 foreach ($agenda as $ev) {
@@ -120,40 +88,10 @@ foreach ($agenda as $ev) {
 $contagensAgenda = ['Concerto' => 0, 'Cerimónia Académica' => 0, 'Atividade Cultural' => 0];
 foreach ($agenda as $ev) $contagensAgenda[$ev['tipo']] = ($contagensAgenda[$ev['tipo']] ?? 0) + 1;
 
-// ── Avaliações de eventos ──
-$avEventos = $pdo->prepare("
-    SELECT re.*, e.name AS ev_name, e.date_time, et.name AS tipo
-    FROM rating_events re
-    JOIN event e ON e.id = re.event_id
-    JOIN event_type et ON et.id = e.event_type_id
-    WHERE re.user_id = ?
-    ORDER BY re.created_at DESC
-");
-$avEventos->execute([$uid]);
-$avEventos = $avEventos->fetchAll();
-
-// ── Avaliações de barracas ──
-$avBarracas = $pdo->prepare("
-    SELECT rt.*, t.name AS tent_name, f.name AS fac_name
-    FROM rating_tent rt
-    JOIN tent t ON t.id = rt.tent_id
-    JOIN faculty f ON f.id = t.faculty_id
-    WHERE rt.user_id = ?
-    ORDER BY rt.created_at DESC
-");
-$avBarracas->execute([$uid]);
-$avBarracas = $avBarracas->fetchAll();
-
-$totalAv = count($avEventos) + count($avBarracas);
-$somaAv = array_sum(array_column($avEventos, 'score')) + array_sum(array_column($avBarracas, 'score'));
-$mediaAv = $totalAv > 0 ? round($somaAv / $totalAv, 1) : 0;
-
-// ── Faculdades para o select ──
-$faculdades = $pdo->query("SELECT id, name, acronym FROM faculty ORDER BY name")->fetchAll();
-
-// ── Eventos e barracas para o form de avaliação ──
-$todosEventos = $pdo->query("SELECT id, name FROM event ORDER BY date_time")->fetchAll();
-$todasBarracas = $pdo->query("SELECT t.id, t.name FROM tent t ORDER BY t.name")->fetchAll();
+// ── Estatísticas avaliações ──
+$totalAv  = count($avEventos) + count($avBarracas);
+$somaAv   = array_sum(array_column($avEventos, 'score')) + array_sum(array_column($avBarracas, 'score'));
+$mediaAv  = $totalAv > 0 ? round($somaAv / $totalAv, 1) : 0;
 
 // Tab activa
 $tabActiva = $_GET['tab'] ?? 'tab-perfil';
@@ -161,7 +99,7 @@ if (!in_array($tabActiva, ['tab-perfil','tab-agenda','tab-avaliacoes','tab-segur
 
 // Helpers
 $tipoClasse = ['Concerto'=>'tipo-concerto','Cerimónia Académica'=>'tipo-ceremonia','Atividade Cultural'=>'tipo-cultural'];
-$mesesPT = ['01'=>'Jan','02'=>'Fev','03'=>'Mar','04'=>'Abr','05'=>'Mai','06'=>'Jun','07'=>'Jul','08'=>'Ago','09'=>'Set','10'=>'Out','11'=>'Nov','12'=>'Dez'];
+$mesesPT    = ['01'=>'Jan','02'=>'Fev','03'=>'Mar','04'=>'Abr','05'=>'Mai','06'=>'Jun','07'=>'Jul','08'=>'Ago','09'=>'Set','10'=>'Out','11'=>'Nov','12'=>'Dez'];
 
 function estrelas(int $score): string {
     $html = '';
@@ -173,12 +111,11 @@ function estrelas(int $score): string {
     return $html;
 }
 
-$iniciais = implode('', array_map(fn($w) => strtoupper($w[0]), explode(' ', $user['name'])));
-$iniciais = substr($iniciais, 0, 2);
-
+$iniciais  = implode('', array_map(fn($w) => strtoupper($w[0]), explode(' ', $user['name'])));
+$iniciais  = substr($iniciais, 0, 2);
 $nomeParts = explode(' ', $user['name'], 2);
-$nomeP = $nomeParts[0] ?? '';
-$apelidoP = $nomeParts[1] ?? '';
+$nomeP     = $nomeParts[0] ?? '';
+$apelidoP  = $nomeParts[1] ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="pt">
