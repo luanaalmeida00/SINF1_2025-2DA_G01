@@ -109,7 +109,15 @@ $avatarColors = ['#6a0dad','#457B9D','#E63946','#2A9D8F','#8338EC','#F4A261','#0
         <tr data-name="<?= strtolower($a['name']) ?>"
             data-country="<?= strtolower($a['country'] ?? '') ?>"
             data-state="<?= $a['state'] ?>">
-          <td><div class="tbl-avatar" style="background:<?= $color ?>"><?= initials($a['name']) ?></div></td>
+          <td>
+            <?php if (!empty($a['image'])): ?>
+                <img src="../../<?= htmlspecialchars(str_replace('\\', '/', $a['image'])) ?>"
+                    alt="<?= $name ?>"
+                    style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid <?= $color ?>;">
+            <?php else: ?>
+                <div class="tbl-avatar" style="background:<?= $color ?>"><?= initials($a['name']) ?></div>
+            <?php endif; ?>
+            </td>
           <td><span class="tbl-name"><?= $name ?></span></td>
           <td><span class="tbl-tag"><?= $genre ?></span></td>
           <td><span class="tbl-local"><?= $country ?></span></td>
