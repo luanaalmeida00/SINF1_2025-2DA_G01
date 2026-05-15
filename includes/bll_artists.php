@@ -6,11 +6,12 @@ function getAllArtistsForTable(PDO $pdo): array {
             a.name,
             a.genre,
             a.country,
+            a.image,
             a.state,
             COUNT(ea.event_id) AS event_count
         FROM artist a
         LEFT JOIN event_artist ea ON ea.artist_id = a.id
-        GROUP BY a.id, a.name, a.genre, a.country, a.state
+        GROUP BY a.id, a.name, a.genre, a.country, a.image, a.state
         ORDER BY a.name ASC
     ");
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
