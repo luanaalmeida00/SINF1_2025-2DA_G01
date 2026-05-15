@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 15-Maio-2026 às 22:57
--- Versão do servidor: 10.4.32-MariaDB
--- versão do PHP: 8.2.12
+-- Generation Time: May 15, 2026 at 10:51 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,13 +18,13 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Banco de dados: `queima_das_fitas`
+-- Database: `queima_das_fitas`
 --
 
 -- --------------------------------------------------------
 
 --
--- Estrutura da tabela `artist`
+-- Table structure for table `artist`
 --
 
 CREATE TABLE `artist` (
@@ -38,7 +38,7 @@ CREATE TABLE `artist` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Extraindo dados da tabela `artist`
+-- Dumping data for table `artist`
 --
 
 INSERT INTO `artist` (`id`, `name`, `genre`, `country`, `biography`, `image`, `state`) VALUES
@@ -62,7 +62,7 @@ INSERT INTO `artist` (`id`, `name`, `genre`, `country`, `biography`, `image`, `s
 -- --------------------------------------------------------
 
 --
--- Estrutura da tabela `event`
+-- Table structure for table `event`
 --
 
 CREATE TABLE `event` (
@@ -78,7 +78,7 @@ CREATE TABLE `event` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Extraindo dados da tabela `event`
+-- Dumping data for table `event`
 --
 
 INSERT INTO `event` (`id`, `name`, `description`, `date_time`, `location`, `event_type_id`, `tent_id`, `image`, `state`) VALUES
@@ -107,7 +107,7 @@ INSERT INTO `event` (`id`, `name`, `description`, `date_time`, `location`, `even
 -- --------------------------------------------------------
 
 --
--- Estrutura da tabela `event_artist`
+-- Table structure for table `event_artist`
 --
 
 CREATE TABLE `event_artist` (
@@ -116,7 +116,7 @@ CREATE TABLE `event_artist` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Extraindo dados da tabela `event_artist`
+-- Dumping data for table `event_artist`
 --
 
 INSERT INTO `event_artist` (`event_id`, `artist_id`) VALUES
@@ -140,7 +140,7 @@ INSERT INTO `event_artist` (`event_id`, `artist_id`) VALUES
 -- --------------------------------------------------------
 
 --
--- Estrutura da tabela `event_type`
+-- Table structure for table `event_type`
 --
 
 CREATE TABLE `event_type` (
@@ -149,7 +149,7 @@ CREATE TABLE `event_type` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Extraindo dados da tabela `event_type`
+-- Dumping data for table `event_type`
 --
 
 INSERT INTO `event_type` (`id`, `name`) VALUES
@@ -160,7 +160,7 @@ INSERT INTO `event_type` (`id`, `name`) VALUES
 -- --------------------------------------------------------
 
 --
--- Estrutura da tabela `faculty`
+-- Table structure for table `faculty`
 --
 
 CREATE TABLE `faculty` (
@@ -173,7 +173,7 @@ CREATE TABLE `faculty` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Extraindo dados da tabela `faculty`
+-- Dumping data for table `faculty`
 --
 
 INSERT INTO `faculty` (`id`, `name`, `acronym`, `description`, `color`, `state`) VALUES
@@ -189,7 +189,7 @@ INSERT INTO `faculty` (`id`, `name`, `acronym`, `description`, `color`, `state`)
 -- --------------------------------------------------------
 
 --
--- Estrutura da tabela `personal_agenda`
+-- Table structure for table `personal_agenda`
 --
 
 CREATE TABLE `personal_agenda` (
@@ -199,7 +199,7 @@ CREATE TABLE `personal_agenda` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Extraindo dados da tabela `personal_agenda`
+-- Dumping data for table `personal_agenda`
 --
 
 INSERT INTO `personal_agenda` (`id`, `user_id`, `event_id`) VALUES
@@ -222,7 +222,7 @@ INSERT INTO `personal_agenda` (`id`, `user_id`, `event_id`) VALUES
 -- --------------------------------------------------------
 
 --
--- Estrutura da tabela `rating_events`
+-- Table structure for table `rating_events`
 --
 
 CREATE TABLE `rating_events` (
@@ -235,7 +235,7 @@ CREATE TABLE `rating_events` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Extraindo dados da tabela `rating_events`
+-- Dumping data for table `rating_events`
 --
 
 INSERT INTO `rating_events` (`id`, `user_id`, `event_id`, `score`, `comment`, `created_at`) VALUES
@@ -253,7 +253,7 @@ INSERT INTO `rating_events` (`id`, `user_id`, `event_id`, `score`, `comment`, `c
 -- --------------------------------------------------------
 
 --
--- Estrutura da tabela `rating_tent`
+-- Table structure for table `rating_tent`
 --
 
 CREATE TABLE `rating_tent` (
@@ -266,7 +266,7 @@ CREATE TABLE `rating_tent` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Extraindo dados da tabela `rating_tent`
+-- Dumping data for table `rating_tent`
 --
 
 INSERT INTO `rating_tent` (`id`, `user_id`, `tent_id`, `score`, `comment`, `created_at`) VALUES
@@ -284,7 +284,7 @@ INSERT INTO `rating_tent` (`id`, `user_id`, `tent_id`, `score`, `comment`, `crea
 -- --------------------------------------------------------
 
 --
--- Estrutura da tabela `role`
+-- Table structure for table `role`
 --
 
 CREATE TABLE `role` (
@@ -293,7 +293,7 @@ CREATE TABLE `role` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Extraindo dados da tabela `role`
+-- Dumping data for table `role`
 --
 
 INSERT INTO `role` (`id`, `name`) VALUES
@@ -303,7 +303,7 @@ INSERT INTO `role` (`id`, `name`) VALUES
 -- --------------------------------------------------------
 
 --
--- Estrutura da tabela `tent`
+-- Table structure for table `tent`
 --
 
 CREATE TABLE `tent` (
@@ -319,7 +319,7 @@ CREATE TABLE `tent` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Extraindo dados da tabela `tent`
+-- Dumping data for table `tent`
 --
 
 INSERT INTO `tent` (`id`, `name`, `faculty_id`, `location`, `opening_time`, `closing_time`, `description`, `image`, `state`) VALUES
@@ -335,7 +335,7 @@ INSERT INTO `tent` (`id`, `name`, `faculty_id`, `location`, `opening_time`, `clo
 -- --------------------------------------------------------
 
 --
--- Estrutura da tabela `user`
+-- Table structure for table `user`
 --
 
 CREATE TABLE `user` (
@@ -351,7 +351,7 @@ CREATE TABLE `user` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Extraindo dados da tabela `user`
+-- Dumping data for table `user`
 --
 
 INSERT INTO `user` (`id`, `name`, `email`, `password`, `role_id`, `faculty_id`, `profile_pic`, `bio`, `state`) VALUES
@@ -363,17 +363,17 @@ INSERT INTO `user` (`id`, `name`, `email`, `password`, `role_id`, `faculty_id`, 
 (6, 'Erica Santos', 'erica@letras.up.pt', 'erica123', 2, 5, NULL, NULL, 1);
 
 --
--- Índices para tabelas despejadas
+-- Indexes for dumped tables
 --
 
 --
--- Índices para tabela `artist`
+-- Indexes for table `artist`
 --
 ALTER TABLE `artist`
   ADD PRIMARY KEY (`id`);
 
 --
--- Índices para tabela `event`
+-- Indexes for table `event`
 --
 ALTER TABLE `event`
   ADD PRIMARY KEY (`id`),
@@ -382,28 +382,28 @@ ALTER TABLE `event`
   ADD KEY `idx_event_type` (`event_type_id`);
 
 --
--- Índices para tabela `event_artist`
+-- Indexes for table `event_artist`
 --
 ALTER TABLE `event_artist`
   ADD PRIMARY KEY (`event_id`,`artist_id`),
   ADD KEY `fk_ea_artist` (`artist_id`);
 
 --
--- Índices para tabela `event_type`
+-- Indexes for table `event_type`
 --
 ALTER TABLE `event_type`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `name` (`name`);
 
 --
--- Índices para tabela `faculty`
+-- Indexes for table `faculty`
 --
 ALTER TABLE `faculty`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `acronym` (`acronym`);
 
 --
--- Índices para tabela `personal_agenda`
+-- Indexes for table `personal_agenda`
 --
 ALTER TABLE `personal_agenda`
   ADD PRIMARY KEY (`id`),
@@ -411,7 +411,7 @@ ALTER TABLE `personal_agenda`
   ADD KEY `fk_pa_event` (`event_id`);
 
 --
--- Índices para tabela `rating_events`
+-- Indexes for table `rating_events`
 --
 ALTER TABLE `rating_events`
   ADD PRIMARY KEY (`id`),
@@ -419,7 +419,7 @@ ALTER TABLE `rating_events`
   ADD KEY `event_id` (`event_id`);
 
 --
--- Índices para tabela `rating_tent`
+-- Indexes for table `rating_tent`
 --
 ALTER TABLE `rating_tent`
   ADD PRIMARY KEY (`id`),
@@ -427,21 +427,21 @@ ALTER TABLE `rating_tent`
   ADD KEY `tent_id` (`tent_id`);
 
 --
--- Índices para tabela `role`
+-- Indexes for table `role`
 --
 ALTER TABLE `role`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `name` (`name`);
 
 --
--- Índices para tabela `tent`
+-- Indexes for table `tent`
 --
 ALTER TABLE `tent`
   ADD PRIMARY KEY (`id`),
   ADD KEY `idx_tent_faculty` (`faculty_id`);
 
 --
--- Índices para tabela `user`
+-- Indexes for table `user`
 --
 ALTER TABLE `user`
   ADD PRIMARY KEY (`id`),
@@ -450,116 +450,116 @@ ALTER TABLE `user`
   ADD KEY `fk_user_faculty` (`faculty_id`);
 
 --
--- AUTO_INCREMENT de tabelas despejadas
+-- AUTO_INCREMENT for dumped tables
 --
 
 --
--- AUTO_INCREMENT de tabela `artist`
+-- AUTO_INCREMENT for table `artist`
 --
 ALTER TABLE `artist`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
--- AUTO_INCREMENT de tabela `event`
+-- AUTO_INCREMENT for table `event`
 --
 ALTER TABLE `event`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
--- AUTO_INCREMENT de tabela `event_type`
+-- AUTO_INCREMENT for table `event_type`
 --
 ALTER TABLE `event_type`
   MODIFY `id` tinyint(3) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT de tabela `faculty`
+-- AUTO_INCREMENT for table `faculty`
 --
 ALTER TABLE `faculty`
   MODIFY `id` smallint(5) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
--- AUTO_INCREMENT de tabela `personal_agenda`
+-- AUTO_INCREMENT for table `personal_agenda`
 --
 ALTER TABLE `personal_agenda`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
--- AUTO_INCREMENT de tabela `rating_events`
+-- AUTO_INCREMENT for table `rating_events`
 --
 ALTER TABLE `rating_events`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
--- AUTO_INCREMENT de tabela `rating_tent`
+-- AUTO_INCREMENT for table `rating_tent`
 --
 ALTER TABLE `rating_tent`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
--- AUTO_INCREMENT de tabela `role`
+-- AUTO_INCREMENT for table `role`
 --
 ALTER TABLE `role`
   MODIFY `id` tinyint(3) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT de tabela `tent`
+-- AUTO_INCREMENT for table `tent`
 --
 ALTER TABLE `tent`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
--- AUTO_INCREMENT de tabela `user`
+-- AUTO_INCREMENT for table `user`
 --
 ALTER TABLE `user`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- Restrições para despejos de tabelas
+-- Constraints for dumped tables
 --
 
 --
--- Limitadores para a tabela `event`
+-- Constraints for table `event`
 --
 ALTER TABLE `event`
   ADD CONSTRAINT `fk_event_tent` FOREIGN KEY (`tent_id`) REFERENCES `tent` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_event_type` FOREIGN KEY (`event_type_id`) REFERENCES `event_type` (`id`);
 
 --
--- Limitadores para a tabela `event_artist`
+-- Constraints for table `event_artist`
 --
 ALTER TABLE `event_artist`
   ADD CONSTRAINT `fk_ea_artist` FOREIGN KEY (`artist_id`) REFERENCES `artist` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `fk_ea_event` FOREIGN KEY (`event_id`) REFERENCES `event` (`id`) ON DELETE CASCADE;
 
 --
--- Limitadores para a tabela `personal_agenda`
+-- Constraints for table `personal_agenda`
 --
 ALTER TABLE `personal_agenda`
   ADD CONSTRAINT `fk_pa_event` FOREIGN KEY (`event_id`) REFERENCES `event` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `fk_pa_user` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE CASCADE;
 
 --
--- Limitadores para a tabela `rating_events`
+-- Constraints for table `rating_events`
 --
 ALTER TABLE `rating_events`
   ADD CONSTRAINT `rating_events_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`),
   ADD CONSTRAINT `rating_events_ibfk_2` FOREIGN KEY (`event_id`) REFERENCES `event` (`id`);
 
 --
--- Limitadores para a tabela `rating_tent`
+-- Constraints for table `rating_tent`
 --
 ALTER TABLE `rating_tent`
   ADD CONSTRAINT `rating_tent_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`),
   ADD CONSTRAINT `rating_tent_ibfk_2` FOREIGN KEY (`tent_id`) REFERENCES `tent` (`id`);
 
 --
--- Limitadores para a tabela `tent`
+-- Constraints for table `tent`
 --
 ALTER TABLE `tent`
   ADD CONSTRAINT `fk_tent_faculty` FOREIGN KEY (`faculty_id`) REFERENCES `faculty` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Limitadores para a tabela `user`
+-- Constraints for table `user`
 --
 ALTER TABLE `user`
   ADD CONSTRAINT `fk_user_faculty` FOREIGN KEY (`faculty_id`) REFERENCES `faculty` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
