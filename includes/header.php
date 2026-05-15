@@ -13,6 +13,7 @@
         <li class="nav-item"><a class="nav-link" href="/SINF1/SINF1_queima_das_fitas/pages/events.php">Eventos</a></li>
         <li class="nav-item"><a class="nav-link" href="/SINF1/SINF1_queima_das_fitas/pages/artists.php">Artistas</a></li>
         <li class="nav-item"><a class="nav-link" href="/SINF1/SINF1_queima_das_fitas/pages/tents.php">Barracas</a></li>
+        <li class="nav-item"><a class="nav-link" href="/SINF1/SINF1_queima_das_fitas/pages/faculties.php">Faculdades</a></li>
 
         <?php if (isset($_SESSION['user_id'])): ?>
           <!-- aqui o user ja fez login, logo mostra o nome e botão de logout -->
