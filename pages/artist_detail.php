@@ -14,7 +14,7 @@
 
 <?php
 include '../includes/db.php';
-include '../includes/dal_artist.php';
+include '../includes/dal_artists.php';
 include '../includes/bll_artist.php';
 
 /* Vai buscar o id do artista que vem no URL */
