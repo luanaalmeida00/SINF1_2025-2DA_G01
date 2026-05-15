@@ -14,8 +14,8 @@
 
 <?php
 include '../includes/db.php';
-include '../includes/dal_tent.php';
-include '../includes/bll_tent.php';
+include '../includes/dal_tents.php';
+include '../includes/bll_tents.php';
 
 /* Vai buscar o id da barraca que vem no URL */
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;

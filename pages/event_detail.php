@@ -14,8 +14,8 @@
 
 <?php
 include '../includes/db.php';
-include '../includes/dal_event.php';
-include '../includes/bll_event.php';
+include '../includes/dal_events.php';
+include '../includes/bll_events.php';
 
 /* Vai buscar o id do evento que vem no URL */
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
