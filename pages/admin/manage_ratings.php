@@ -164,9 +164,15 @@ $monthMap = [
             data-stars="<?= $r['score'] ?>"
             data-state="<?= $r['state'] ?>">
           <td>
-            <div class="tbl-avatar" style="background:<?= $color ?>;color:<?= $textColor ?>">
-              <?= $initials ?>
-            </div>
+            <?php if (!empty($r['profile_pic'])): ?>
+              <img src="../../<?= htmlspecialchars(str_replace('\\', '/', $r['profile_pic'])) ?>"
+                  alt="<?= $userName ?>"
+                  style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid <?= $color ?>;">
+            <?php else: ?>
+              <div class="tbl-avatar" style="background:<?= $color ?>;color:<?= $textColor ?>">
+                <?= $initials ?>
+              </div>
+            <?php endif; ?>
           </td>
           <td><span class="tbl-name"><?= $userName ?></span></td>
           <td><span class="tbl-local"><?= $target ?></span></td>
