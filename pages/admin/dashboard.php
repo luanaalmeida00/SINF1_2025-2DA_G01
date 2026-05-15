@@ -95,6 +95,10 @@ include '../../includes/header.php'; ?>
           <a href="manage_events.php" class="btn-roxo w-100 text-center mb-2"><i class="bi bi-grid me-2"></i>Gerir Eventos</a>
           <a href="new_event.php" class="btn-outline-r w-100 text-center" style="font-size:0.82rem"><i class="bi bi-plus-lg me-1"></i>Novo Evento</a>
         </div>
+        <div class="d-flex gap-2 mt-1">
+            <a href="import_export.php?export=events" class="btn-outline-r text-center flex-fill" style="font-size:0.75rem"><i class="bi bi-download me-1"></i>Export CSV</a>
+            <a href="import_export.php?entity=events" class="btn-outline-r text-center flex-fill" style="font-size:0.75rem"><i class="bi bi-upload me-1"></i>Import CSV</a>
+        </div>
         <div class="manage-quick-links">
           <pre></pre>
         </div>
@@ -115,6 +119,10 @@ include '../../includes/header.php'; ?>
           <a href="manage_artists.php" class="btn-roxo w-100 text-center mb-2"><i class="bi bi-grid me-2"></i>Gerir Artistas</a>
           <a href="new_artist.php" class="btn-outline-r w-100 text-center" style="font-size:0.82rem"><i class="bi bi-plus-lg me-1"></i>Novo Artista</a>
         </div>
+        <div class="d-flex gap-2 mt-1">
+            <a href="import_export.php?export=artists" class="btn-outline-r text-center flex-fill" style="font-size:0.75rem"><i class="bi bi-download me-1"></i>Export CSV</a>
+            <a href="import_export.php?entity=artists" class="btn-outline-r text-center flex-fill" style="font-size:0.75rem"><i class="bi bi-upload me-1"></i>Import CSV</a>
+        </div>
         <div class="manage-quick-links">
           <pre></pre>
         </div>
@@ -134,6 +142,10 @@ include '../../includes/header.php'; ?>
         <div class="manage-actions">
           <a href="manage_tents.php" class="btn-roxo w-100 text-center mb-2"><i class="bi bi-grid me-2"></i>Gerir Barracas</a>
           <a href="new_tent.php" class="btn-outline-r w-100 text-center" style="font-size:0.82rem"><i class="bi bi-plus-lg me-1"></i>Nova Barraca</a>
+        </div>
+        <div class="d-flex gap-2 mt-1">
+            <a href="import_export.php?export=tents" class="btn-outline-r text-center flex-fill" style="font-size:0.75rem"><i class="bi bi-download me-1"></i>Export CSV</a>
+            <a href="import_export.php?entity=tents" class="btn-outline-r text-center flex-fill" style="font-size:0.75rem"><i class="bi bi-upload me-1"></i>Import CSV</a>
         </div>
         <div class="manage-quick-links">
           <pre></pre>
