@@ -1,37 +1,33 @@
 <?php
+include_once 'dal_dashboard.php';
+
+/* Devolve o total de eventos */
 function countEventos(PDO $pdo): int {
-    $stmt = $pdo->query("SELECT COUNT(*) FROM `event`");
-    return (int) $stmt->fetchColumn();
+    return db_countEventos($pdo);
 }
 
+/* Devolve o total de artistas */
 function countArtistas(PDO $pdo): int {
-    $stmt = $pdo->query("SELECT COUNT(*) FROM `artist`");
-    return (int) $stmt->fetchColumn();
+    return db_countArtistas($pdo);
 }
 
+/* Devolve o total de faculdades */
 function countFaculdades(PDO $pdo): int {
-    $stmt = $pdo->query("SELECT COUNT(*) FROM `faculty`");
-    return (int) $stmt->fetchColumn();
+    return db_countFaculdades($pdo);
 }
 
+/* Devolve o total de utilizadores */
 function countUtilizadores(PDO $pdo): int {
-    $stmt = $pdo->query("SELECT COUNT(*) FROM `user`");
-    return (int) $stmt->fetchColumn();
+    return db_countUtilizadores($pdo);
 }
 
+/* Devolve o total de barracas */
 function countBarracas(PDO $pdo): int {
-    $stmt = $pdo->query("SELECT COUNT(*) FROM `tent`");
-    return (int) $stmt->fetchColumn();
+    return db_countBarracas($pdo);
 }
 
+/* Devolve o total de avaliações */
 function countAvaliacoes(PDO $pdo): int {
-    $stmt = $pdo->query("
-        SELECT (
-            (SELECT COUNT(*) FROM `rating_events`) +
-            (SELECT COUNT(*) FROM `rating_tent`)
-        ) AS total
-    ");
-    return (int) $stmt->fetchColumn();
+    return db_countAvaliacoes($pdo);
 }
-
 ?>
