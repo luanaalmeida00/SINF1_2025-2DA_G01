@@ -6,8 +6,8 @@ include_once 'dal_user.php';
 function loginUser(string $email, string $password): array|false {
     global $pdo;
     $user = db_getUserByEmail($pdo, $email);
-    if ($user && password_verify($password, $user['password'])) {
-        return $user;
+   if ($user && $password == $user['password']) {
+    return $user;
     }
     return false;
 }
@@ -21,8 +21,7 @@ function emailJaExiste(string $email): bool {
 /* Regista um novo utilizador na base de dados */
 function registarUser(string $name, string $email, string $password): void {
     global $pdo;
-    $passwordHash = password_hash($password, PASSWORD_BCRYPT);
-    db_createUser($pdo, $name, $email, $passwordHash);
+    db_createUser($pdo, $name, $email, $password);
 }
 
 /* Vai buscar todos os utilizadores para a tabela do dashboard */
