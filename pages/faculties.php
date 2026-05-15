@@ -1,11 +1,6 @@
 <?php
-require_once '../includes/db.php';
-$faculdades = $pdo->query("
-    SELECT f.*, t.opening_time, t.closing_time
-    FROM faculty f
-    LEFT JOIN tent t ON t.faculty_id = f.id
-    ORDER BY f.name
-")->fetchAll();
+require_once '../includes/blls_faculties.php';
+$faculdades = getFaculdades();
 ?>
 <!DOCTYPE html>
 <html lang="pt">
@@ -65,7 +60,6 @@ $faculdades = $pdo->query("
   </section>
 
   <?php include '../includes/footer.php'; ?>
-  
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

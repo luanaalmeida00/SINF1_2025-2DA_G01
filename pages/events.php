@@ -1,25 +1,14 @@
 <?php
-require_once '../includes/db.php';
-$eventos = $pdo->query("
-    SELECT e.*, et.name AS tipo
-    FROM event e
-    JOIN event_type et ON et.id = e.event_type_id
-    ORDER BY e.date_time
-")->fetchAll();
-
-// Agrupar por dia
-$porDia = [];
-foreach ($eventos as $ev) {
-    $dia = date('Y-m-d', strtotime($ev['date_time']));
-    $porDia[$dia][] = $ev;
-}
+require_once '../includes/blls_events.php';
+$eventos = getEventos();
+$porDia  = agruparEventosPorDia($eventos);
 
 $tipoClasse = [
     'Concerto'            => 'tipo-concerto',
     'Cerimónia Académica' => 'tipo-ceremonia',
     'Atividade Cultural'  => 'tipo-cultural',
 ];
-$diasPT = ['Sunday'=>'Domingo','Monday'=>'Segunda-feira','Tuesday'=>'Terça-feira','Wednesday'=>'Quarta-feira','Thursday'=>'Quinta-feira','Friday'=>'Sexta-feira','Saturday'=>'Sábado'];
+$diasPT  = ['Sunday'=>'Domingo','Monday'=>'Segunda-feira','Tuesday'=>'Terça-feira','Wednesday'=>'Quarta-feira','Thursday'=>'Quinta-feira','Friday'=>'Sexta-feira','Saturday'=>'Sábado'];
 $mesesPT = ['01'=>'Janeiro','02'=>'Fevereiro','03'=>'Março','04'=>'Abril','05'=>'Maio','06'=>'Junho','07'=>'Julho','08'=>'Agosto','09'=>'Setembro','10'=>'Outubro','11'=>'Novembro','12'=>'Dezembro'];
 ?>
 <!DOCTYPE html>
@@ -89,10 +78,10 @@ $mesesPT = ['01'=>'Janeiro','02'=>'Fevereiro','03'=>'Março','04'=>'Abril','05'=
       <div class="d-flex flex-column gap-2 mb-2">
         <?php foreach ($evsDia as $ev):
           $tipoKey = strtolower(str_replace(['ó','ê','â'], ['o','e','a'], $ev['tipo']));
-          $tipoKey = preg_replace('/[^a-z]/', '', $tipoKey); // ex: "ceremonia", "concerto", "atividadecultural"
-          if (str_contains($tipoKey, 'cultural')) $tipoKey = 'cultural';
-          if (str_contains($tipoKey, 'cerim'))    $tipoKey = 'ceremonia';
-          if (str_contains($tipoKey, 'concerto')) $tipoKey = 'concerto';
+          $tipoKey = preg_replace('/[^a-z]/', '', $tipoKey);
+          if (str_contains($tipoKey, 'cultural'))  $tipoKey = 'cultural';
+          if (str_contains($tipoKey, 'cerim'))     $tipoKey = 'ceremonia';
+          if (str_contains($tipoKey, 'concerto'))  $tipoKey = 'concerto';
           $classe = $tipoClasse[$ev['tipo']] ?? 'tipo-cultural';
         ?>
         <div class="evento-col" data-tipo="<?= $tipoKey ?>" data-nome="<?= htmlspecialchars(strtolower($ev['name'])) ?>">
@@ -103,7 +92,7 @@ $mesesPT = ['01'=>'Janeiro','02'=>'Fevereiro','03'=>'Março','04'=>'Abril','05'=
               <div class="card-nome"><?= htmlspecialchars($ev['name']) ?></div>
               <div class="card-sub"><i class="bi bi-geo-alt me-1"></i><?= htmlspecialchars($ev['location']) ?></div>
             </div>
-            <a href="evento.php?id=<?= $ev['id'] ?>" class="btn-ver">Ver Detalhes</a>
+            <a href="event_detail.php?id=<?= $ev['id'] ?>" class="btn-ver">Ver Detalhes</a>
           </div>
         </div>
         <?php endforeach; ?>

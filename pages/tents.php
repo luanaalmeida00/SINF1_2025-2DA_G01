@@ -1,11 +1,6 @@
 <?php
-require_once '../includes/db.php';
-$barracas = $pdo->query("
-    SELECT t.*, f.name AS fac_name, f.acronym, f.color
-    FROM tent t
-    JOIN faculty f ON f.id = t.faculty_id
-    ORDER BY f.name
-")->fetchAll();
+require_once '../includes/blls_tents.php';
+$barracas = getBarracas();
 ?>
 <!DOCTYPE html>
 <html lang="pt">
@@ -66,7 +61,7 @@ $barracas = $pdo->query("
               <div class="barraca-full-meta"><i class="bi bi-people"></i><?= htmlspecialchars($b['fac_name']) ?></div>
               <div class="barraca-full-meta"><i class="bi bi-geo-alt"></i><?= htmlspecialchars($b['location']) ?></div>
               <div class="barraca-full-hora"><i class="bi bi-calendar3 me-1"></i>3 a 9 de Maio · Todas as noites</div>
-              <a href="barraca.php?id=<?= $b['id'] ?>" class="btn-detalhes">Ver Detalhes</a>
+              <a href="tent_detail.php?id=<?= $b['id'] ?>" class="btn-detalhes">Ver Detalhes</a>
             </div>
           </div>
         </div>

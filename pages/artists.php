@@ -1,13 +1,6 @@
 <?php
-require_once '../includes/db.php';
-$artistas = $pdo->query("
-    SELECT a.*, MIN(e.date_time) AS primeiro_concerto, MIN(e.location) AS palco
-    FROM artist a
-    LEFT JOIN event_artist ea ON ea.artist_id = a.id
-    LEFT JOIN event e ON e.id = ea.event_id
-    GROUP BY a.id
-    ORDER BY a.name
-")->fetchAll();
+require_once '../includes/blls_artists.php';
+$artistas = getArtistas();
 ?>
 <!DOCTYPE html>
 <html lang="pt">
@@ -89,7 +82,7 @@ $artistas = $pdo->query("
             <?php endif; ?>
             <div class="d-flex justify-content-between align-items-center mt-3">
               <small style="color:#555"><i class="bi bi-music-note-beamed me-1"></i>1 concerto</small>
-              <a href="artista.php?id=<?= $a['id'] ?>" class="btn-ver">Ver Detalhes</a>
+              <a href="artist_detail.php?id=<?= $a['id'] ?>" class="btn-ver">Ver Detalhes</a>
             </div>
           </div>
         </div>
