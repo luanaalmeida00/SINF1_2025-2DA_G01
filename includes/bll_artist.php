@@ -1,0 +1,172 @@
+<?php
+include_once 'dal_artist.php';
+
+/* Vai buscar todos os artistas para a tabela */
+function getAllArtistsForTable(PDO $pdo): array {
+    return db_getAllArtists($pdo);
+}
+
+/* Activa ou desactiva um artista */
+function setArtistState(PDO $pdo, int $id, int $state): void {
+    db_setArtistState($pdo, $id, $state);
+}
+
+/* Vai buscar um artista pelo id */
+function getArtistById(PDO $pdo, int $id): array|false {
+    return db_getArtistById($pdo, $id);
+}
+
+/* Vai buscar os ids dos eventos associados a um artista */
+function getArtistEvents(PDO $pdo, int $artistId): array {
+    return db_getArtistEventIds($pdo, $artistId);
+}
+
+/* Vai buscar todos os concertos */
+function getAllConcerts(PDO $pdo): array {
+    return db_getAllConcerts($pdo);
+}
+
+/* Actualiza um artista e os seus eventos associados */
+function updateArtist(PDO $pdo, int $id, array $data): void {
+    db_updateArtist($pdo, $id, $data);
+    db_deleteArtistEvents($pdo, $id);
+    foreach ($data['event_ids'] as $eventId) {
+        db_insertArtistEvent($pdo, $eventId, $id);
+    }
+}
+
+/* Cria um novo artista e associa os seus eventos */
+function createArtist(PDO $pdo, array $data): int {
+    $artistId = db_createArtist($pdo, $data);
+    foreach ($data['event_ids'] as $eventId) {
+        db_insertArtistEvent($pdo, $eventId, $artistId);
+    }
+    return $artistId;
+}
+
+/* Vai buscar os dados do artista e gera as iniciais para o avatar */
+function getArtistDetail(PDO $pdo, int $id): array|false {
+    $artista = db_getArtistById($pdo, $id);
+    if (!$artista) return false;
+    $palavras = explode(' ', $artista['name']);
+    $iniciais = '';
+    foreach ($palavras as $p) {
+        $iniciais .= strtoupper($p[0]);
+        if (strlen($iniciais) >= 2) break;
+    }
+    $artista['iniciais'] = $iniciais;
+    return $artista;
+}
+
+/* Vai buscar os concertos do artista */
+function getArtistConcerts(PDO $pdo, int $artistId): array {
+    return db_getArtistConcerts($pdo, $artistId);
+}
+
+/* Valida o id e redireciona se inválido */
+function validarIdArtista(int $id): void {
+    if ($id <= 0) {
+        header('Location: manage_artists.php');
+        exit;
+    }
+}
+
+/* Valida se o artista existe e redireciona se não existir */
+function validarArtista(array|false $artista): void {
+    if (!$artista) {
+        header('Location: manage_artists.php');
+        exit;
+    }
+}
+
+/* Gera o HTML da mensagem de sucesso */
+function renderSucesso(bool $success): string {
+    if (!$success) return '';
+    return '<div class="alert-feedback alert-success-feedback">
+        <i class="bi bi-check-circle-fill me-2"></i>Artista atualizado com sucesso.
+    </div>';
+}
+
+/* Gera o HTML das mensagens de erro */
+function renderErros(array $errors): string {
+    if (empty($errors)) return '';
+    $msgs = implode('<br>', array_map('htmlspecialchars', $errors));
+    return '<div class="alert-feedback alert-error-feedback">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>' . $msgs . '
+    </div>';
+}
+
+/* Gera o HTML da imagem actual do artista */
+function renderImagemArtista(array $artista): string {
+    if (empty($artista['image'])) return '';
+    return '<div class="mb-2">
+        <img src="../../' . htmlspecialchars($artista['image']) . '"
+             alt="Imagem atual" style="height:60px;border-radius:4px;border:1px solid #333;">
+    </div>';
+}
+
+/* Gera o HTML das opções de concertos para o select */
+function renderOpcoesConcertos(array $concerts, array $artistEventIds): string {
+    $html = '';
+    foreach ($concerts as $concert) {
+        $selected = in_array($concert['id'], $artistEventIds) ? 'selected' : '';
+        $html .= '<option value="' . $concert['id'] . '" ' . $selected . '>'
+               . htmlspecialchars($concert['name'])
+               . '</option>';
+    }
+    return $html;
+}
+
+/* Trata toda a lógica de edição */
+function processarEdicaoArtista(PDO $pdo, int $id): array {
+    $artista        = getArtistById($pdo, $id);
+    $artistEventIds = getArtistEvents($pdo, $id);
+    $errors         = [];
+    $success        = false;
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $name      = trim($_POST['name']      ?? '');
+        $genre     = trim($_POST['genre']     ?? '');
+        $country   = trim($_POST['country']   ?? '');
+        $biography = trim($_POST['biography'] ?? '');
+        $eventIds  = array_filter(array_map('intval', (array)($_POST['event_ids'] ?? [])));
+
+        if ($name === '')    $errors[] = 'O nome é obrigatório.';
+        if ($country === '') $errors[] = 'O país é obrigatório.';
+
+        $image = $artista['image'];
+        if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
+            $ext       = pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION);
+            $newName   = 'artist_' . $id . '_' . time() . '.' . $ext;
+            $uploadDir = '../../images/artists/';
+            if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
+            if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadDir . $newName)) {
+                $image = 'images/artists/' . $newName;
+            } else {
+                $errors[] = 'Erro ao fazer upload da imagem.';
+            }
+        }
+
+        if (empty($errors)) {
+            updateArtist($pdo, $id, [
+                'name'      => $name,
+                'genre'     => $genre,
+                'country'   => $country,
+                'biography' => $biography,
+                'image'     => $image,
+                'event_ids' => $eventIds,
+            ]);
+            $artista        = getArtistById($pdo, $id);
+            $artistEventIds = getArtistEvents($pdo, $id);
+            $success        = true;
+        }
+    }
+
+    return [
+        'errors'         => $errors,
+        'success'        => $success,
+        'artista'        => $artista,
+        'artistEventIds' => $artistEventIds,
+    ];
+}
+?>
