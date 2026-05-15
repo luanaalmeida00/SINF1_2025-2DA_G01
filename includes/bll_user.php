@@ -8,7 +8,7 @@ function loginUser(string $email, string $password): array|false {
 
     $user = db_getUserByEmail($pdo, $email);
 
-    // LOGIN SEM HASH
+
     if ($user && $password == $user['password']) {
         return $user;
     }
@@ -26,7 +26,7 @@ function emailJaExiste(string $email): bool {
 function registarUser(string $name, string $email, string $password): void {
     global $pdo;
 
-    // REGISTO SEM HASH
+    
     db_createUser($pdo, $name, $email, $password);
 }
 
@@ -35,7 +35,7 @@ function getAllUsersForTable(PDO $pdo): array {
     return db_getAllUsers($pdo);
 }
 
-/* Activa ou desactiva um utilizador */
+/* Ativa ou desactiva um utilizador */
 function setUserState(PDO $pdo, int $id, int $state): void {
     db_setUserState($pdo, $id, $state);
 }
