@@ -31,6 +31,13 @@ function createFaculty(PDO $pdo, array $data): int {
     return db_createFaculty($pdo, $data);
 }
 
+/* Trata o handler de estado (activar/desactivar) */
+function handleFacultyState(PDO $pdo): void {
+    isset($_GET['delete_id'])  && setFacultyState($pdo, (int)$_GET['delete_id'],  0);
+    isset($_GET['restore_id']) && setFacultyState($pdo, (int)$_GET['restore_id'], 1);
+    (isset($_GET['delete_id']) || isset($_GET['restore_id'])) && header('Location: manage_faculties.php') && exit();
+}
+
 /* Valida o id e redireciona se inválido */
 function validarIdFaculdade(int $id): void {
     if ($id <= 0) {
@@ -99,5 +106,74 @@ function processarEdicaoFaculdade(PDO $pdo, int $id): array {
         'success' => $success,
         'faculty' => $faculty,
     ];
+}
+
+/* Devolve as cores claras que precisam de texto escuro */
+function getLightColors(): array {
+    return ['#E9C46A', '#F4A261', '#FFFFFF', '#FFD700'];
+}
+
+/* Calcula a cor do texto consoante o fundo */
+function getTextColor(string|null $color): string {
+    return in_array($color, getLightColors()) ? '#111' : '#fff';
+}
+
+/* Gera o HTML do avatar da faculdade */
+function renderAvatarFaculty(array $f): string {
+    $color     = htmlspecialchars($f['color'] ?: '#6a0dad');
+    $textColor = getTextColor($f['color']);
+    $fontSize  = strlen($f['acronym']) > 4 ? '0.55rem' : '0.6rem';
+    return '<div class="tbl-avatar" style="background:' . $color . ';color:' . $textColor . ';font-size:' . $fontSize . '">'
+         . htmlspecialchars($f['acronym']) . '</div>';
+}
+
+/* Gera o HTML da célula de cor da faculdade */
+function renderFacultyColor(array $f): string {
+    $color = htmlspecialchars($f['color'] ?: '#6a0dad');
+    return $f['color']
+        ? '<span class="faculty-color-dot" style="background:' . $color . '"></span><span class="tbl-local">' . $color . '</span>'
+        : '<span class="tbl-local" style="color:#555">—</span>';
+}
+
+/* Gera o HTML do badge de estado da faculdade */
+function renderFacultyStateBadge(int $state): string {
+    return $state
+        ? '<span class="state-badge state-active"><i class="bi bi-check-lg"></i> Ativa</span>'
+        : '<span class="state-badge state-inactive"><i class="bi bi-x-lg"></i> Inativa</span>';
+}
+
+/* Gera o HTML dos botões de acção da faculdade */
+function renderFacultyActions(array $f): string {
+    $toggle = $f['state']
+        ? '<a href="manage_faculties.php?delete_id='  . $f['id'] . '" class="tbl-btn tbl-btn-del"     title="Desativar"><i class="bi bi-x-lg"></i></a>'
+        : '<a href="manage_faculties.php?restore_id=' . $f['id'] . '" class="tbl-btn tbl-btn-restore" title="Ativar"><i class="bi bi-check-lg"></i></a>';
+    return '
+        <a href="edit_faculty.php?id=' . $f['id'] . '" class="tbl-btn tbl-btn-edit" title="Editar"><i class="bi bi-pencil"></i></a>
+        ' . $toggle;
+}
+
+/* Gera o HTML de todas as linhas da tabela de faculdades */
+function renderFacultyRows(array $faculties): string {
+    $html = '';
+    foreach ($faculties as $f) {
+        $html .= '
+        <tr data-name="'  . strtolower($f['acronym'] . ' ' . $f['name']) . '"
+            data-state="' . $f['state'] . '">
+          <td>' . renderAvatarFaculty($f) . '</td>
+          <td><span class="tbl-name">'  . htmlspecialchars($f['acronym']) . '</span></td>
+          <td><span class="tbl-local">' . htmlspecialchars($f['name'])    . '</span></td>
+          <td>' . renderFacultyColor($f) . '</td>
+          <td><span class="tbl-count">' . $f['tent_count'] . ' barraca' . ($f['tent_count'] != 1 ? 's' : '') . '</span></td>
+          <td>' . renderFacultyStateBadge($f['state']) . '</td>
+          <td class="tbl-actions">' . renderFacultyActions($f) . '</td>
+        </tr>';
+    }
+    return $html;
+}
+
+/* Gera o rodapé da tabela com o total de faculdades */
+function renderFacultyCount(array $faculties): string {
+    $total = count($faculties);
+    return $total . ' faculdade' . ($total !== 1 ? 's' : '');
 }
 ?>
