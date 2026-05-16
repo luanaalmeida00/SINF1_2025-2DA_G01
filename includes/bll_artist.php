@@ -260,4 +260,69 @@ function renderArtistCount(array $artists): string {
     $total = count($artists);
     return $total . ' artista' . ($total != 1 ? 's' : '');
 }
+
+/* Gera o HTML das opções de concertos para o formulário de criação (sem pré-seleção de BD) */
+function renderOpcoesConcertosNew(array $concerts): string {
+    $html = '';
+    $selected = (array) ($_POST['event_ids'] ?? []);
+    foreach ($concerts as $concert) {
+        $sel   = in_array($concert['id'], $selected) ? 'selected' : '';
+        $html .= '<option value="' . $concert['id'] . '" ' . $sel . '>'
+               . htmlspecialchars($concert['name'])
+               . '</option>';
+    }
+    return $html;
+}
+
+/* Gera o HTML do feedback de sucesso para criação */
+function renderSucessoCriacao(): string {
+    return '<div class="alert-feedback alert-success-feedback">
+        <i class="bi bi-check-circle-fill me-2"></i>Artista criado com sucesso.
+        <a href="manage_artists.php" style="color:inherit;margin-left:0.5rem;text-decoration:underline">Ver lista</a>
+    </div>';
+}
+
+/* Trata toda a lógica de criação de um novo artista */
+function processarCriacaoArtista(PDO $pdo): array {
+    $errors  = [];
+    $success = false;
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $name      = trim($_POST['name']      ?? '');
+        $genre     = trim($_POST['genre']     ?? '');
+        $country   = trim($_POST['country']   ?? '');
+        $biography = trim($_POST['biography'] ?? '');
+        $eventIds  = array_filter(array_map('intval', (array) ($_POST['event_ids'] ?? [])));
+
+        if ($name === '')    $errors[] = 'O nome é obrigatório.';
+        if ($country === '') $errors[] = 'O país é obrigatório.';
+
+        $image = null;
+        if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
+            $ext       = pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION);
+            $newName   = 'artist_' . time() . '.' . $ext;
+            $uploadDir = '../../images/artists/';
+            if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
+            if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadDir . $newName)) {
+                $image = 'images/artists/' . $newName;
+            } else {
+                $errors[] = 'Erro ao fazer upload da imagem.';
+            }
+        }
+
+        if (empty($errors)) {
+            createArtist($pdo, [
+                'name'      => $name,
+                'genre'     => $genre,
+                'country'   => $country,
+                'biography' => $biography,
+                'image'     => $image,
+                'event_ids' => $eventIds,
+            ]);
+            $success = true;
+        }
+    }
+
+    return ['errors' => $errors, 'success' => $success];
+}
 ?>
