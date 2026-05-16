@@ -1,160 +1,23 @@
 <?php
 include '../../includes/db.php';
+include '../../includes/bll_import_export.php';
 
-/* ══════════════════════════════════════════
-   EXPORT — tem de vir ANTES de qualquer HTML
-   ══════════════════════════════════════════ */
-function parseCSVRow(array $row): array {
-    // Se a linha veio toda numa célula, tenta partir manualmente
-    if (count($row) === 1) {
-        $line = trim($row[0], '"');
-        $line = str_replace('""', '"', $line);
-        return str_getcsv($line);
-    }
-    return $row;
-}
+/* Exportar se pedido via GET */
 if (isset($_GET['export'])) {
-    $entity = $_GET['export'];
-
-    switch ($entity) {
-        case 'artists':
-            $rows = $pdo->query("SELECT id, name, genre, country, biography FROM artist ORDER BY name ASC")->fetchAll(PDO::FETCH_ASSOC);
-            $headers  = ['id','name','genre','country','biography'];
-            $filename = 'artistas.csv';
-            break;
-        case 'events':
-            $rows = $pdo->query("
-                SELECT e.id, e.name, et.name AS type, e.date_time, e.location, e.description
-                FROM event e
-                JOIN event_type et ON et.id = e.event_type_id
-                ORDER BY e.date_time ASC
-            ")->fetchAll(PDO::FETCH_ASSOC);
-            $headers  = ['id','name','type','date_time','location','description'];
-            $filename = 'eventos.csv';
-            break;
-        case 'tents':
-            $rows = $pdo->query("
-                SELECT t.id, t.name, f.acronym AS faculty, t.location, t.opening_time, t.closing_time, t.description
-                FROM tent t
-                JOIN faculty f ON f.id = t.faculty_id
-                ORDER BY f.acronym ASC
-            ")->fetchAll(PDO::FETCH_ASSOC);
-            $headers  = ['id','name','faculty','location','opening_time','closing_time','description'];
-            $filename = 'barracas.csv';
-            break;
-        default:
-            header('Location: import_export.php');
-            exit;
-    }
-
-    // Limpar qualquer output anterior (por ex. warnings PHP)
-    if (ob_get_length()) ob_clean();
-
-    header('Content-Type: text/csv; charset=utf-8');
-    header('Content-Disposition: attachment; filename="' . $filename . '"');
-    header('Pragma: no-cache');
-    header('Expires: 0');
-
-    $out = fopen('php://output', 'w');
-    fprintf($out, chr(0xEF) . chr(0xBB) . chr(0xBF)); // BOM UTF-8
-    fputcsv($out, $headers);
-    foreach ($rows as $row) fputcsv($out, $row);
-    fclose($out);
-    exit;
+    exportCSV($pdo, $_GET['export']);
 }
 
-/* ══════════════════════════════════════════
-   IMPORT
-   ══════════════════════════════════════════ */
-$importSuccess = [];
-$importErrors  = [];
+/* Processar import se formulário submetido */
+$resultado     = processarImport($pdo);
+$importSuccess = $resultado['success'];
+$importErrors  = $resultado['errors'];
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['entity'], $_FILES['csv_file'])) {
-    $entity = $_POST['entity'];
-    $file   = $_FILES['csv_file'];
-
-    if ($file['error'] !== UPLOAD_ERR_OK) {
-        $importErrors[] = 'Erro ao fazer upload do ficheiro.';
-    } elseif (strtolower(pathinfo($file['name'], PATHINFO_EXTENSION)) !== 'csv') {
-        $importErrors[] = 'O ficheiro deve ser do tipo CSV.';
-    } else {
-        $handle = fopen($file['tmp_name'], 'r');
-        $bom = fread($handle, 3);
-        if ($bom !== "\xEF\xBB\xBF") rewind($handle);
-
-        fgetcsv($handle); // ignorar cabeçalho
-        $imported = 0;
-        $skipped  = 0;
-
-        while (($row = fgetcsv($handle)) !== false) {
-            $row = parseCSVRow($row);  // ← adiciona esta linha
-            try {
-                switch ($entity) {
-                    case 'artists':
-                        if (count($row) < 2) { $skipped++; break; }
-                        $pdo->prepare("
-                            INSERT INTO artist (name, genre, country, biography, state)
-                            VALUES (:name, :genre, :country, :biography, 1)
-                        ")->execute([
-                            ':name'      => trim($row[1] ?? $row[0]),
-                            ':genre'     => trim($row[2] ?? ''),
-                            ':country'   => trim($row[3] ?? ''),
-                            ':biography' => trim($row[4] ?? ''),
-                        ]);
-                        $imported++;
-                        break;
-
-                    case 'events':
-                        if (count($row) < 4) { $skipped++; break; }
-                        $typeStmt = $pdo->prepare("SELECT id FROM event_type WHERE name = :name LIMIT 1");
-                        $typeStmt->execute([':name' => trim($row[2] ?? '')]);
-                        $typeId = $typeStmt->fetchColumn() ?: 1;
-                        $pdo->prepare("
-                            INSERT INTO event (name, event_type_id, date_time, location, description, state)
-                            VALUES (:name, :type_id, :date_time, :location, :description, 1)
-                        ")->execute([
-                            ':name'        => trim($row[1] ?? $row[0]),
-                            ':type_id'     => $typeId,
-                            ':date_time'   => trim($row[3] ?? ''),
-                            ':location'    => trim($row[4] ?? ''),
-                            ':description' => trim($row[5] ?? ''),
-                        ]);
-                        $imported++;
-                        break;
-
-                    case 'tents':
-                        if (count($row) < 4) { $skipped++; break; }
-                        $facStmt = $pdo->prepare("SELECT id FROM faculty WHERE acronym = :acronym LIMIT 1");
-                        $facStmt->execute([':acronym' => trim($row[2] ?? '')]);
-                        $facId = $facStmt->fetchColumn();
-                        if (!$facId) { $skipped++; break; }
-                        $pdo->prepare("
-                            INSERT INTO tent (name, faculty_id, location, opening_time, closing_time, description, state)
-                            VALUES (:name, :faculty_id, :location, :opening_time, :closing_time, :description, 1)
-                        ")->execute([
-                            ':name'         => trim($row[1] ?? $row[0]),
-                            ':faculty_id'   => $facId,
-                            ':location'     => trim($row[3] ?? ''),
-                            ':opening_time' => trim($row[4] ?? '00:00'),
-                            ':closing_time' => trim($row[5] ?? '00:00'),
-                            ':description'  => trim($row[6] ?? ''),
-                        ]);
-                        $imported++;
-                        break;
-                }
-            } catch (PDOException $e) {
-                $skipped++;
-            }
-        }
-        fclose($handle);
-
-        $labels = ['artists' => 'artistas', 'events' => 'eventos', 'tents' => 'barracas'];
-        $importSuccess[] = "Import concluído: <strong>$imported</strong> " . ($labels[$entity] ?? '') . " adicionados" . ($skipped ? ", <strong>$skipped</strong> ignorados." : ".");
-    }
-}
-
-// Entidade activa (para mostrar só o painel certo)
-$activeEntity = $_GET['entity'] ?? $_POST['entity'] ?? null;
+$activeEntity  = $_GET['entity'] ?? $_POST['entity'] ?? null;
+$panels        = getPanels();
+$toShow        = ($activeEntity && isset($panels[$activeEntity]))
+    ? [$activeEntity => $panels[$activeEntity]]
+    : $panels;
+$colClass      = count($toShow) === 1 ? 'col-lg-6 offset-lg-3' : 'col-lg-4';
 
 include '../../includes/header.php';
 ?>
@@ -170,7 +33,6 @@ include '../../includes/header.php';
 </head>
 <body>
 
-<!-- Breadcrumb -->
 <div class="admin-breadcrumb">
   <div class="container">
     <span>
@@ -185,48 +47,16 @@ include '../../includes/header.php';
 
   <div class="dash-welcome">
     <div>
-      <h1 class="dash-title"><i class="bi bi-file-earmark-arrow-up me-2" style="color:#F4A261"></i>Import / Export CSV</h1>
-      <p class="dash-subtitle">
-        <?php if ($activeEntity === 'artists'): ?>Importa ou exporta artistas do festival.
-        <?php elseif ($activeEntity === 'events'): ?>Importa ou exporta eventos do festival.
-        <?php elseif ($activeEntity === 'tents'): ?>Importa ou exporta barracas do festival.
-        <?php else: ?>Importa dados a partir de ficheiros CSV ou exporta a informação da base de dados.
-        <?php endif; ?>
-      </p>
+      <h1 class="dash-title">
+        <i class="bi bi-file-earmark-arrow-up me-2" style="color:#F4A261"></i>Import / Export CSV
+      </h1>
+      <p class="dash-subtitle"><?= getSubtitulo($activeEntity) ?></p>
     </div>
-    <?php if ($activeEntity): ?>
-      <a href="import_export.php" class="btn-outline-r" style="font-size:0.82rem">
-        <i class="bi bi-grid me-1"></i>Ver todos
-      </a>
-    <?php endif; ?>
+    <?= $activeEntity ? '<a href="import_export.php" class="btn-outline-r" style="font-size:0.82rem"><i class="bi bi-grid me-1"></i>Ver todos</a>' : '' ?>
   </div>
 
-  <!-- Feedback -->
-  <?php foreach ($importSuccess as $msg): ?>
-    <div class="alert-feedback alert-success-feedback mb-3">
-      <i class="bi bi-check-circle-fill me-2"></i><?= $msg ?>
-    </div>
-  <?php endforeach; ?>
-  <?php foreach ($importErrors as $msg): ?>
-    <div class="alert-feedback alert-error-feedback mb-3">
-      <i class="bi bi-exclamation-triangle-fill me-2"></i><?= htmlspecialchars($msg) ?>
-    </div>
-  <?php endforeach; ?>
-
-  <?php
-  // Definir quais painéis mostrar
-  $panels = [
-    'artists' => ['label' => 'Artistas',  'color' => '#E63946', 'icon' => 'bi-music-note-list',  'cols' => 'id, name, genre, country, biography'],
-    'events'  => ['label' => 'Eventos',   'color' => '#6a0dad', 'icon' => 'bi-calendar-event',   'cols' => 'id, name, type, date_time, location, description'],
-    'tents'   => ['label' => 'Barracas',  'color' => '#2A9D8F', 'icon' => 'bi-house-door',       'cols' => 'id, name, faculty, location, opening_time, closing_time, description'],
-  ];
-
-  $toShow = $activeEntity && isset($panels[$activeEntity])
-    ? [$activeEntity => $panels[$activeEntity]]
-    : $panels;
-
-  $colClass = count($toShow) === 1 ? 'col-lg-6 offset-lg-3' : 'col-lg-4';
-  ?>
+  <?= renderImportSuccess($importSuccess) ?>
+  <?= renderImportErrors($importErrors) ?>
 
   <div class="row g-4">
     <?php foreach ($toShow as $key => $p): ?>
@@ -240,7 +70,6 @@ include '../../includes/header.php';
           </div>
         </div>
 
-        <!-- Export -->
         <div class="csv-section">
           <div class="csv-section-label"><i class="bi bi-download me-1"></i>Exportar</div>
           <p class="csv-desc">Gera um CSV com todos os <?= strtolower($p['label']) ?> da base de dados.</p>
@@ -249,7 +78,6 @@ include '../../includes/header.php';
           </a>
         </div>
 
-        <!-- Import -->
         <div class="csv-section">
           <div class="csv-section-label"><i class="bi bi-upload me-1"></i>Importar</div>
           <p class="csv-desc">Colunas esperadas no CSV:<br><code><?= $p['cols'] ?></code></p>
