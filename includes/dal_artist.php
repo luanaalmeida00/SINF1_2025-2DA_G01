@@ -104,4 +104,16 @@ function db_createArtist(PDO $pdo, array $data): int {
     ]);
     return (int) $pdo->lastInsertId();
 }
+/* Vai buscar todos os artistas com data e palco do primeiro concerto */
+function db_getArtistas(PDO $pdo): array {
+    $stmt = $pdo->query("
+        SELECT a.*, MIN(e.date_time) AS primeiro_concerto, MIN(e.location) AS palco
+        FROM artist a
+        LEFT JOIN event_artist ea ON ea.artist_id = a.id
+        LEFT JOIN event e ON e.id = ea.event_id
+        GROUP BY a.id
+        ORDER BY a.name
+    ");
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 ?>
