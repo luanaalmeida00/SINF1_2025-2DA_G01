@@ -207,4 +207,97 @@ function processarEdicaoEvento(PDO $pdo, int $id): array {
         'datetimeValue' => $datetimeValue,
     ];
 }
+/* Trata o handler de estado (activar/desactivar) */
+function handleEventState(PDO $pdo): void {
+    isset($_GET['delete_id'])  && setEventState($pdo, (int)$_GET['delete_id'],  0);
+    isset($_GET['restore_id']) && setEventState($pdo, (int)$_GET['restore_id'], 1);
+    (isset($_GET['delete_id']) || isset($_GET['restore_id'])) && header('Location: manage_events.php') && exit();
+}
+
+/* Traduz o mês de inglês para português */
+function traduzirMes(string $label): string {
+    return str_replace(
+        ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+        ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],
+        $label
+    );
+}
+
+/* Devolve o mapa de tipos de evento para CSS */
+function getTypeCssMap(): array {
+    return [
+        1 => ['class' => 'tipo-ceremonia', 'label' => 'Cerimónia'],
+        2 => ['class' => 'tipo-concerto',  'label' => 'Concerto'],
+        3 => ['class' => 'tipo-cultural',  'label' => 'Cultural'],
+    ];
+}
+
+/* Gera o HTML das opções de tipos para o select do filtro */
+function renderOpcoesEventTypesFiltro(array $types): string {
+    $html = '<option value="">Todos os tipos</option>';
+    foreach ($types as $type) {
+        $html .= '<option value="' . $type['id'] . '">'
+               . htmlspecialchars($type['name']) . '</option>';
+    }
+    return $html;
+}
+
+/* Gera o HTML das opções de dias para o select do filtro */
+function renderOpcoesDias(array $days): string {
+    $html = '<option value="">Todos os dias</option>';
+    foreach ($days as $day) {
+        $label = traduzirMes(date('j M', strtotime($day['day'])));
+        $html .= '<option value="' . $label . '">' . $label . '</option>';
+    }
+    return $html;
+}
+
+/* Gera o HTML do badge de estado do evento */
+function renderEventStateBadge(int $state): string {
+    return $state
+        ? '<span class="state-badge state-active"><i class="bi bi-check-lg"></i> Ativo</span>'
+        : '<span class="state-badge state-inactive"><i class="bi bi-x-lg"></i> Inativo</span>';
+}
+
+/* Gera o HTML dos botões de acção do evento */
+function renderEventActions(array $ev): string {
+    $toggle = $ev['state']
+        ? '<a href="manage_events.php?delete_id='  . $ev['id'] . '" class="tbl-btn tbl-btn-del"     title="Desativar"><i class="bi bi-x-lg"></i></a>'
+        : '<a href="manage_events.php?restore_id=' . $ev['id'] . '" class="tbl-btn tbl-btn-restore" title="Ativar"><i class="bi bi-check-lg"></i></a>';
+    return '
+        <a href="../event_detail.php?id=' . $ev['id'] . '" class="tbl-btn tbl-btn-view" title="Ver"><i class="bi bi-eye"></i></a>
+        <a href="edit_event.php?id='      . $ev['id'] . '" class="tbl-btn tbl-btn-edit" title="Editar"><i class="bi bi-pencil"></i></a>
+        ' . $toggle;
+}
+
+/* Gera o HTML de todas as linhas da tabela de eventos */
+function renderEventRows(array $events): string {
+    $typeCssMap = getTypeCssMap();
+    $html       = '';
+    foreach ($events as $ev) {
+        $dt       = new DateTime($ev['date_time']);
+        $dayLabel = traduzirMes($dt->format('j M'));
+        $hour     = $dt->format('H\hi');
+        $typeId   = (int)$ev['event_type_id'];
+        $css      = $typeCssMap[$typeId] ?? ['class' => 'tipo-cultural', 'label' => $ev['type_name']];
+        $rating   = $ev['avg_rating'] > 0 ? $ev['avg_rating'] : '—';
+        $html    .= '
+        <tr data-type="' . $typeId   . '" data-day="' . $dayLabel . '">
+          <td><span class="evento-tipo ' . $css['class'] . '">' . $css['label'] . '</span></td>
+          <td><span class="tbl-name">'   . htmlspecialchars($ev['name'])     . '</span></td>
+          <td><span class="tbl-date"><i class="bi bi-calendar3 me-1"></i>' . $dayLabel . ' · ' . $hour . '</span></td>
+          <td><span class="tbl-local"><i class="bi bi-geo-alt me-1"></i>'  . htmlspecialchars($ev['location']) . '</span></td>
+          <td>' . renderEventStateBadge($ev['state']) . '</td>
+          <td><span class="tbl-rating"><i class="bi bi-star-fill"></i> ' . $rating . '</span></td>
+          <td class="tbl-actions">' . renderEventActions($ev) . '</td>
+        </tr>';
+    }
+    return $html;
+}
+
+/* Gera o rodapé da tabela com o total de eventos */
+function renderEventCount(array $events): string {
+    $total = count($events);
+    return $total . ' evento' . ($total != 1 ? 's' : '');
+}
 ?>
