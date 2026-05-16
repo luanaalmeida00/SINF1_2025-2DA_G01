@@ -1,6 +1,6 @@
 <?php
 include '../../includes/db.php';
-include '../../includes/bll_events.php';
+include '../../includes/bll_event.php';
 
 $errors  = [];
 $success = false;
