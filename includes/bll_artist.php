@@ -169,6 +169,133 @@ function processarEdicaoArtista(PDO $pdo, int $id): array {
         'artistEventIds' => $artistEventIds,
     ];
 }
+
+/* Gera o HTML do avatar do artista na página de detalhe */
+function renderArtistDetailAvatar(array $artista): string {
+    if (!empty($artista['image'])) {
+        return '<img src="../' . htmlspecialchars($artista['image']) . '" class="artista-avatar-grande-img">';
+    }
+    return '<div class="artista-avatar-grande">' . htmlspecialchars($artista['iniciais']) . '</div>';
+}
+
+/* Gera o HTML do cabeçalho hero do artista */
+function renderArtistDetailHero(array $artista): string {
+    return '
+    <div class="row align-items-center g-4">
+      <div class="col-md-3 text-center">
+        ' . renderArtistDetailAvatar($artista) . '
+      </div>
+      <div class="col-md-9">
+        <p style="color:#6a0dad;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.15em">
+          ' . htmlspecialchars($artista['country']) . '
+        </p>
+        <h1 style="font-size:2.5rem;font-weight:bold;">' . htmlspecialchars($artista['name']) . '</h1>
+        <span class="evento-tipo tipo-concerto">' . htmlspecialchars($artista['genre']) . '</span>
+        <p class="mt-3" style="color:#aaa;max-width:600px;">
+          ' . htmlspecialchars($artista['biography']) . '
+        </p>
+      </div>
+    </div>';
+}
+
+/* Gera o HTML dos cartões de concertos do artista */
+function renderArtistConcertCards(array $concertos): string {
+    if (empty($concertos)) {
+        return '<p style="color:#aaa">Sem concertos associados a este artista.</p>';
+    }
+    $html = '<div class="row g-3">';
+    foreach ($concertos as $concerto) {
+        $html .= '
+        <div class="col-md-6">
+          <a href="event_detail.php?id=' . $concerto['id'] . '" class="evento-card">
+            <span class="evento-tipo tipo-concerto">Concerto</span>
+            <div class="evento-data">
+              <i class="bi bi-calendar3 me-1"></i>
+              ' . date('d M · H\hi', strtotime($concerto['date_time'])) . '
+            </div>
+            <div class="evento-nome">' . htmlspecialchars($concerto['name']) . '</div>
+            <div class="evento-local">
+              <i class="bi bi-geo-alt me-1"></i>' . htmlspecialchars($concerto['location']) . '
+            </div>
+          </a>
+        </div>';
+    }
+    $html .= '</div>';
+    return $html;
+}
+
+/* Vai buscar todos os artistas com primeiro concerto para a listagem pública */
+function getArtistas(PDO $pdo): array {
+    return db_getArtistas($pdo);
+}
+
+/* Gera as iniciais de um nome (máx. 2 chars) */
+function artistInitials(string $name): string {
+    $words = explode(' ', trim($name));
+    return substr(implode('', array_map(fn($w) => strtoupper($w[0]), $words)), 0, 2);
+}
+
+/* Gera o HTML do avatar na listagem (foto ou iniciais) */
+function renderArtistListAvatar(array $a): string {
+    if (!empty($a['image'])) {
+        return '<img src="../' . htmlspecialchars(str_replace('\\', '/', $a['image'])) . '"
+                     alt="' . htmlspecialchars($a['name']) . '"
+                     style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex-shrink:0">';
+    }
+    return '<div class="avatar">' . artistInitials($a['name']) . '</div>';
+}
+
+/* Gera as estatísticas da listagem de artistas */
+function renderArtistStats(array $artistas): string {
+    $total     = count($artistas);
+    $paises    = count(array_unique(array_column($artistas, 'country')));
+    $portugues = count(array_filter($artistas, fn($a) => $a['country'] === 'Portugal'));
+    return '
+    <div class="row g-3">
+      <div class="col-6 col-md-3"><div class="stat-num">' . $total     . '</div><div class="stat-lbl">Artistas</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">' . $paises    . '</div><div class="stat-lbl">Países</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">' . $portugues . '</div><div class="stat-lbl">Portugueses</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">21</div><div class="stat-lbl">Concertos</div></div>
+    </div>';
+}
+
+/* Gera o HTML de todas as cards de artistas */
+function renderArtistCards(array $artistas): string {
+    $html = '';
+    foreach ($artistas as $a) {
+        $generoData = strtolower($a['genre'] ?? '');
+        $paisData   = strtolower($a['country'] ?? '') === 'portugal' ? 'pt' : '';
+        $nomeData   = strtolower($a['name']);
+        $concertos  = $a['concert_count'] ?? 0;
+
+        $html .= '
+        <div class="col-12 col-sm-6 col-lg-4 artista-col"
+             data-genero="' . htmlspecialchars($generoData) . '"
+             data-pais="'   . $paisData . '"
+             data-nome="'   . htmlspecialchars($nomeData) . '">
+          <div class="lista-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              ' . renderArtistListAvatar($a) . '
+              <div>
+                <div class="card-nome">' . htmlspecialchars($a['name'])    . '</div>
+                <div class="card-sub">'  . htmlspecialchars($a['genre'])   . '</div>
+                <div class="card-pais">' . htmlspecialchars($a['country']) . '</div>
+              </div>
+            </div>
+            ' . (!empty($a['primeiro_concerto']) ? '
+            <div class="card-data"><i class="bi bi-calendar3 me-1"></i>'
+                . date('d M', strtotime($a['primeiro_concerto'])) . ' · '
+                . htmlspecialchars($a['palco']) . '</div>' : '') . '
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <small style="color:#555"><i class="bi bi-music-note-beamed me-1"></i>'
+                . $concertos . ' concerto' . ($concertos != 1 ? 's' : '') . '</small>
+              <a href="artist_detail.php?id=' . $a['id'] . '" class="btn-ver">Ver Detalhes</a>
+            </div>
+          </div>
+        </div>';
+    }
+    return $html;
+}
 /* Vai buscar todos os artistas com primeiro concerto */
 function getArtistas(PDO $pdo): array {
     return db_getArtistas($pdo);
