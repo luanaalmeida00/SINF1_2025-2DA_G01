@@ -1,6 +1,4 @@
 <?php
-/* ── EXPORT ── */
-
 /* Vai buscar todos os artistas para exportar */
 function db_exportArtists(PDO $pdo): array {
     $stmt = $pdo->query("SELECT id, name, genre, country, biography FROM artist ORDER BY name ASC");
@@ -28,8 +26,6 @@ function db_exportTents(PDO $pdo): array {
     ");
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
-
-/* ── IMPORT ── */
 
 /* Insere um artista importado do CSV */
 function db_importArtist(PDO $pdo, array $row): void {

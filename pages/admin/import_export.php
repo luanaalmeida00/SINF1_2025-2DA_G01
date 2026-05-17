@@ -2,22 +2,13 @@
 include '../../includes/db.php';
 include '../../includes/bll_import_export.php';
 
-/* Exportar se pedido via GET */
-if (isset($_GET['export'])) {
-    exportCSV($pdo, $_GET['export']);
-}
+isset($_GET['export']) && exportCSV($pdo, $_GET['export']);
 
-/* Processar import se formulário submetido */
-$resultado     = processarImport($pdo);
-$importSuccess = $resultado['success'];
-$importErrors  = $resultado['errors'];
-
-$activeEntity  = $_GET['entity'] ?? $_POST['entity'] ?? null;
-$panels        = getPanels();
-$toShow        = ($activeEntity && isset($panels[$activeEntity]))
-    ? [$activeEntity => $panels[$activeEntity]]
-    : $panels;
-$colClass      = count($toShow) === 1 ? 'col-lg-6 offset-lg-3' : 'col-lg-4';
+$resultado    = processarImport($pdo);
+$activeEntity = $_GET['entity'] ?? $_POST['entity'] ?? null;
+$panels       = getPanels();
+$toShow       = getPanelsToShow($panels, $activeEntity);
+$colClass     = getColClass($toShow);
 
 include '../../includes/header.php';
 ?>
@@ -52,48 +43,12 @@ include '../../includes/header.php';
       </h1>
       <p class="dash-subtitle"><?= getSubtitulo($activeEntity) ?></p>
     </div>
-    <?= $activeEntity ? '<a href="import_export.php" class="btn-outline-r" style="font-size:0.82rem"><i class="bi bi-grid me-1"></i>Ver todos</a>' : '' ?>
+    <?= renderVerTodos($activeEntity) ?>
   </div>
 
-  <?= renderImportSuccess($importSuccess) ?>
-  <?= renderImportErrors($importErrors) ?>
-
-  <div class="row g-4">
-    <?php foreach ($toShow as $key => $p): ?>
-    <div class="<?= $colClass ?>">
-      <div class="csv-panel">
-        <div class="csv-panel-header" style="border-color:<?= $p['color'] ?>">
-          <div class="csv-icon" style="background:<?= $p['color'] ?>"><i class="bi <?= $p['icon'] ?>"></i></div>
-          <div>
-            <div class="csv-panel-title"><?= $p['label'] ?></div>
-            <div class="csv-panel-sub">Import e export de <?= strtolower($p['label']) ?></div>
-          </div>
-        </div>
-
-        <div class="csv-section">
-          <div class="csv-section-label"><i class="bi bi-download me-1"></i>Exportar</div>
-          <p class="csv-desc">Gera um CSV com todos os <?= strtolower($p['label']) ?> da base de dados.</p>
-          <a href="import_export.php?export=<?= $key ?>" class="btn-roxo w-100 text-center">
-            <i class="bi bi-file-earmark-arrow-down me-2"></i>Exportar <?= strtolower($p['label']) ?>.csv
-          </a>
-        </div>
-
-        <div class="csv-section">
-          <div class="csv-section-label"><i class="bi bi-upload me-1"></i>Importar</div>
-          <p class="csv-desc">Colunas esperadas no CSV:<br><code><?= $p['cols'] ?></code></p>
-          <form method="POST" enctype="multipart/form-data">
-            <input type="hidden" name="entity" value="<?= $key ?>">
-            <input type="hidden" name="return_entity" value="<?= $key ?>">
-            <input type="file" name="csv_file" accept=".csv" class="form-control form-dark mb-2" required>
-            <button type="submit" class="btn-outline-r w-100 text-center">
-              <i class="bi bi-file-earmark-arrow-up me-2"></i>Importar CSV
-            </button>
-          </form>
-        </div>
-      </div>
-    </div>
-    <?php endforeach; ?>
-  </div>
+  <?= renderImportSuccess($resultado['success']) ?>
+  <?= renderImportErrors($resultado['errors']) ?>
+  <?= renderPanels($toShow, $colClass) ?>
 
   <div class="csv-note mt-4">
     <i class="bi bi-info-circle me-2"></i>

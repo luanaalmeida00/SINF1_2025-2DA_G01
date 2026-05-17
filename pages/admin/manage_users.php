@@ -3,39 +3,8 @@ include '../../includes/db.php';
 include '../../includes/bll_user.php';
 include '../../includes/header.php';
 
-// Handler de estado
-if (isset($_GET['delete_id'])) {
-    $id = (int) $_GET['delete_id'];
-    if ($id > 0) setUserState($pdo, $id, 0);
-    header('Location: manage_users.php');
-    exit;
-}
-if (isset($_GET['restore_id'])) {
-    $id = (int) $_GET['restore_id'];
-    if ($id > 0) setUserState($pdo, $id, 1);
-    header('Location: manage_users.php');
-    exit;
-}
-
-// Handler de promoção a administrador
-if (isset($_GET['promote_id'])) {
-    $id = (int) $_GET['promote_id'];
-    if ($id > 0) setUserRole($pdo, $id, 1); // 1 = Administrador
-    header('Location: manage_users.php');
-    exit;
-}
-
+handleUserActions($pdo);
 $users = getAllUsersForTable($pdo);
-
-function initials(string $name): string {
-    $words = explode(' ', trim($name));
-    $i = strtoupper(substr($words[0], 0, 1));
-    if (isset($words[1])) $i .= strtoupper(substr($words[1], 0, 1));
-    return $i;
-}
-
-$avatarColors = ['#6a0dad','#457B9D','#E63946','#2A9D8F','#8338EC','#F4A261','#06A77D','#E9C46A'];
-
 ?>
 <!DOCTYPE html>
 <html lang="pt">
@@ -59,7 +28,6 @@ $avatarColors = ['#6a0dad','#457B9D','#E63946','#2A9D8F','#8338EC','#F4A261','#0
 
 <div class="container" style="padding: 2.5rem 0 4rem;">
 
-  <!-- Page header -->
   <div class="dash-welcome">
     <div>
       <h1 class="dash-title"><i class="bi bi-people-fill me-2" style="color:#6a0dad"></i>Gerir Utilizadores</h1>
@@ -67,7 +35,6 @@ $avatarColors = ['#6a0dad','#457B9D','#E63946','#2A9D8F','#8338EC','#F4A261','#0
     </div>
   </div>
 
-  <!-- Toolbar -->
   <div class="manage-toolbar">
     <div class="manage-search">
       <i class="bi bi-search"></i>
@@ -75,9 +42,7 @@ $avatarColors = ['#6a0dad','#457B9D','#E63946','#2A9D8F','#8338EC','#F4A261','#0
     </div>
     <div class="manage-filters">
       <select id="filterRole" onchange="filterTable()" class="manage-select">
-        <option value="">Todos os roles</option>
-        <option value="Administrador">Administrador</option>
-        <option value="Estudante">Estudante</option>
+        <?= renderCountryOptions($users) ?>
       </select>
       <select id="filterState" onchange="filterTable()" class="manage-select">
         <option value="">Todos os estados</option>
@@ -87,7 +52,6 @@ $avatarColors = ['#6a0dad','#457B9D','#E63946','#2A9D8F','#8338EC','#F4A261','#0
     </div>
   </div>
 
-  <!-- Table -->
   <div class="manage-table-wrap">
     <table class="manage-table" id="userTable">
       <thead>
@@ -101,58 +65,11 @@ $avatarColors = ['#6a0dad','#457B9D','#E63946','#2A9D8F','#8338EC','#F4A261','#0
         </tr>
       </thead>
       <tbody>
-        <?php foreach ($users as $i => $u):
-          $color    = $avatarColors[$i % count($avatarColors)];
-          $name     = htmlspecialchars($u['name']);
-          $email    = htmlspecialchars($u['email']);
-          $isAdmin  = $u['role_id'] == 1;
-        ?>
-        <tr data-name="<?= strtolower($u['name'] . ' ' . $u['email']) ?>"
-            data-role="<?= htmlspecialchars($u['role_name']) ?>"
-            data-state="<?= $u['state'] ?>">
-          <td>
-            <?php if (!empty($u['profile_pic'])): ?>
-                <img src="../../<?= htmlspecialchars(str_replace('\\', '/', $u['profile_pic'])) ?>"
-                    alt="<?= $name ?>"
-                    style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid <?= $color ?>;">
-            <?php else: ?>
-                <div class="tbl-avatar" style="background:<?= $color ?>"><?= initials($u['name']) ?></div>
-            <?php endif; ?>
-            </td>
-          <td><span class="tbl-name"><?= $name ?></span></td>
-          <td><span class="tbl-local"><?= $email ?></span></td>
-          <td>
-            <?php if ($isAdmin): ?>
-              <span class="role-badge role-admin"><i class="bi bi-shield-lock me-1"></i>Administrador</span>
-            <?php else: ?>
-              <span class="role-badge role-student" style="cursor:pointer"
-                    onclick="confirmPromote(<?= $u['id'] ?>, '<?= $name ?>')"
-                    title="Clica para promover a Administrador">
-                <i class="bi bi-person me-1"></i>Estudante
-              </span>
-            <?php endif; ?>
-          </td>
-          <td>
-            <?php if ($u['state']): ?>
-              <span class="state-badge state-active"><i class="bi bi-check-lg"></i> Ativo</span>
-            <?php else: ?>
-              <span class="state-badge state-inactive"><i class="bi bi-x-lg"></i> Inativo</span>
-            <?php endif; ?>
-          </td>
-          <td class="tbl-actions">
-            <a href="../user_detail.php?id=<?= $u['id'] ?>" class="tbl-btn tbl-btn-view" title="Ver"><i class="bi bi-eye"></i></a>
-            <?php if ($u['state']): ?>
-                <a href="manage_users.php?delete_id=<?= $u['id'] ?>" class="tbl-btn tbl-btn-del" title="Desativar"><i class="bi bi-x-lg"></i></a>
-            <?php else: ?>
-                <a href="manage_users.php?restore_id=<?= $u['id'] ?>" class="tbl-btn tbl-btn-restore" title="Ativar"><i class="bi bi-check-lg"></i></a>
-            <?php endif; ?>
-            </td>
-        </tr>
-        <?php endforeach; ?>
+        <?= renderUserRows($users) ?>
       </tbody>
     </table>
     <div class="manage-table-footer">
-      <span id="tableCount"><?= count($users) ?> utilizador<?= count($users) !== 1 ? 'es' : '' ?></span>
+      <span id="tableCount"><?= renderUserCount($users) ?></span>
     </div>
   </div>
 </div>

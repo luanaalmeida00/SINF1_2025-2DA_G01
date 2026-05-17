@@ -1,7 +1,8 @@
 <?php
 include_once 'dal_tent.php';
 
-/* Vai buscar todas as barracas para a tabela */
+/* ── Funções de dados ── */
+
 function getAllTentsForTable(PDO $pdo): array {
     return db_getAllTents($pdo);
 }
@@ -20,107 +21,145 @@ function getBarracas(PDO $pdo): array {
 
 /* Vai buscar uma barraca pelo id para edição */
 function getTentById(PDO $pdo, int $id): array|false {
-    return db_getTentByIdForEdit($pdo, $id);
+    return db_getTentById($pdo, $id);
 }
 
-/* Vai buscar todas as faculdades */
-function getAllFaculties(PDO $pdo): array {
-    return db_getAllFaculties($pdo);
-}
-
-/* Activa ou desactiva uma barraca */
 function setTentState(PDO $pdo, int $id, int $state): void {
     db_setTentState($pdo, $id, $state);
 }
 
-/* Cria uma nova barraca */
-function createTent(PDO $pdo, array $data): int {
-    return db_createTent($pdo, $data);
-}
-
-/* Actualiza uma barraca */
 function updateTent(PDO $pdo, int $id, array $data): void {
     db_updateTent($pdo, $id, $data);
 }
 
-/* Vai buscar os dados completos de uma barraca para a página de detalhe */
-function getTentDetail(PDO $pdo, int $id): array|false {
-    return db_getTentById($pdo, $id);
+function createTent(PDO $pdo, array $data): int {
+    return db_createTent($pdo, $data);
 }
 
-/* Vai buscar os eventos da barraca e define o badge de cada um */
-function getTentEventsWithBadge(PDO $pdo, int $tentId): array {
-    $eventos = db_getTentEvents($pdo, $tentId);
-    foreach ($eventos as &$evento) {
-        $badge_class = 'tipo-cultural';
-        if ($evento['event_type_id'] == 2) $badge_class = 'tipo-concerto';
-        if ($evento['event_type_id'] == 1) $badge_class = 'tipo-ceremonia';
-        $evento['badge_class'] = $badge_class;
+function getAllFaculties(PDO $pdo): array {
+    return db_getAllFaculties($pdo);
+}
+
+/* ── Handlers ── */
+
+/* Trata o handler de estado (activar/desactivar) e redireciona */
+function handleTentState(PDO $pdo): void {
+    if (isset($_GET['delete_id'])) {
+        $id = (int) $_GET['delete_id'];
+        if ($id > 0) setTentState($pdo, $id, 0);
+        header('Location: manage_tents.php');
+        exit;
     }
-    return $eventos;
-}
-
-/* Vai buscar o rating da barraca */
-function getTentRating(PDO $pdo, int $tentId): array {
-    return db_getTentRating($pdo, $tentId);
-}
-
-/* Valida o id e redireciona se inválido */
-function validarIdTent(int $id): void {
-    if ($id <= 0) {
+    if (isset($_GET['restore_id'])) {
+        $id = (int) $_GET['restore_id'];
+        if ($id > 0) setTentState($pdo, $id, 1);
         header('Location: manage_tents.php');
         exit;
     }
 }
 
-/* Valida se a barraca existe e redireciona se não existir */
-function validarTent(array|false $tent): void {
-    if (!$tent) {
-        header('Location: manage_tents.php');
-        exit;
+/* ── Lógica de formatação ── */
+
+/* Formata uma hora "HH:MM:SS" em "20h" ou "3h30" */
+function formatHour(string $time): string {
+    $h = (int) substr($time, 0, 2);
+    $m = substr($time, 3, 2);
+    return $h . 'h' . ($m !== '00' ? $m : '');
+}
+
+/* Devolve a hora inteira para o atributo data-hours */
+function tentOpenHour(string $time): int {
+    return (int) substr($time, 0, 2);
+}
+
+/* Devolve a cor de texto adequada para um fundo */
+function tentTextColor(string $color): string {
+    return in_array($color, ['#E9C46A', '#F4A261']) ? '#111' : '#fff';
+}
+
+/* ── Render HTML ── */
+
+/* Gera o HTML do avatar (imagem ou iniciais com cor) de uma barraca */
+function renderTentAvatar(array $tent): string {
+    $acronym   = htmlspecialchars($tent['faculty_acronym']);
+    $color     = htmlspecialchars($tent['faculty_color'] ?: '#6a0dad');
+    $textColor = tentTextColor($tent['faculty_color'] ?: '');
+    $fontSize  = strlen($acronym) > 4 ? '0.55rem' : '0.6rem';
+
+    if (!empty($tent['image'])) {
+        return '<img src="../../' . htmlspecialchars(str_replace('\\', '/', $tent['image'])) . '"
+                     alt="' . $acronym . '"
+                     style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid ' . $color . ';">';
     }
+    return '<div class="tbl-avatar"
+                 style="background:' . $color . ';color:' . $textColor . ';font-size:' . $fontSize . '">'
+         . $acronym . '</div>';
 }
 
-/* Gera o HTML da mensagem de sucesso */
-function renderSucessoTent(bool $success): string {
-    if (!$success) return '';
-    return '<div class="alert-feedback alert-success-feedback">
-        <i class="bi bi-check-circle-fill me-2"></i>Barraca atualizada com sucesso.
-    </div>';
+/* Gera o HTML do badge de estado */
+function renderTentStateBadge(int $state): string {
+    return $state
+        ? '<span class="state-badge state-active"><i class="bi bi-check-lg"></i> Ativo</span>'
+        : '<span class="state-badge state-inactive"><i class="bi bi-x-lg"></i> Inativo</span>';
 }
 
-/* Gera o HTML das mensagens de erro */
-function renderErrosTent(array $errors): string {
-    if (empty($errors)) return '';
-    $msgs = implode('<br>', array_map('htmlspecialchars', $errors));
-    return '<div class="alert-feedback alert-error-feedback">
-        <i class="bi bi-exclamation-triangle-fill me-2"></i>' . $msgs . '
-    </div>';
+/* Gera o HTML dos botões de acção */
+function renderTentActions(array $tent): string {
+    $toggle = $tent['state']
+        ? '<a href="manage_tents.php?delete_id='  . $tent['id'] . '" class="tbl-btn tbl-btn-del"     title="Desativar"><i class="bi bi-x-lg"></i></a>'
+        : '<a href="manage_tents.php?restore_id=' . $tent['id'] . '" class="tbl-btn tbl-btn-restore" title="Ativar"><i class="bi bi-check-lg"></i></a>';
+    return '
+        <a href="../tent_detail.php?id=' . $tent['id'] . '" class="tbl-btn tbl-btn-view"  title="Ver"><i class="bi bi-eye"></i></a>
+        <a href="edit_tent.php?id='      . $tent['id'] . '" class="tbl-btn tbl-btn-edit"  title="Editar"><i class="bi bi-pencil"></i></a>
+        ' . $toggle;
 }
 
-/* Gera o HTML da imagem actual da barraca */
-function renderImagemTent(array $tent): string {
-    if (empty($tent['image'])) return '';
-    return '<div class="mb-2">
-        <img src="../../' . htmlspecialchars($tent['image']) . '"
-             alt="Imagem atual" style="height:60px;border-radius:4px;border:1px solid #333;">
-    </div>';
+/* Gera o HTML de todas as linhas da tabela de barracas */
+function renderTentRows(array $tents): string {
+    $html = '';
+    foreach ($tents as $tent) {
+        $openHour  = tentOpenHour($tent['opening_time']);
+        $openDisp  = formatHour($tent['opening_time']);
+        $closeDisp = formatHour($tent['closing_time']);
+        $acronym   = htmlspecialchars($tent['faculty_acronym']);
+        $faculty   = htmlspecialchars($tent['faculty_name']);
+        $location  = htmlspecialchars($tent['location']);
+        $rating    = $tent['avg_rating'] > 0 ? $tent['avg_rating'] : '—';
+
+        $html .= '
+        <tr data-name="' . strtolower($acronym . ' ' . $faculty) . '" data-hours="' . $openHour . '">
+          <td>' . renderTentAvatar($tent) . '</td>
+          <td><span class="tbl-name">'  . $acronym  . '</span></td>
+          <td><span class="tbl-local">' . $faculty  . '</span></td>
+          <td><span class="tbl-date"><i class="bi bi-clock me-1"></i>' . $openDisp . ' – ' . $closeDisp . '</span></td>
+          <td><span class="tbl-local"><i class="bi bi-geo-alt me-1"></i>' . $location . '</span></td>
+          <td><span class="tbl-rating"><i class="bi bi-star-fill"></i> ' . $rating . '</span></td>
+          <td>' . renderTentStateBadge($tent['state']) . '</td>
+          <td class="tbl-actions">' . renderTentActions($tent) . '</td>
+        </tr>';
+    }
+    return $html;
 }
 
-/* Gera o HTML das opções de faculdades para o select */
-function renderOpcoesFaculdades(array $faculties, int $selectedId): string {
+/* Gera o rodapé com a contagem */
+function renderTentCount(array $tents): string {
+    $total = count($tents);
+    return $total . ' barraca' . ($total !== 1 ? 's' : '');
+}
+
+/* Gera as opções do select de faculdades (para formulários edit/new) */
+function renderFacultyOptions(PDO $pdo, int $selectedId = 0): string {
     $html = '<option value="">-- Selecionar --</option>';
-    foreach ($faculties as $faculty) {
-        $selected = $faculty['id'] == $selectedId ? 'selected' : '';
-        $html .= '<option value="' . $faculty['id'] . '" ' . $selected . '>'
-               . htmlspecialchars($faculty['acronym']) . ' – '
-               . htmlspecialchars($faculty['name'])
+    foreach (getAllFaculties($pdo) as $f) {
+        $sel   = $f['id'] == $selectedId ? 'selected' : '';
+        $html .= '<option value="' . $f['id'] . '" ' . $sel . '>'
+               . htmlspecialchars($f['acronym']) . ' – ' . htmlspecialchars($f['name'])
                . '</option>';
     }
     return $html;
 }
 
-/* Trata toda a lógica de edição da barraca */
+/* Trata toda a lógica de edição de uma barraca */
 function processarEdicaoTent(PDO $pdo, int $id): array {
     $tent    = getTentById($pdo, $id);
     $errors  = [];
@@ -130,7 +169,7 @@ function processarEdicaoTent(PDO $pdo, int $id): array {
         $name         = trim($_POST['name']         ?? '');
         $description  = trim($_POST['description']  ?? '');
         $location     = trim($_POST['location']      ?? '');
-        $faculty_id   = (int)($_POST['faculty_id']   ?? 0);
+        $faculty_id   = (int) ($_POST['faculty_id']  ?? 0);
         $opening_time = trim($_POST['opening_time']  ?? '');
         $closing_time = trim($_POST['closing_time']  ?? '');
 
@@ -168,13 +207,7 @@ function processarEdicaoTent(PDO $pdo, int $id): array {
         }
     }
 
-    return [
-        'errors'        => $errors,
-        'success'       => $success,
-        'tent'          => $tent,
-        'openingValue'  => substr($tent['opening_time'], 0, 5),
-        'closingValue'  => substr($tent['closing_time'], 0, 5),
-    ];
+    return ['errors' => $errors, 'success' => $success, 'tent' => $tent];
 }
 
 /* Renderiza a grelha de barracas */

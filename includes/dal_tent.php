@@ -1,34 +1,18 @@
 <?php
-/* Vai buscar uma barraca pelo id com dados da faculdade (para detalhe) */
-function db_getTentById(PDO $pdo, int $id): array|false {
-    $stmt = $pdo->prepare("
-        SELECT t.*, f.name AS faculdade_nome, f.acronym AS faculdade_sigla, f.color AS faculdade_cor
-        FROM tent t
-        JOIN faculty f ON f.id = t.faculty_id
-        WHERE t.id = ?
-    ");
-    $stmt->execute([$id]);
-    return $stmt->fetch(PDO::FETCH_ASSOC);
-}
-
-/* Vai buscar uma barraca pelo id com dados da faculdade (para edição) */
-function db_getTentByIdForEdit(PDO $pdo, int $id): array|false {
-    $stmt = $pdo->prepare("
-        SELECT t.*, f.name AS faculty_name, f.acronym AS faculty_acronym
-        FROM tent t
-        JOIN faculty f ON f.id = t.faculty_id
-        WHERE t.id = ?
-    ");
-    $stmt->execute([$id]);
-    return $stmt->fetch(PDO::FETCH_ASSOC);
-}
-
 /* Vai buscar todas as barracas para a tabela */
 function db_getAllTents(PDO $pdo): array {
     $stmt = $pdo->query("
         SELECT
-            t.id, t.name, t.location, t.opening_time, t.closing_time, t.image, t.state,
-            f.name AS faculty_name, f.acronym AS faculty_acronym, f.color AS faculty_color,
+            t.id,
+            t.name,
+            t.location,
+            t.opening_time,
+            t.closing_time,
+            t.image,
+            t.state,
+            f.name    AS faculty_name,
+            f.acronym AS faculty_acronym,
+            f.color   AS faculty_color,
             COALESCE(ROUND(AVG(rt.score), 1), 0) AS avg_rating
         FROM tent t
         JOIN faculty f ON f.id = t.faculty_id
@@ -40,10 +24,10 @@ function db_getAllTents(PDO $pdo): array {
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
-/* Vai buscar todas as barracas com dados da faculdade */
-function db_getBarracas(PDO $pdo): array {
-    $stmt = $pdo->query("
-        SELECT t.*, f.name AS fac_name, f.acronym, f.color
+/* Vai buscar uma barraca pelo id */
+function db_getTentById(PDO $pdo, int $id): array|false {
+    $stmt = $pdo->prepare("
+        SELECT t.*, f.name AS faculty_name, f.acronym AS faculty_acronym
         FROM tent t
         JOIN faculty f ON f.id = t.faculty_id
         WHERE t.state = 1
@@ -70,42 +54,19 @@ function db_getTentRating(PDO $pdo, int $tentId): array {
     $stmt = $pdo->prepare("
         SELECT AVG(score) AS media, COUNT(*) AS total
         FROM rating_tent WHERE tent_id = ?
+        WHERE t.id = :id
     ");
-    $stmt->execute([$tentId]);
+    $stmt->execute([':id' => $id]);
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
 
-/* Vai buscar todas as faculdades */
-function db_getAllFaculties(PDO $pdo): array {
-    $stmt = $pdo->query("SELECT id, name, acronym FROM faculty ORDER BY acronym ASC");
-    return $stmt->fetchAll(PDO::FETCH_ASSOC);
-}
-
-/* Atualiza o estado de uma barraca */
+/* Actualiza o estado de uma barraca */
 function db_setTentState(PDO $pdo, int $id, int $state): void {
     $stmt = $pdo->prepare("UPDATE tent SET state = :state WHERE id = :id");
     $stmt->execute([':state' => $state, ':id' => $id]);
 }
 
-/* Insere uma nova barraca */
-function db_createTent(PDO $pdo, array $data): int {
-    $stmt = $pdo->prepare("
-        INSERT INTO tent (name, faculty_id, location, opening_time, closing_time, description, image, state)
-        VALUES (:name, :faculty_id, :location, :opening_time, :closing_time, :description, :image, 1)
-    ");
-    $stmt->execute([
-        ':name'         => $data['name'],
-        ':faculty_id'   => $data['faculty_id'],
-        ':location'     => $data['location'],
-        ':opening_time' => $data['opening_time'],
-        ':closing_time' => $data['closing_time'],
-        ':description'  => $data['description'],
-        ':image'        => $data['image'],
-    ]);
-    return (int) $pdo->lastInsertId();
-}
-
-/* Atualiza uma barraca */
+/* Actualiza os dados de uma barraca */
 function db_updateTent(PDO $pdo, int $id, array $data): void {
     $stmt = $pdo->prepare("
         UPDATE tent
@@ -128,5 +89,29 @@ function db_updateTent(PDO $pdo, int $id, array $data): void {
         ':image'        => $data['image'],
         ':id'           => $id,
     ]);
+}
+
+/* Insere uma nova barraca */
+function db_createTent(PDO $pdo, array $data): int {
+    $stmt = $pdo->prepare("
+        INSERT INTO tent (name, faculty_id, location, opening_time, closing_time, description, image, state)
+        VALUES (:name, :faculty_id, :location, :opening_time, :closing_time, :description, :image, 1)
+    ");
+    $stmt->execute([
+        ':name'         => $data['name'],
+        ':faculty_id'   => $data['faculty_id'],
+        ':location'     => $data['location'],
+        ':opening_time' => $data['opening_time'],
+        ':closing_time' => $data['closing_time'],
+        ':description'  => $data['description'],
+        ':image'        => $data['image'],
+    ]);
+    return (int) $pdo->lastInsertId();
+}
+
+/* Vai buscar todas as faculdades */
+function db_getAllFaculties(PDO $pdo): array {
+    $stmt = $pdo->query("SELECT id, name, acronym FROM faculty ORDER BY acronym ASC");
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 ?>

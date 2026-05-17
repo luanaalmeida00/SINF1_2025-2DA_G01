@@ -2,6 +2,9 @@
 require_once '../includes/db.php';
 require_once '../includes/dal_event.php';
 require_once '../includes/bll_event.php';
+include '../includes/db.php';
+include '../includes/dal_event.php';
+include '../includes/bll_event.php';
 
 $id       = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 $evento   = getEventDetail($pdo, $id);
