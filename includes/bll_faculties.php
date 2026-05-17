@@ -176,4 +176,43 @@ function renderFacultyCount(array $faculties): string {
     $total = count($faculties);
     return $total . ' faculdade' . ($total !== 1 ? 's' : '');
 }
+
+/* Gera o HTML do feedback de sucesso para criação */
+function renderSucessoCriacaoFaculdade(): string {
+    return '<div class="alert-feedback alert-success-feedback">
+        <i class="bi bi-check-circle-fill me-2"></i>Faculdade criada com sucesso.
+        <a href="manage_faculties.php" style="color:inherit;margin-left:0.5rem;text-decoration:underline">Ver lista</a>
+    </div>';
+}
+
+/* Trata toda a lógica de criação de uma nova faculdade */
+function processarCriacaoFaculdade(PDO $pdo): array {
+    $errors  = [];
+    $success = false;
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $name        = trim($_POST['name']        ?? '');
+        $acronym     = strtoupper(trim($_POST['acronym'] ?? ''));
+        $description = trim($_POST['description'] ?? '');
+        $color       = trim($_POST['color']       ?? '');
+
+        if ($name === '')    $errors[] = 'O nome é obrigatório.';
+        if ($acronym === '') $errors[] = 'A sigla é obrigatória.';
+        if ($color !== '' && !preg_match('/^#[0-9A-Fa-f]{6}$/', $color)) {
+            $errors[] = 'A cor deve estar no formato hexadecimal (ex: #0055A5).';
+        }
+
+        if (empty($errors)) {
+            createFaculty($pdo, [
+                'name'        => $name,
+                'acronym'     => $acronym,
+                'description' => $description,
+                'color'       => $color ?: null,
+            ]);
+            $success = true;
+        }
+    }
+
+    return ['errors' => $errors, 'success' => $success];
+}
 ?>

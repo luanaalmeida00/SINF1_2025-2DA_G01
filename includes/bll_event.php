@@ -300,4 +300,84 @@ function renderEventCount(array $events): string {
     $total = count($events);
     return $total . ' evento' . ($total != 1 ? 's' : '');
 }
+
+/* Gera o HTML das opções de tipos para o formulário de criação */
+function renderOpcoesEventTypesNew(array $types): string {
+    $html = '<option value="">-- Selecionar --</option>';
+    $selected = (int) ($_POST['event_type_id'] ?? 0);
+    foreach ($types as $type) {
+        $sel   = $type['id'] == $selected ? 'selected' : '';
+        $html .= '<option value="' . $type['id'] . '" ' . $sel . '>'
+               . htmlspecialchars($type['name']) . '</option>';
+    }
+    return $html;
+}
+
+/* Gera o HTML das opções de barracas para o formulário de criação */
+function renderOpcoesTentsNew(array $tents): string {
+    $html = '<option value="">-- Nenhuma --</option>';
+    $selected = (int) ($_POST['tent_id'] ?? 0);
+    foreach ($tents as $tent) {
+        $sel   = $tent['id'] == $selected ? 'selected' : '';
+        $html .= '<option value="' . $tent['id'] . '" ' . $sel . '>'
+               . htmlspecialchars($tent['name']) . '</option>';
+    }
+    return $html;
+}
+
+/* Gera o HTML do feedback de sucesso para criação */
+function renderSucessoCriacaoEvento(): string {
+    return '<div class="alert-feedback alert-success-feedback">
+        <i class="bi bi-check-circle-fill me-2"></i>Evento criado com sucesso.
+        <a href="manage_events.php" style="color:inherit;margin-left:0.5rem;text-decoration:underline">Ver lista</a>
+    </div>';
+}
+
+/* Trata toda a lógica de criação de um novo evento */
+function processarCriacaoEvento(PDO $pdo): array {
+    $errors  = [];
+    $success = false;
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $name          = trim($_POST['name']          ?? '');
+        $description   = trim($_POST['description']   ?? '');
+        $date_time     = trim($_POST['date_time']      ?? '');
+        $location      = trim($_POST['location']       ?? '');
+        $event_type_id = (int) ($_POST['event_type_id'] ?? 0);
+        $tent_id       = ($_POST['tent_id'] ?? '') !== '' ? (int) $_POST['tent_id'] : null;
+
+        if ($name === '')        $errors[] = 'O nome é obrigatório.';
+        if ($date_time === '')   $errors[] = 'A data e hora são obrigatórias.';
+        if ($location === '')    $errors[] = 'A localização é obrigatória.';
+        if ($event_type_id <= 0) $errors[] = 'Seleciona um tipo de evento.';
+
+        $image = null;
+        if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
+            $ext       = pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION);
+            $newName   = 'event_' . time() . '.' . $ext;
+            $uploadDir = '../../images/events/';
+            if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
+            if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadDir . $newName)) {
+                $image = 'images/events/' . $newName;
+            } else {
+                $errors[] = 'Erro ao fazer upload da imagem.';
+            }
+        }
+
+        if (empty($errors)) {
+            createEvent($pdo, [
+                'name'          => $name,
+                'description'   => $description,
+                'date_time'     => date('Y-m-d H:i:s', strtotime($date_time)),
+                'location'      => $location,
+                'event_type_id' => $event_type_id,
+                'tent_id'       => $tent_id,
+                'image'         => $image,
+            ]);
+            $success = true;
+        }
+    }
+
+    return ['errors' => $errors, 'success' => $success];
+}
 ?>
