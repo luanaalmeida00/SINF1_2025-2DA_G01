@@ -371,6 +371,7 @@ function renderEventArtistasSection(array $artistas): string {
       </div>
     </section>
     <?php return ob_get_clean();
+}
 /* Trata o handler de estado (activar/desactivar) */
 function handleEventState(PDO $pdo): void {
     isset($_GET['delete_id'])  && setEventState($pdo, (int)$_GET['delete_id'],  0);

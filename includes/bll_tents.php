@@ -234,4 +234,70 @@ function renderBarracasGrid(array $barracas): string {
     </div>
     <?php return ob_get_clean();
 }
+
+/* Gera o HTML do feedback de sucesso para criação */
+function renderSucessoCriacaoTent(): string {
+    return '<div class="alert-feedback alert-success-feedback">
+        <i class="bi bi-check-circle-fill me-2"></i>Barraca criada com sucesso.
+        <a href="manage_tents.php" style="color:inherit;margin-left:0.5rem;text-decoration:underline">Ver lista</a>
+    </div>';
+}
+
+/* Gera o HTML das mensagens de erro de barraca */
+function renderErrosTent(array $errors): string {
+    if (empty($errors)) return '';
+    $msgs = implode('<br>', array_map('htmlspecialchars', $errors));
+    return '<div class="alert-feedback alert-error-feedback">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>' . $msgs . '
+    </div>';
+}
+
+/* Trata toda a lógica de criação de uma nova barraca */
+function processarCriacaoTent(PDO $pdo): array {
+    $errors  = [];
+    $success = false;
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $name         = trim($_POST['name']         ?? '');
+        $faculty_id   = (int) ($_POST['faculty_id'] ?? 0);
+        $location     = trim($_POST['location']      ?? '');
+        $opening_time = trim($_POST['opening_time']  ?? '');
+        $closing_time = trim($_POST['closing_time']  ?? '');
+        $description  = trim($_POST['description']   ?? '');
+
+        if ($name === '')         $errors[] = 'O nome é obrigatório.';
+        if ($faculty_id <= 0)     $errors[] = 'Seleciona uma faculdade.';
+        if ($location === '')     $errors[] = 'A localização é obrigatória.';
+        if ($opening_time === '') $errors[] = 'A hora de abertura é obrigatória.';
+        if ($closing_time === '') $errors[] = 'A hora de encerramento é obrigatória.';
+
+        $image = null;
+        if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
+            $ext       = pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION);
+            $newName   = 'tent_' . time() . '.' . $ext;
+            $uploadDir = '../../images/tents/';
+            if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
+            if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadDir . $newName)) {
+                $image = 'images/tents/' . $newName;
+            } else {
+                $errors[] = 'Erro ao fazer upload da imagem.';
+            }
+        }
+
+        if (empty($errors)) {
+            createTent($pdo, [
+                'name'         => $name,
+                'faculty_id'   => $faculty_id,
+                'location'     => $location,
+                'opening_time' => $opening_time,
+                'closing_time' => $closing_time,
+                'description'  => $description,
+                'image'        => $image,
+            ]);
+            $success = true;
+        }
+    }
+
+    return ['errors' => $errors, 'success' => $success];
+}
 ?>
