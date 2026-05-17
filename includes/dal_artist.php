@@ -114,6 +114,13 @@ function db_getArtistas(PDO $pdo): array {
         LEFT JOIN event_artist ea ON ea.artist_id = a.id
         LEFT JOIN event e ON e.id = ea.event_id
         WHERE a.state = 1
+/* Vai buscar todos os artistas com data e palco do primeiro concerto */
+function db_getArtistas(PDO $pdo): array {
+    $stmt = $pdo->query("
+        SELECT a.*, MIN(e.date_time) AS primeiro_concerto, MIN(e.location) AS palco
+        FROM artist a
+        LEFT JOIN event_artist ea ON ea.artist_id = a.id
+        LEFT JOIN event e ON e.id = ea.event_id
         GROUP BY a.id
         ORDER BY a.name
     ");

@@ -128,6 +128,82 @@ function renderTentRows(array $tents): string {
     return $html;
 }
 
+}
+
+/* Devolve a hora inteira para o atributo data-hours */
+function tentOpenHour(string $time): int {
+    return (int) substr($time, 0, 2);
+}
+
+/* Devolve a cor de texto adequada para um fundo */
+function tentTextColor(string $color): string {
+    return in_array($color, ['#E9C46A', '#F4A261']) ? '#111' : '#fff';
+}
+
+/* ── Render HTML ── */
+
+/* Gera o HTML do avatar (imagem ou iniciais com cor) de uma barraca */
+function renderTentAvatar(array $tent): string {
+    $acronym   = htmlspecialchars($tent['faculty_acronym']);
+    $color     = htmlspecialchars($tent['faculty_color'] ?: '#6a0dad');
+    $textColor = tentTextColor($tent['faculty_color'] ?: '');
+    $fontSize  = strlen($acronym) > 4 ? '0.55rem' : '0.6rem';
+
+    if (!empty($tent['image'])) {
+        return '<img src="../../' . htmlspecialchars(str_replace('\\', '/', $tent['image'])) . '"
+                     alt="' . $acronym . '"
+                     style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid ' . $color . ';">';
+    }
+    return '<div class="tbl-avatar"
+                 style="background:' . $color . ';color:' . $textColor . ';font-size:' . $fontSize . '">'
+         . $acronym . '</div>';
+}
+
+/* Gera o HTML do badge de estado */
+function renderTentStateBadge(int $state): string {
+    return $state
+        ? '<span class="state-badge state-active"><i class="bi bi-check-lg"></i> Ativo</span>'
+        : '<span class="state-badge state-inactive"><i class="bi bi-x-lg"></i> Inativo</span>';
+}
+
+/* Gera o HTML dos botões de acção */
+function renderTentActions(array $tent): string {
+    $toggle = $tent['state']
+        ? '<a href="manage_tents.php?delete_id='  . $tent['id'] . '" class="tbl-btn tbl-btn-del"     title="Desativar"><i class="bi bi-x-lg"></i></a>'
+        : '<a href="manage_tents.php?restore_id=' . $tent['id'] . '" class="tbl-btn tbl-btn-restore" title="Ativar"><i class="bi bi-check-lg"></i></a>';
+    return '
+        <a href="../tent_detail.php?id=' . $tent['id'] . '" class="tbl-btn tbl-btn-view"  title="Ver"><i class="bi bi-eye"></i></a>
+        <a href="edit_tent.php?id='      . $tent['id'] . '" class="tbl-btn tbl-btn-edit"  title="Editar"><i class="bi bi-pencil"></i></a>
+        ' . $toggle;
+}
+
+/* Gera o HTML de todas as linhas da tabela de barracas */
+function renderTentRows(array $tents): string {
+    $html = '';
+    foreach ($tents as $tent) {
+        $openHour  = tentOpenHour($tent['opening_time']);
+        $openDisp  = formatHour($tent['opening_time']);
+        $closeDisp = formatHour($tent['closing_time']);
+        $acronym   = htmlspecialchars($tent['faculty_acronym']);
+        $faculty   = htmlspecialchars($tent['faculty_name']);
+        $location  = htmlspecialchars($tent['location']);
+        $rating    = $tent['avg_rating'] > 0 ? $tent['avg_rating'] : '—';
+
+        $html .= '
+        <tr data-name="' . strtolower($acronym . ' ' . $faculty) . '" data-hours="' . $openHour . '">
+          <td>' . renderTentAvatar($tent) . '</td>
+          <td><span class="tbl-name">'  . $acronym  . '</span></td>
+          <td><span class="tbl-local">' . $faculty  . '</span></td>
+          <td><span class="tbl-date"><i class="bi bi-clock me-1"></i>' . $openDisp . ' – ' . $closeDisp . '</span></td>
+          <td><span class="tbl-local"><i class="bi bi-geo-alt me-1"></i>' . $location . '</span></td>
+          <td><span class="tbl-rating"><i class="bi bi-star-fill"></i> ' . $rating . '</span></td>
+          <td>' . renderTentStateBadge($tent['state']) . '</td>
+          <td class="tbl-actions">' . renderTentActions($tent) . '</td>
+        </tr>';
+    }
+    return $html;
+}
+
 /* Gera o rodapé com a contagem */
 function renderTentCount(array $tents): string {
     $total = count($tents);
