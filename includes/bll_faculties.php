@@ -6,9 +6,16 @@ function getAllFacultiesForTable(PDO $pdo): array {
     return db_getAllFaculties($pdo);
 }
 
-/* Vai buscar todas as faculdades com horário da barraca */
+/* Vai buscar todas as faculdades com horário da barraca e campos pré-calculados */
 function getFaculdades(PDO $pdo): array {
-    return db_getFaculdades($pdo);
+    $faculdades = db_getFaculdades($pdo);
+    $claras = ['#E9C46A', '#F4A261'];
+    foreach ($faculdades as &$f) {
+        $f['cor_texto']   = in_array($f['color'], $claras) ? '#111' : '#fff';
+        $f['opening_fmt'] = $f['opening_time'] ? substr($f['opening_time'], 0, 5) : null;
+        $f['closing_fmt'] = $f['closing_time'] ? substr($f['closing_time'], 0, 5) : null;
+    }
+    return $faculdades;
 }
 
 /* Vai buscar uma faculdade pelo id */
@@ -99,5 +106,30 @@ function processarEdicaoFaculdade(PDO $pdo, int $id): array {
         'success' => $success,
         'faculty' => $faculty,
     ];
+}
+
+/* Renderiza a grelha de faculdades */
+function renderFaculdadesGrid(array $faculdades): string {
+    ob_start(); ?>
+    <div class="row g-3">
+      <?php foreach ($faculdades as $f): ?>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="fac-card">
+          <div class="fac-topo" style="background:<?= htmlspecialchars($f['color']) ?>;color:<?= $f['cor_texto'] ?>">
+            <?= htmlspecialchars($f['acronym']) ?>
+          </div>
+          <div class="fac-body">
+            <div class="fac-nome"><?= htmlspecialchars($f['name']) ?></div>
+            <div class="fac-sigla-label">Universidade do Porto</div>
+            <div class="fac-meta"><i class="bi bi-info-circle"></i><?= htmlspecialchars($f['description']) ?></div>
+            <?php if ($f['opening_fmt']): ?>
+            <div class="fac-alunos"><i class="bi bi-shop me-1"></i>Barraca: Aberta <?= $f['opening_fmt'] ?>h – <?= $f['closing_fmt'] ?>h</div>
+            <?php endif; ?>
+          </div>
+        </div>
+      </div>
+      <?php endforeach; ?>
+    </div>
+    <?php return ob_get_clean();
 }
 ?>

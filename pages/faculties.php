@@ -1,6 +1,7 @@
 <?php
-require_once '../includes/blls_faculties.php';
-$faculdades = getFaculdades();
+require_once '../includes/db.php';
+require_once '../includes/bll_faculties.php';
+$faculdades = getFaculdades($pdo);
 ?>
 <!DOCTYPE html>
 <html lang="pt">
@@ -37,25 +38,7 @@ $faculdades = getFaculdades();
   <section>
     <div class="container">
       <h2>Faculdades Participantes</h2>
-      <div class="row g-3">
-        <?php foreach ($faculdades as $f): ?>
-        <div class="col-12 col-sm-6 col-lg-3">
-          <div class="fac-card">
-            <div class="fac-topo" style="background:<?= htmlspecialchars($f['color']) ?>;color:<?= in_array($f['color'], ['#E9C46A','#F4A261']) ? '#111' : '#fff' ?>">
-              <?= htmlspecialchars($f['acronym']) ?>
-            </div>
-            <div class="fac-body">
-              <div class="fac-nome"><?= htmlspecialchars($f['name']) ?></div>
-              <div class="fac-sigla-label">Universidade do Porto</div>
-              <div class="fac-meta"><i class="bi bi-info-circle"></i><?= htmlspecialchars($f['description']) ?></div>
-              <?php if ($f['opening_time']): ?>
-              <div class="fac-alunos"><i class="bi bi-shop me-1"></i>Barraca: Aberta <?= substr($f['opening_time'],0,5) ?>h – <?= substr($f['closing_time'],0,5) ?>h</div>
-              <?php endif; ?>
-            </div>
-          </div>
-        </div>
-        <?php endforeach; ?>
-      </div>
+      <?= renderFaculdadesGrid($faculdades) ?>
     </div>
   </section>
 

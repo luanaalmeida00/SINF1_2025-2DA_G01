@@ -41,4 +41,49 @@ function db_setUserRole(PDO $pdo, int $id, int $roleId): void {
     $stmt = $pdo->prepare("UPDATE user SET role_id = :role_id WHERE id = :id");
     $stmt->execute([':role_id' => $roleId, ':id' => $id]);
 }
+
+/* Vai buscar um utilizador pelo id com role e faculdade (para detalhe) */
+function db_getUserById(PDO $pdo, int $id): array|false {
+    $stmt = $pdo->prepare("
+        SELECT u.*, r.name AS role_name, f.name AS faculty_name, f.acronym AS faculty_acronym
+        FROM user u
+        JOIN role r ON r.id = u.role_id
+        LEFT JOIN faculty f ON f.id = u.faculty_id
+        WHERE u.id = ?
+    ");
+    $stmt->execute([$id]);
+    return $stmt->fetch(PDO::FETCH_ASSOC);
+}
+
+/* Vai buscar a agenda de um utilizador (para user_detail) */
+function db_getUserAgendaForDetail(PDO $pdo, int $uid): array {
+    $stmt = $pdo->prepare("
+        SELECT e.id, e.name, e.date_time, e.location, et.name AS type_name
+        FROM personal_agenda pa
+        JOIN event e       ON e.id  = pa.event_id
+        JOIN event_type et ON et.id = e.event_type_id
+        WHERE pa.user_id = ?
+        ORDER BY e.date_time ASC
+    ");
+    $stmt->execute([$uid]);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+/* Vai buscar todas as avaliações de um utilizador (eventos + barracas) */
+function db_getUserRatings(PDO $pdo, int $uid): array {
+    $stmt = $pdo->prepare("
+        SELECT re.score, re.comment, re.created_at, e.name AS event_name, e.id AS event_id, 'evento' AS type
+        FROM rating_events re
+        JOIN event e ON e.id = re.event_id
+        WHERE re.user_id = ?
+        UNION ALL
+        SELECT rt.score, rt.comment, rt.created_at, t.name AS event_name, t.id AS event_id, 'barraca' AS type
+        FROM rating_tent rt
+        JOIN tent t ON t.id = rt.tent_id
+        WHERE rt.user_id = ?
+        ORDER BY created_at DESC
+    ");
+    $stmt->execute([$uid, $uid]);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 ?>

@@ -1,6 +1,7 @@
 <?php
-require_once '../includes/blls_tents.php';
-$barracas = getBarracas();
+require_once '../includes/db.php';
+require_once '../includes/bll_tents.php';
+$barracas = getBarracas($pdo);
 ?>
 <!DOCTYPE html>
 <html lang="pt">
@@ -46,27 +47,7 @@ $barracas = getBarracas();
   <section>
     <div class="container">
       <h2>Barracas das Faculdades</h2>
-      <div class="row g-3">
-        <?php foreach ($barracas as $b):
-          $corTexto = in_array($b['color'], ['#E9C46A','#F4A261']) ? '#111' : '#fff';
-        ?>
-        <div class="col-12 col-sm-6 col-lg-3">
-          <div class="barraca-full-card">
-            <div class="barraca-full-topo" style="background:<?= htmlspecialchars($b['color']) ?>;color:<?= $corTexto ?>">
-              <?= htmlspecialchars($b['acronym']) ?>
-            </div>
-            <div class="barraca-full-body">
-              <div class="barraca-full-nome"><?= htmlspecialchars($b['name']) ?></div>
-              <div class="barraca-full-meta"><i class="bi bi-clock"></i>Aberta das <?= substr($b['opening_time'],0,5) ?>h às <?= substr($b['closing_time'],0,5) ?>h</div>
-              <div class="barraca-full-meta"><i class="bi bi-people"></i><?= htmlspecialchars($b['fac_name']) ?></div>
-              <div class="barraca-full-meta"><i class="bi bi-geo-alt"></i><?= htmlspecialchars($b['location']) ?></div>
-              <div class="barraca-full-hora"><i class="bi bi-calendar3 me-1"></i>3 a 9 de Maio · Todas as noites</div>
-              <a href="tent_detail.php?id=<?= $b['id'] ?>" class="btn-detalhes">Ver Detalhes</a>
-            </div>
-          </div>
-        </div>
-        <?php endforeach; ?>
-      </div>
+      <?= renderBarracasGrid($barracas) ?>
     </div>
   </section>
 

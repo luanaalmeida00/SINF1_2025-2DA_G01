@@ -46,6 +46,7 @@ function db_getBarracas(PDO $pdo): array {
         SELECT t.*, f.name AS fac_name, f.acronym, f.color
         FROM tent t
         JOIN faculty f ON f.id = t.faculty_id
+        WHERE t.state = 1
         ORDER BY f.name
     ");
     return $stmt->fetchAll(PDO::FETCH_ASSOC);

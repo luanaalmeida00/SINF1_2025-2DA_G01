@@ -6,9 +6,16 @@ function getAllTentsForTable(PDO $pdo): array {
     return db_getAllTents($pdo);
 }
 
-/* Vai buscar todas as barracas com dados da faculdade */
+/* Vai buscar todas as barracas com dados da faculdade e campos pré-calculados */
 function getBarracas(PDO $pdo): array {
-    return db_getBarracas($pdo);
+    $barracas = db_getBarracas($pdo);
+    $claras = ['#E9C46A', '#F4A261'];
+    foreach ($barracas as &$b) {
+        $b['cor_texto']    = in_array($b['color'], $claras) ? '#111' : '#fff';
+        $b['opening_fmt']  = substr($b['opening_time'], 0, 5);
+        $b['closing_fmt']  = substr($b['closing_time'], 0, 5);
+    }
+    return $barracas;
 }
 
 /* Vai buscar uma barraca pelo id para edição */
@@ -168,5 +175,30 @@ function processarEdicaoTent(PDO $pdo, int $id): array {
         'openingValue'  => substr($tent['opening_time'], 0, 5),
         'closingValue'  => substr($tent['closing_time'], 0, 5),
     ];
+}
+
+/* Renderiza a grelha de barracas */
+function renderBarracasGrid(array $barracas): string {
+    ob_start(); ?>
+    <div class="row g-3">
+      <?php foreach ($barracas as $b): ?>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="barraca-full-card">
+          <div class="barraca-full-topo" style="background:<?= htmlspecialchars($b['color']) ?>;color:<?= $b['cor_texto'] ?>">
+            <?= htmlspecialchars($b['acronym']) ?>
+          </div>
+          <div class="barraca-full-body">
+            <div class="barraca-full-nome"><?= htmlspecialchars($b['name']) ?></div>
+            <div class="barraca-full-meta"><i class="bi bi-clock"></i>Aberta das <?= $b['opening_fmt'] ?>h às <?= $b['closing_fmt'] ?>h</div>
+            <div class="barraca-full-meta"><i class="bi bi-people"></i><?= htmlspecialchars($b['fac_name']) ?></div>
+            <div class="barraca-full-meta"><i class="bi bi-geo-alt"></i><?= htmlspecialchars($b['location']) ?></div>
+            <div class="barraca-full-hora"><i class="bi bi-calendar3 me-1"></i>3 a 9 de Maio · Todas as noites</div>
+            <a href="tent_detail.php?id=<?= $b['id'] ?>" class="btn-detalhes">Ver Detalhes</a>
+          </div>
+        </div>
+      </div>
+      <?php endforeach; ?>
+    </div>
+    <?php return ob_get_clean();
 }
 ?>

@@ -19,6 +19,7 @@ function db_getFaculdades(PDO $pdo): array {
         SELECT f.*, t.opening_time, t.closing_time
         FROM faculty f
         LEFT JOIN tent t ON t.faculty_id = f.id
+        WHERE f.state = 1
         ORDER BY f.name
     ");
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
