@@ -11,13 +11,65 @@ function getEventos(PDO $pdo): array {
     return db_getEventos($pdo);
 }
 
-/* Agrupa eventos por dia */
+/* Agrupa eventos por dia (uso interno) */
 function agruparEventosPorDia(array $eventos): array {
     $porDia = [];
     foreach ($eventos as $ev) {
         $dia = date('Y-m-d', strtotime($ev['date_time']));
         $porDia[$dia][] = $ev;
     }
+    return $porDia;
+}
+
+/* Devolve eventos agrupados por dia com todos os campos de apresentação pré-calculados */
+function getEventosPorDia(PDO $pdo): array {
+    $diasPT = [
+        'Sunday' => 'Domingo', 'Monday' => 'Segunda-feira', 'Tuesday' => 'Terça-feira',
+        'Wednesday' => 'Quarta-feira', 'Thursday' => 'Quinta-feira',
+        'Friday' => 'Sexta-feira', 'Saturday' => 'Sábado',
+    ];
+    $mesesPT = [
+        '01'=>'Janeiro','02'=>'Fevereiro','03'=>'Março','04'=>'Abril',
+        '05'=>'Maio','06'=>'Junho','07'=>'Julho','08'=>'Agosto',
+        '09'=>'Setembro','10'=>'Outubro','11'=>'Novembro','12'=>'Dezembro',
+    ];
+    $tipoClasse = [
+        'Concerto'            => 'tipo-concerto',
+        'Cerimónia Académica' => 'tipo-ceremonia',
+        'Atividade Cultural'  => 'tipo-cultural',
+    ];
+
+    $eventos = db_getEventos($pdo);
+    $porDia  = [];
+
+    foreach ($eventos as $ev) {
+        $dia = date('Y-m-d', strtotime($ev['date_time']));
+        if (!isset($porDia[$dia])) {
+            $ts = strtotime($dia);
+            $porDia[$dia] = [
+                'label_data'   => $diasPT[date('l', $ts)] . ', ' . date('j', $ts) . ' de ' . $mesesPT[date('m', $ts)],
+                'count_label'  => '',
+                'eventos'      => [],
+            ];
+        }
+        $tipoKey = strtolower(str_replace(['ó','ê','â'], ['o','e','a'], $ev['tipo']));
+        $tipoKey = preg_replace('/[^a-z]/', '', $tipoKey);
+        if (str_contains($tipoKey, 'cultural'))  $tipoKey = 'cultural';
+        if (str_contains($tipoKey, 'cerim'))     $tipoKey = 'ceremonia';
+        if (str_contains($tipoKey, 'concerto'))  $tipoKey = 'concerto';
+
+        $ev['tipo_key']   = $tipoKey;
+        $ev['classe']     = $tipoClasse[$ev['tipo']] ?? 'tipo-cultural';
+        $ev['hora']       = date('H\hi', strtotime($ev['date_time']));
+        $ev['nome_lower'] = strtolower($ev['name']);
+        $porDia[$dia]['eventos'][] = $ev;
+    }
+
+    foreach ($porDia as $dia => &$d) {
+        $n = count($d['eventos']);
+        $d['count_label'] = $n . ' evento' . ($n !== 1 ? 's' : '');
+    }
+
     return $porDia;
 }
 
@@ -207,6 +259,118 @@ function processarEdicaoEvento(PDO $pdo, int $id): array {
         'datetimeValue' => $datetimeValue,
     ];
 }
+
+/* Retorna contagens de eventos por tipo */
+function getEventosContagens(array $eventos): array {
+    return [
+        'total'     => count($eventos),
+        'concertos' => count(array_filter($eventos, fn($e) => $e['tipo'] === 'Concerto')),
+        'cerimonias'=> count(array_filter($eventos, fn($e) => $e['tipo'] === 'Cerimónia Académica')),
+        'culturais' => count(array_filter($eventos, fn($e) => $e['tipo'] === 'Atividade Cultural')),
+    ];
+}
+
+/* Renderiza o programa completo agrupado por dia */
+function renderEventosProgramaCompleto(array $porDia): string {
+    ob_start(); ?>
+    <?php foreach ($porDia as $dia): ?>
+    <div class="dia-header dia-sep">
+      <div class="dia-header-data"><?= $dia['label_data'] ?></div>
+      <div class="dia-header-info"><?= $dia['count_label'] ?></div>
+    </div>
+    <div class="d-flex flex-column gap-2 mb-2">
+      <?php foreach ($dia['eventos'] as $ev): ?>
+      <div class="evento-col" data-tipo="<?= $ev['tipo_key'] ?>" data-nome="<?= htmlspecialchars($ev['nome_lower']) ?>">
+        <div class="lista-card lista-card-flex">
+          <div class="evento-hora"><?= $ev['hora'] ?></div>
+          <span class="evento-tipo <?= $ev['classe'] ?>"><?= htmlspecialchars($ev['tipo']) ?></span>
+          <div class="flex-grow-1">
+            <div class="card-nome"><?= htmlspecialchars($ev['name']) ?></div>
+            <div class="card-sub"><i class="bi bi-geo-alt me-1"></i><?= htmlspecialchars($ev['location']) ?></div>
+          </div>
+          <a href="event_detail.php?id=<?= $ev['id'] ?>" class="btn-ver">Ver Detalhes</a>
+        </div>
+      </div>
+      <?php endforeach; ?>
+    </div>
+    <?php endforeach; ?>
+    <?php return ob_get_clean();
+}
+
+/* Renderiza o hero da página de detalhe de evento */
+function renderEventDetailHero(array $evento, array $rating): string {
+    ob_start(); ?>
+    <section class="hero" style="padding:50px 0 40px">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-md-3 text-center">
+            <?php if (!empty($evento['image'])): ?>
+              <img src="../<?= $evento['image'] ?>" class="artista-avatar-grande-img">
+            <?php else: ?>
+              <div class="artista-avatar-grande">
+                <?php if ($evento['event_type_id'] == 2): ?><i class="bi bi-music-note-beamed"></i>
+                <?php elseif ($evento['event_type_id'] == 1): ?><i class="bi bi-mortarboard"></i>
+                <?php else: ?><i class="bi bi-star"></i>
+                <?php endif; ?>
+              </div>
+            <?php endif; ?>
+          </div>
+          <div class="col-md-9">
+            <span class="evento-tipo <?= $evento['badge_class'] ?>"><?= htmlspecialchars($evento['tipo_nome']) ?></span>
+            <h1 style="font-size:2.2rem;font-weight:bold;margin-top:0.5rem"><?= htmlspecialchars($evento['name']) ?></h1>
+            <p style="color:#6a0dad;font-size:0.9rem;margin-bottom:0.25rem">
+              <i class="bi bi-calendar3 me-1"></i><?= date('d \d\e F \d\e Y · H\hi', strtotime($evento['date_time'])) ?>
+            </p>
+            <p style="color:#aaa;font-size:0.9rem;margin-bottom:0.25rem">
+              <i class="bi bi-geo-alt me-1"></i><?= htmlspecialchars($evento['location']) ?>
+            </p>
+            <?php if (!empty($evento['barraca_nome'])): ?>
+            <p style="color:#aaa;font-size:0.9rem;margin-bottom:0.25rem">
+              <i class="bi bi-house me-1"></i><?= htmlspecialchars($evento['barraca_nome']) ?>
+            </p>
+            <?php endif; ?>
+            <?php if ($rating['total'] > 0): ?>
+            <p class="evento-rating mt-2" style="border:none;padding:0">
+              <i class="bi bi-star-fill"></i> <?= number_format($rating['media'], 1) ?> / 5
+              <span style="color:#666;font-size:0.75rem">(<?= $rating['total'] ?> avaliações)</span>
+            </p>
+            <?php endif; ?>
+            <p class="mt-3" style="color:#aaa;max-width:600px"><?= htmlspecialchars($evento['description']) ?></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <?php return ob_get_clean();
+}
+
+/* Renderiza a secção de artistas do evento */
+function renderEventArtistasSection(array $artistas): string {
+    if (empty($artistas)) return '';
+    ob_start(); ?>
+    <section style="background:#161616;border-top:1px solid #222;border-bottom:1px solid #222">
+      <div class="container">
+        <h2>Artistas</h2>
+        <div class="row g-2">
+          <?php foreach ($artistas as $artista): ?>
+          <div class="col-md-6 col-lg-4">
+            <a href="artist_detail.php?id=<?= $artista['id'] ?>" class="artista-item">
+              <?php if (!empty($artista['image'])): ?>
+                <img src="../<?= $artista['image'] ?>" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0">
+              <?php else: ?>
+                <div class="artista-sigla"><?= htmlspecialchars($artista['iniciais']) ?></div>
+              <?php endif; ?>
+              <div>
+                <div class="artista-nome"><?= htmlspecialchars($artista['name']) ?></div>
+                <div class="artista-genero"><?= htmlspecialchars($artista['genre']) ?></div>
+              </div>
+              <span style="margin-left:auto"><i class="bi bi-arrow-right" style="color:#6a0dad"></i></span>
+            </a>
+          </div>
+          <?php endforeach; ?>
+        </div>
+      </div>
+    </section>
+    <?php return ob_get_clean();
 /* Trata o handler de estado (activar/desactivar) */
 function handleEventState(PDO $pdo): void {
     isset($_GET['delete_id'])  && setEventState($pdo, (int)$_GET['delete_id'],  0);

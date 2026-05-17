@@ -1,15 +1,9 @@
 <?php
-require_once '../includes/blls_events.php';
-$eventos = getEventos();
-$porDia  = agruparEventosPorDia($eventos);
-
-$tipoClasse = [
-    'Concerto'            => 'tipo-concerto',
-    'Cerimónia Académica' => 'tipo-ceremonia',
-    'Atividade Cultural'  => 'tipo-cultural',
-];
-$diasPT  = ['Sunday'=>'Domingo','Monday'=>'Segunda-feira','Tuesday'=>'Terça-feira','Wednesday'=>'Quarta-feira','Thursday'=>'Quinta-feira','Friday'=>'Sexta-feira','Saturday'=>'Sábado'];
-$mesesPT = ['01'=>'Janeiro','02'=>'Fevereiro','03'=>'Março','04'=>'Abril','05'=>'Maio','06'=>'Junho','07'=>'Julho','08'=>'Agosto','09'=>'Setembro','10'=>'Outubro','11'=>'Novembro','12'=>'Dezembro'];
+require_once '../includes/db.php';
+require_once '../includes/bll_event.php';
+$porDia   = getEventosPorDia($pdo);
+$eventos  = getEventos($pdo);
+$contagens = getEventosContagens($eventos);
 ?>
 <!DOCTYPE html>
 <html lang="pt">
@@ -28,17 +22,17 @@ $mesesPT = ['01'=>'Janeiro','02'=>'Fevereiro','03'=>'Março','04'=>'Abril','05'=
     <div class="container">
       <p style="color:#6a0dad;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.15em;margin-bottom:0.4rem">Porto · 3 a 9 de Maio de 2026</p>
       <h1>Todos os <span>Eventos</span></h1>
-      <p class="mt-2"><?= count($eventos) ?> eventos em 7 dias — concertos, cerimónias e actividades culturais.</p>
+      <p class="mt-2"><?= $contagens['total'] ?> eventos em 7 dias — concertos, cerimónias e actividades culturais.</p>
     </div>
   </div>
 
   <div class="stats-bar">
     <div class="container">
       <div class="row g-3">
-        <div class="col-6 col-md-3"><div class="stat-num"><?= count($eventos) ?></div><div class="stat-lbl">Eventos</div></div>
-        <div class="col-6 col-md-3"><div class="stat-num"><?= count(array_filter($eventos, fn($e) => $e['tipo']==='Concerto')) ?></div><div class="stat-lbl">Concertos</div></div>
-        <div class="col-6 col-md-3"><div class="stat-num"><?= count(array_filter($eventos, fn($e) => $e['tipo']==='Cerimónia Académica')) ?></div><div class="stat-lbl">Cerimónias</div></div>
-        <div class="col-6 col-md-3"><div class="stat-num"><?= count(array_filter($eventos, fn($e) => $e['tipo']==='Atividade Cultural')) ?></div><div class="stat-lbl">Culturais</div></div>
+        <div class="col-6 col-md-3"><div class="stat-num"><?= $contagens['total'] ?></div><div class="stat-lbl">Eventos</div></div>
+        <div class="col-6 col-md-3"><div class="stat-num"><?= $contagens['concertos'] ?></div><div class="stat-lbl">Concertos</div></div>
+        <div class="col-6 col-md-3"><div class="stat-num"><?= $contagens['cerimonias'] ?></div><div class="stat-lbl">Cerimónias</div></div>
+        <div class="col-6 col-md-3"><div class="stat-num"><?= $contagens['culturais'] ?></div><div class="stat-lbl">Culturais</div></div>
       </div>
     </div>
   </div>
@@ -62,43 +56,9 @@ $mesesPT = ['01'=>'Janeiro','02'=>'Fevereiro','03'=>'Março','04'=>'Abril','05'=
     <div class="container">
       <div class="d-flex justify-content-between align-items-center mb-2">
         <h2>Programa Completo</h2>
-        <span style="font-size:0.8rem;color:#555" id="countLabel"><?= count($eventos) ?> eventos</span>
+        <span style="font-size:0.8rem;color:#555" id="countLabel"><?= $contagens['total'] ?> eventos</span>
       </div>
-
-      <?php foreach ($porDia as $dia => $evsDia):
-        $ts = strtotime($dia);
-        $diaSemana = $diasPT[date('l', $ts)];
-        $numDia = date('j', $ts);
-        $mes = $mesesPT[date('m', $ts)];
-      ?>
-      <div class="dia-header dia-sep">
-        <div class="dia-header-data"><?= "$diaSemana, $numDia de $mes" ?></div>
-        <div class="dia-header-info"><?= count($evsDia) ?> evento<?= count($evsDia)!==1?'s':'' ?></div>
-      </div>
-      <div class="d-flex flex-column gap-2 mb-2">
-        <?php foreach ($evsDia as $ev):
-          $tipoKey = strtolower(str_replace(['ó','ê','â'], ['o','e','a'], $ev['tipo']));
-          $tipoKey = preg_replace('/[^a-z]/', '', $tipoKey);
-          if (str_contains($tipoKey, 'cultural'))  $tipoKey = 'cultural';
-          if (str_contains($tipoKey, 'cerim'))     $tipoKey = 'ceremonia';
-          if (str_contains($tipoKey, 'concerto'))  $tipoKey = 'concerto';
-          $classe = $tipoClasse[$ev['tipo']] ?? 'tipo-cultural';
-        ?>
-        <div class="evento-col" data-tipo="<?= $tipoKey ?>" data-nome="<?= htmlspecialchars(strtolower($ev['name'])) ?>">
-          <div class="lista-card lista-card-flex">
-            <div class="evento-hora"><?= date('H\hi', strtotime($ev['date_time'])) ?></div>
-            <span class="evento-tipo <?= $classe ?>"><?= htmlspecialchars($ev['tipo']) ?></span>
-            <div class="flex-grow-1">
-              <div class="card-nome"><?= htmlspecialchars($ev['name']) ?></div>
-              <div class="card-sub"><i class="bi bi-geo-alt me-1"></i><?= htmlspecialchars($ev['location']) ?></div>
-            </div>
-            <a href="event_detail.php?id=<?= $ev['id'] ?>" class="btn-ver">Ver Detalhes</a>
-          </div>
-        </div>
-        <?php endforeach; ?>
-      </div>
-      <?php endforeach; ?>
-
+      <?= renderEventosProgramaCompleto($porDia) ?>
       <div id="semResultados" class="text-center py-5" style="display:none">
         <i class="bi bi-calendar-x" style="font-size:2rem;color:#333"></i>
         <p class="mt-2" style="color:#555;font-size:0.9rem">Nenhum evento encontrado.</p>
@@ -119,8 +79,7 @@ $mesesPT = ['01'=>'Janeiro','02'=>'Fevereiro','03'=>'Março','04'=>'Abril','05'=
       const termo = document.getElementById('searchInput').value.toLowerCase();
       let n = 0;
       document.querySelectorAll('.evento-col').forEach(ev => {
-        const t = ev.dataset.tipo, nm = ev.dataset.nome;
-        const ok = (filtroActivo==='todos' || t===filtroActivo) && (!termo || nm.includes(termo));
+        const ok = (filtroActivo==='todos' || ev.dataset.tipo===filtroActivo) && (!termo || ev.dataset.nome.includes(termo));
         ev.style.display = ok ? '' : 'none';
         if (ok) n++;
       });

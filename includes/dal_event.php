@@ -45,6 +45,7 @@ function db_getEventos(PDO $pdo): array {
         SELECT e.*, et.name AS tipo
         FROM event e
         JOIN event_type et ON et.id = e.event_type_id
+        WHERE e.state = 1
         ORDER BY e.date_time
     ");
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
