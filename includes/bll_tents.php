@@ -1,6 +1,24 @@
 <?php
 include_once 'dal_tent.php';
 
+/* Valida o id da barraca e redireciona se inválido */
+function validarIdTent(int $id): void {
+    if ($id <= 0) {
+        header('Location: manage_tents.php');
+        exit;
+    }
+}
+ 
+/* Valida que a barraca existe e redireciona se não existir */
+function validarTent(array|false $tent): void {
+    if ($tent === false) {
+        header('Location: manage_tents.php');
+        exit;
+    }
+}
+
+
+
 /* ── Funções de dados ── */
 
 function getAllTentsForTable(PDO $pdo): array {
@@ -154,6 +172,17 @@ function renderFacultyOptions(PDO $pdo, int $selectedId = 0): string {
         $sel   = $f['id'] == $selectedId ? 'selected' : '';
         $html .= '<option value="' . $f['id'] . '" ' . $sel . '>'
                . htmlspecialchars($f['acronym']) . ' – ' . htmlspecialchars($f['name'])
+               . '</option>';   
+    }
+    return $html;
+}
+
+function renderOpcoesFaculdades(array $faculties, int $selectedId = 0): string {
+    $html = '<option value="">-- Selecionar --</option>';
+    foreach ($faculties as $f) {
+        $sel   = $f['id'] == $selectedId ? 'selected' : '';
+        $html .= '<option value="' . $f['id'] . '" ' . $sel . '>'
+               . htmlspecialchars($f['acronym']) . ' – ' . htmlspecialchars($f['name'])
                . '</option>';
     }
     return $html;
@@ -164,7 +193,7 @@ function processarEdicaoTent(PDO $pdo, int $id): array {
     $tent    = getTentById($pdo, $id);
     $errors  = [];
     $success = false;
-
+ 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $name         = trim($_POST['name']         ?? '');
         $description  = trim($_POST['description']  ?? '');
@@ -172,13 +201,13 @@ function processarEdicaoTent(PDO $pdo, int $id): array {
         $faculty_id   = (int) ($_POST['faculty_id']  ?? 0);
         $opening_time = trim($_POST['opening_time']  ?? '');
         $closing_time = trim($_POST['closing_time']  ?? '');
-
+ 
         if ($name === '')         $errors[] = 'O nome é obrigatório.';
         if ($location === '')     $errors[] = 'A localização é obrigatória.';
         if ($faculty_id <= 0)     $errors[] = 'Seleciona uma faculdade.';
         if ($opening_time === '') $errors[] = 'A hora de abertura é obrigatória.';
         if ($closing_time === '') $errors[] = 'A hora de encerramento é obrigatória.';
-
+ 
         $image = $tent['image'];
         if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
             $ext       = pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION);
@@ -191,7 +220,7 @@ function processarEdicaoTent(PDO $pdo, int $id): array {
                 $errors[] = 'Erro ao fazer upload da imagem.';
             }
         }
-
+ 
         if (empty($errors)) {
             updateTent($pdo, $id, [
                 'name'         => $name,
@@ -206,8 +235,17 @@ function processarEdicaoTent(PDO $pdo, int $id): array {
             $success = true;
         }
     }
-
-    return ['errors' => $errors, 'success' => $success, 'tent' => $tent];
+ 
+    $openingValue = substr($tent['opening_time'] ?? '00:00:00', 0, 5);
+    $closingValue = substr($tent['closing_time'] ?? '00:00:00', 0, 5);
+ 
+    return [
+        'errors'       => $errors,
+        'success'      => $success,
+        'tent'         => $tent,
+        'openingValue' => $openingValue,
+        'closingValue' => $closingValue,
+    ];
 }
 
 /* Renderiza a grelha de barracas */
@@ -240,6 +278,24 @@ function renderSucessoCriacaoTent(): string {
     return '<div class="alert-feedback alert-success-feedback">
         <i class="bi bi-check-circle-fill me-2"></i>Barraca criada com sucesso.
         <a href="manage_tents.php" style="color:inherit;margin-left:0.5rem;text-decoration:underline">Ver lista</a>
+    </div>';
+}
+
+function renderSucessoTent(bool $success): string {
+    if (!$success) return '';
+    return '<div class="alert-feedback alert-success-feedback">
+        <i class="bi bi-check-circle-fill me-2"></i>Barraca atualizada com sucesso.
+        <a href="manage_tents.php" style="color:inherit;margin-left:0.5rem;text-decoration:underline">Ver lista</a>
+    </div>';
+}
+
+function renderImagemTent(array $tent): string {
+    if (empty($tent['image'])) return '';
+    $src = htmlspecialchars('../../' . str_replace('\\', '/', $tent['image']));
+    return '<div class="mb-2">
+        <img src="' . $src . '" alt="Imagem atual"
+             style="height:80px;border-radius:8px;object-fit:cover;border:2px solid #6a0dad;">
+        <small class="d-block mt-1" style="color:#888;">Imagem atual</small>
     </div>';
 }
 
