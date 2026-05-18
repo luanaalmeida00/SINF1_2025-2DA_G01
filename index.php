@@ -24,8 +24,8 @@
           <p class="mt-3 mb-4">O maior festival académico do norte de Portugal.<br>7 dias de cerimónias, concertos e atividades culturais.</p>
           <!-- Botões de ação principal -->
           <div class="d-flex gap-3 flex-wrap">
-            <a href="eventos.php" class="btn-roxo"><i class="bi bi-calendar3 me-2"></i>Ver Programa</a>
-            <a href="register.php" class="btn-outline-r"><i class="bi bi-person-plus me-2"></i>Registar</a>
+            <a href="pages/events.php" class="btn-roxo"><i class="bi bi-calendar3 me-2"></i>Ver Programa</a>
+            <a href="pages/register.php" class="btn-outline-r"><i class="bi bi-person-plus me-2"></i>Registar</a>
           </div>
           <!-- Estatísticas rápidas do festival -->
           <div class="d-flex gap-4 mt-4 flex-wrap">
@@ -43,31 +43,17 @@
     </div>
   </section>
 
-  <!-- Conta decrescente para o início do festival -->
-  <div class="countdown">
-    <small>Contagem decrescente para o início da queima</small>
-    <div class="d-flex justify-content-center align-items-center mt-2 flex-wrap">
-      <div><div class="cd-num" id="cd-dias">00</div><div class="cd-lbl">Dias</div></div>
-      <span class="cd-sep">:</span>
-      <div><div class="cd-num" id="cd-horas">00</div><div class="cd-lbl">Horas</div></div>
-      <span class="cd-sep">:</span>
-      <div><div class="cd-num" id="cd-minutos">00</div><div class="cd-lbl">Min</div></div>
-      <span class="cd-sep">:</span>
-      <div><div class="cd-num" id="cd-segundos">00</div><div class="cd-lbl">Seg</div></div>
-    </div>
-  </div>
-
   <!-- Listagem dos próximos eventos com data, local e avaliação -->
   <section>
     <div class="container">
       <div class="d-flex justify-content-between align-items-center mb-3">
         <h2>Próximos Eventos</h2>
-        <a href="eventos.php" class="ver-todos">Ver todos <i class="bi bi-arrow-right"></i></a>
+        <a href="pages/events.php" class="ver-todos">Ver todos <i class="bi bi-arrow-right"></i></a>
       </div>
       <div class="row g-3">
         <!-- Evento 1: Serenata Monumental -->
         <div class="col-md-4">
-          <a href="evento.php?id=1" class="evento-card">
+          <a href="pages/event_detail.php?id=1" class="evento-card">
             <span class="evento-tipo tipo-ceremonia">Cerimónia</span>
             <div class="evento-data"><i class="bi bi-calendar3 me-1"></i>3 Mai · 22h00</div>
             <div class="evento-nome">Serenata Monumental</div>
@@ -146,8 +132,8 @@
       <h2>Cria a tua <span>Agenda Pessoal</span></h2>
       <p>Regista-te para guardar eventos, receber alertas e avaliar concertos.</p>
       <div class="d-flex justify-content-center gap-3 flex-wrap">
-        <a href="register.php" class="btn-roxo"><i class="bi bi-person-plus me-2"></i>Criar Conta</a>
-        <a href="eventos.php"  class="btn-outline-r">Ver Programa <i class="bi bi-calendar3 ms-2"></i></a>
+        <a href="pages/register.php" class="btn-roxo"><i class="bi bi-person-plus me-2"></i>Criar Conta</a>
+        <a href="pages/events.php"  class="btn-outline-r">Ver Programa <i class="bi bi-calendar3 ms-2"></i></a>
       </div>
     </div>
   </div>
