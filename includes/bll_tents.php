@@ -9,7 +9,7 @@ function getAllTentsForTable(PDO $pdo): array {
 
 /* Vai buscar todas as barracas com dados da faculdade e campos pré-calculados */
 function getBarracas(PDO $pdo): array {
-    $barracas = db_getBarracas($pdo);
+    $barracas = db_getAllTents($pdo);
     $claras = ['#E9C46A', '#F4A261'];
     foreach ($barracas as &$b) {
         $b['cor_texto']    = in_array($b['color'], $claras) ? '#111' : '#fff';
