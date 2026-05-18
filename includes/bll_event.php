@@ -85,7 +85,7 @@ function getEventDays(PDO $pdo): array {
 
 /* Vai buscar todas as barracas */
 function getAllTents(PDO $pdo): array {
-    return db_getAllTents($pdo);
+    return db_getAllTentsSelect($pdo);
 }
 
 /* Vai buscar um evento pelo id para edição */

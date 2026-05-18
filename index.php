@@ -33,8 +33,10 @@ $eventos  = getEventos($pdo);
           <p class="mt-3 mb-4">O maior festival académico do norte de Portugal.<br>7 dias de cerimónias, concertos e atividades culturais.</p>
           <!-- Botões de ação principal -->
           <div class="d-flex gap-3 flex-wrap">
-            <a href="pages/events.php" class="btn-roxo"><i class="bi bi-calendar3 me-2"></i>Ver Programa</a>
-            <a href="pages/register.php" class="btn-outline-r"><i class="bi bi-person-plus me-2"></i>Registar</a>
+              <a href="pages/events.php" class="btn-roxo"><i class="bi bi-calendar3 me-2"></i>Ver Programa</a>
+              <?php if (empty($_SESSION['user_id'])): ?>
+                  <a href="pages/register.php" class="btn-outline-r"><i class="bi bi-person-plus me-2"></i>Registar</a>
+              <?php endif; ?>
           </div>
           <!-- Estatísticas rápidas do festival -->
           <div class="d-flex gap-4 mt-4 flex-wrap">

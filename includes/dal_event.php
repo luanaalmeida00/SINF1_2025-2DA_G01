@@ -67,7 +67,7 @@ function db_getEventDays(PDO $pdo): array {
 }
 
 /* Vai buscar todas as barracas */
-function db_getAllTents(PDO $pdo): array {
+function db_getAllTentsSelect(PDO $pdo): array {
     $stmt = $pdo->query("SELECT id, name FROM tent ORDER BY name ASC");
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
