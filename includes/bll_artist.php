@@ -44,6 +44,48 @@ function createArtist(PDO $pdo, array $data): int {
     return $artistId;
 }
 
+/* Mapeia país (texto) para emoji de bandeira — usado na homepage */
+function countryFlag(string $country): string {
+    return match(strtolower(trim($country))) {
+        'portugal'       => '🇵🇹',
+        'usa', 'estados unidos', 'united states' => '🇺🇸',
+        'canada', 'canadá' => '🇨🇦',
+        'frança', 'france' => '🇫🇷',
+        'reino unido', 'uk', 'united kingdom' => '🇬🇧',
+        'espanha', 'spain' => '🇪🇸',
+        'alemanha', 'germany' => '🇩🇪',
+        'itália', 'italy' => '🇮🇹',
+        'brasil', 'brazil' => '🇧🇷',
+        default => '🌍',
+    };
+}
+
+/* Renderiza a grelha de artistas para a homepage (usa initials() e countryFlag()) */
+function renderArtistasHome(array $artistas, int $limite = 8): string {
+    $html = '<div class="row g-2">';
+    foreach (array_slice($artistas, 0, $limite) as $a) {
+        $sigla  = htmlspecialchars(initials($a['name']));
+        $nome   = htmlspecialchars($a['name']);
+        $genero = htmlspecialchars($a['genre'] ?? '');
+        $flag   = countryFlag($a['country'] ?? '');
+        $id     = (int) $a['id'];
+ 
+        $html .= '
+        <div class="col-6 col-md-3">
+          <a href="pages/artist_detail.php?id=' . $id . '" class="artista-item">
+            <div class="artista-sigla">' . $sigla . '</div>
+            <div>
+              <div class="artista-nome">' . $nome   . '</div>
+              <div class="artista-genero">' . $genero . '</div>
+            </div>
+            <span class="artista-flag">' . $flag . '</span>
+          </a>
+        </div>';
+    }
+    $html .= '</div>';
+    return $html;
+}
+
 /* Vai buscar os dados do artista e gera as iniciais para o avatar */
 function getArtistDetail(PDO $pdo, int $id): array|false {
     $artista = db_getArtistById($pdo, $id);

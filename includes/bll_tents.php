@@ -273,6 +273,32 @@ function renderBarracasGrid(array $barracas): string {
     <?php return ob_get_clean();
 }
 
+function renderBarracasHome(array $barracas): string {
+    $html = '<div class="row g-3">';
+    foreach ($barracas as $b) {
+        $acronym  = htmlspecialchars($b['acronym']);
+        $color    = htmlspecialchars($b['color']);
+        $facName  = htmlspecialchars($b['fac_name']);
+        $openFmt  = htmlspecialchars($b['opening_fmt']);
+        $closeFmt = htmlspecialchars($b['closing_fmt']);
+        $id       = (int) $b['id'];
+        $txtColor = $b['cor_texto'];
+ 
+        $html .= '
+        <div class="col-6 col-md-3">
+          <a href="pages/tent_detail.php?id=' . $id . '" class="barraca-card">
+            <div class="barraca-topo" style="background:' . $color . ';color:' . $txtColor . '">' . $acronym . '</div>
+            <div class="barraca-info">
+              <div class="barraca-fac">' . $facName . '</div>
+              <div class="barraca-hora"><i class="bi bi-clock me-1"></i>' . $openFmt . 'h – ' . $closeFmt . 'h</div>
+            </div>
+          </a>
+        </div>';
+    }
+    $html .= '</div>';
+    return $html;
+}
+
 /* Gera o HTML do feedback de sucesso para criação */
 function renderSucessoCriacaoTent(): string {
     return '<div class="alert-feedback alert-success-feedback">

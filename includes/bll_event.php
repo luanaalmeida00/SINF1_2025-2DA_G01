@@ -498,6 +498,41 @@ function renderSucessoCriacaoEvento(): string {
     </div>';
 }
 
+/* Renderiza a grelha de próximos eventos para a homepage */
+function renderEventosHome(array $eventos, int $limite = 3): string {
+    $tipoClasse = [
+        'Concerto'            => 'tipo-concerto',
+        'Cerimónia Académica' => 'tipo-ceremonia',
+        'Atividade Cultural'  => 'tipo-cultural',
+    ];
+    $tipoLabel = [
+        'Concerto'            => 'Concerto',
+        'Cerimónia Académica' => 'Cerimónia',
+        'Atividade Cultural'  => 'Cultural',
+    ];
+
+    $html = '<div class="row g-3">';
+    foreach (array_slice($eventos, 0, $limite) as $ev) {
+        $classe = $tipoClasse[$ev['tipo']] ?? 'tipo-cultural';
+        $label  = $tipoLabel[$ev['tipo']]  ?? $ev['tipo'];
+        $data   = date('j M', strtotime($ev['date_time']));
+        $hora   = date('H\hi', strtotime($ev['date_time']));
+        $id     = (int) $ev['id'];
+
+        $html .= '
+        <div class="col-md-4">
+          <a href="pages/event_detail.php?id=' . $id . '" class="evento-card">
+            <span class="evento-tipo ' . $classe . '">' . $label . '</span>
+            <div class="evento-data"><i class="bi bi-calendar3 me-1"></i>' . $data . ' · ' . $hora . '</div>
+            <div class="evento-nome">' . htmlspecialchars($ev['name']) . '</div>
+            <div class="evento-local"><i class="bi bi-geo-alt me-1"></i>' . htmlspecialchars($ev['location']) . '</div>
+          </a>
+        </div>';
+    }
+    $html .= '</div>';
+    return $html;
+}
+
 /* Trata toda a lógica de criação de um novo evento */
 function processarCriacaoEvento(PDO $pdo): array {
     $errors  = [];
