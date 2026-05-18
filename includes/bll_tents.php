@@ -9,12 +9,12 @@ function getAllTentsForTable(PDO $pdo): array {
 
 /* Vai buscar todas as barracas com dados da faculdade e campos pré-calculados */
 function getBarracas(PDO $pdo): array {
-    $barracas = db_getAllTents($pdo);
+    $barracas = db_getBarracasPublic($pdo);
     $claras = ['#E9C46A', '#F4A261'];
     foreach ($barracas as &$b) {
-        $b['cor_texto']    = in_array($b['color'], $claras) ? '#111' : '#fff';
-        $b['opening_fmt']  = substr($b['opening_time'], 0, 5);
-        $b['closing_fmt']  = substr($b['closing_time'], 0, 5);
+        $b['cor_texto']   = in_array($b['color'], $claras) ? '#111' : '#fff';
+        $b['opening_fmt'] = substr($b['opening_time'], 0, 5);
+        $b['closing_fmt'] = substr($b['closing_time'], 0, 5);
     }
     return $barracas;
 }
@@ -299,5 +299,27 @@ function processarCriacaoTent(PDO $pdo): array {
     }
 
     return ['errors' => $errors, 'success' => $success];
+}
+/* Vai buscar os dados completos de uma barraca para a página de detalhe */
+function getTentDetail(PDO $pdo, int $id): array|false {
+    return db_getTentById($pdo, $id);
+}
+
+/* Vai buscar os eventos da barraca e define o badge CSS de cada um */
+function getTentEventsWithBadge(PDO $pdo, int $tentId): array {
+    $eventos = db_getTentEvents($pdo, $tentId);
+    foreach ($eventos as &$evento) {
+        $evento['badge_class'] = match((int)$evento['event_type_id']) {
+            1 => 'tipo-ceremonia',
+            2 => 'tipo-concerto',
+            default => 'tipo-cultural',
+        };
+    }
+    return $eventos;
+}
+
+/* Vai buscar o rating médio e total de avaliações de uma barraca */
+function getTentRating(PDO $pdo, int $tentId): array {
+    return db_getTentRating($pdo, $tentId);
 }
 ?>

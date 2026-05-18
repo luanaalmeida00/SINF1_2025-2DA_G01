@@ -325,4 +325,71 @@ function processarCriacaoArtista(PDO $pdo): array {
 
     return ['errors' => $errors, 'success' => $success];
 }
+
+/* Gera as iniciais de um nome (máx. 2 chars) */
+function artistInitials(string $name): string {
+    return substr(implode('', array_map(fn($w) => strtoupper($w[0]), explode(' ', trim($name)))), 0, 2);
+}
+
+/* Gera o HTML do avatar na listagem pública (foto ou iniciais) */
+function renderArtistListAvatar(array $a): string {
+    if (!empty($a['image'])) {
+        return '<img src="../' . htmlspecialchars(str_replace('\\', '/', $a['image'])) . '"
+                     alt="' . htmlspecialchars($a['name']) . '"
+                     style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex-shrink:0">';
+    }
+    return '<div class="avatar">' . artistInitials($a['name']) . '</div>';
+}
+
+/* Gera as estatísticas da listagem de artistas */
+function renderArtistStats(array $artistas): string {
+    $total     = count($artistas);
+    $paises    = count(array_unique(array_column($artistas, 'country')));
+    $portugues = count(array_filter($artistas, fn($a) => $a['country'] === 'Portugal'));
+    return '
+    <div class="row g-3">
+      <div class="col-6 col-md-3"><div class="stat-num">' . $total     . '</div><div class="stat-lbl">Artistas</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">' . $paises    . '</div><div class="stat-lbl">Países</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">' . $portugues . '</div><div class="stat-lbl">Portugueses</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">21</div><div class="stat-lbl">Concertos</div></div>
+    </div>';
+}
+
+/* Gera o HTML de todas as cards de artistas para a listagem pública */
+function renderArtistCards(array $artistas): string {
+    $html = '';
+    foreach ($artistas as $a) {
+        $generoData = strtolower($a['genre'] ?? '');
+        $paisData   = strtolower($a['country'] ?? '') === 'portugal' ? 'pt' : '';
+        $nomeData   = strtolower($a['name']);
+        $concertos  = $a['concert_count'] ?? 0;
+
+        $html .= '
+        <div class="col-12 col-sm-6 col-lg-4 artista-col"
+             data-genero="' . htmlspecialchars($generoData) . '"
+             data-pais="'   . $paisData . '"
+             data-nome="'   . htmlspecialchars($nomeData) . '">
+          <div class="lista-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              ' . renderArtistListAvatar($a) . '
+              <div>
+                <div class="card-nome">' . htmlspecialchars($a['name'])    . '</div>
+                <div class="card-sub">'  . htmlspecialchars($a['genre'] ?? '') . '</div>
+                <div class="card-pais">' . htmlspecialchars($a['country'] ?? '') . '</div>
+              </div>
+            </div>
+            ' . (!empty($a['primeiro_concerto']) ? '
+            <div class="card-data"><i class="bi bi-calendar3 me-1"></i>'
+                . date('d M', strtotime($a['primeiro_concerto'])) . ' · '
+                . htmlspecialchars($a['palco']) . '</div>' : '') . '
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <small style="color:#555"><i class="bi bi-music-note-beamed me-1"></i>'
+                . $concertos . ' concerto' . ($concertos != 1 ? 's' : '') . '</small>
+              <a href="artist_detail.php?id=' . $a['id'] . '" class="btn-ver">Ver Detalhes</a>
+            </div>
+          </div>
+        </div>';
+    }
+    return $html;
+}
 ?>

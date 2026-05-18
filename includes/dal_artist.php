@@ -107,10 +107,12 @@ function db_createArtist(PDO $pdo, array $data): int {
 /* Vai buscar todos os artistas com data e palco do primeiro concerto */
 function db_getArtistas(PDO $pdo): array {
     $stmt = $pdo->query("
-        SELECT a.*, MIN(e.date_time) AS primeiro_concerto, MIN(e.location) AS palco
+        SELECT a.*, MIN(e.date_time) AS primeiro_concerto, MIN(e.location) AS palco,
+               COUNT(ea.event_id) AS concert_count
         FROM artist a
         LEFT JOIN event_artist ea ON ea.artist_id = a.id
         LEFT JOIN event e ON e.id = ea.event_id
+        WHERE a.state = 1
         GROUP BY a.id
         ORDER BY a.name
     ");

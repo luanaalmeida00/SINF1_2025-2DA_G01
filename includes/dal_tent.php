@@ -113,4 +113,29 @@ function db_getAllFaculties(PDO $pdo): array {
     $stmt = $pdo->query("SELECT id, name, acronym FROM faculty ORDER BY acronym ASC");
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
+
+function db_getBarracasPublic(PDO $pdo): array {
+    $stmt = $pdo->query("
+        SELECT
+            t.id,
+            t.name,
+            t.location,
+            t.opening_time,
+            t.closing_time,
+            t.image,
+            t.state,
+            f.name    AS fac_name,
+            f.acronym AS acronym,
+            f.color   AS color,
+            COALESCE(ROUND(AVG(rt.score), 1), 0) AS avg_rating
+        FROM tent t
+        JOIN faculty f ON f.id = t.faculty_id
+        LEFT JOIN rating_tent rt ON rt.tent_id = t.id
+        WHERE t.state = 1
+        GROUP BY t.id, t.name, t.location, t.opening_time, t.closing_time, t.image, t.state,
+                 f.name, f.acronym, f.color
+        ORDER BY f.acronym ASC
+    ");
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 ?>

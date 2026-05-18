@@ -52,7 +52,7 @@ if (!$barraca) {
       <!-- Nome, faculdade, horário, local e descrição -->
       <div class="col-md-9">
         <p style="color:#6a0dad;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.15em">
-          <?= htmlspecialchars($barraca['faculdade_nome']) ?>
+          <?= htmlspecialchars($barraca['faculty_name']) ?>
         </p>
         <h1 style="font-size:2.2rem;font-weight:bold;">
           <?= htmlspecialchars($barraca['name']) ?>
