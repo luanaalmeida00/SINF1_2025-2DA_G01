@@ -8,7 +8,7 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 $uid = $_SESSION['user_id'];
-
+$msgPwGet = $_GET['msg'] ?? null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $acao = $_POST['acao'] ?? '';
     if ($acao === 'perfil') {
@@ -16,6 +16,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $msgPerfil = 'Perfil actualizado com sucesso.';
     } elseif ($acao === 'password') {
         $msgPw = alterarPassword($uid, $_POST['pw_atual'], $_POST['pw_nova'], $_POST['pw_conf']);
+        if ($msgPw[0] === 'ok') {
+            header('Location: profile.php?tab=tab-seguranca&msg=ok'); exit;
+        }
     } elseif ($acao === 'remover_agenda') {
         removerDaAgenda($uid, (int)$_POST['event_id']);
         header('Location: profile.php?tab=tab-agenda'); exit;
@@ -28,6 +31,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($acao === 'avaliar') {
         submeterAvaliacao($uid, $_POST['tipo'], (int)$_POST['item_id'], (int)$_POST['estrelas'], trim($_POST['comentario']) ?: null);
         header('Location: profile.php?tab=tab-avaliacoes'); exit;
+    } elseif ($acao === 'adicionar_agenda') {
+        $eventId = (int)($_POST['event_id'] ?? 0);
+          if ($eventId > 0) adicionarAgenda($uid, $eventId);
+            header('Location: profile.php?tab=tab-agenda'); exit;
     }
 }
 
@@ -81,7 +88,7 @@ $tabActiva     = in_array($_GET['tab'] ?? '', ['tab-perfil','tab-agenda','tab-av
       <div id="tab-perfil"     class="tab-content <?= $tabActiva==='tab-perfil'?'activo':'' ?>"><?= renderTabPerfil($user, $faculdades, $avEventos, $avBarracas, $msgPerfil ?? null) ?></div>
       <div id="tab-agenda"     class="tab-content <?= $tabActiva==='tab-agenda'?'activo':'' ?>"><?= renderTabAgenda($agenda, $contagens, $proxEvento, $alerta48h) ?></div>
       <div id="tab-avaliacoes" class="tab-content <?= $tabActiva==='tab-avaliacoes'?'activo':'' ?>"><?= renderTabAvaliacoes($avEventos, $avBarracas, $stats, $lista, $avTipo) ?></div>
-      <div id="tab-seguranca"  class="tab-content <?= $tabActiva==='tab-seguranca'?'activo':'' ?>"><?= renderTabSeguranca($msgPw ?? null) ?></div>
+      <div id="tab-seguranca" class="tab-content <?= $tabActiva==='tab-seguranca'?'activo':'' ?>"><?= renderTabSeguranca($msgPw ?? null, $msgPwGet ?? null) ?></div>
     </div>
   </section>
 

@@ -41,11 +41,13 @@ function actualizarPerfil(int $uid, string $nome, string $apelido, string $email
 /* Altera a palavra-passe — retorna ['ok'|'erro', mensagem] */
 function alterarPassword(int $uid, string $pwAtual, string $pwNova, string $pwConf): array {
     global $pdo;
-    $hash = db_getUserPassword($pdo, $uid);
-    if (!password_verify($pwAtual, $hash)) return ['erro', 'Palavra-passe actual incorrecta.'];
-    if (strlen($pwNova) < 8)               return ['erro', 'A nova palavra-passe deve ter pelo menos 8 caracteres.'];
-    if ($pwNova !== $pwConf)               return ['erro', 'As palavras-passe não coincidem.'];
-    db_updateUserPassword($pdo, $uid, password_hash($pwNova, PASSWORD_DEFAULT));
+    $pwGuardada = db_getUserPassword($pdo, $uid);
+
+    if ($pwAtual !== $pwGuardada) return ['erro', 'Palavra-passe actual incorrecta.'];
+    if (strlen($pwNova) < 8)      return ['erro', 'A nova palavra-passe deve ter pelo menos 8 caracteres.'];
+    if ($pwNova !== $pwConf)      return ['erro', 'As palavras-passe não coincidem.'];
+
+    db_updateUserPassword($pdo, $uid, $pwNova);
     return ['ok', 'Palavra-passe actualizada com sucesso.'];
 }
 
@@ -253,8 +255,44 @@ function renderTabPerfil(array $user, array $faculdades, array $avEventos, array
     <?php return ob_get_clean();
 }
 
+/* Adiciona um evento à agenda */
+function adicionarAgenda(int $uid, int $eventId): void {
+    global $pdo;
+    db_addToAgenda($pdo, $uid, $eventId);
+}
+
+/* Verifica se evento já está na agenda */
+function isInAgenda(int $uid, int $eventId): bool {
+    global $pdo;
+    return db_isInAgenda($pdo, $uid, $eventId);
+}
+
+/* Vai buscar eventos agrupados por tipo para o formulário da agenda */
+function getEventosPorTipo(): array {
+    global $pdo;
+    $stmt = $pdo->query("
+        SELECT e.id, e.name, e.date_time, e.location, et.name AS tipo, et.id AS tipo_id
+        FROM event e
+        JOIN event_type et ON et.id = e.event_type_id
+        WHERE e.state = 1
+        ORDER BY et.name, e.date_time
+    ");
+    $eventos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $agrupados = [];
+    foreach ($eventos as $ev) {
+        $agrupados[$ev['tipo']][] = $ev;
+    }
+    return $agrupados;
+}
+
 /* Renderiza o tab de agenda */
 function renderTabAgenda(array $agenda, array $contagens, ?array $proxEvento, ?array $alerta48h): string {
+    $eventosPorTipo = getEventosPorTipo();
+    $tipoClasse = [
+        'Concerto'            => 'tipo-concerto',
+        'Cerimónia Académica' => 'tipo-ceremonia',
+        'Atividade Cultural'  => 'tipo-cultural',
+    ];
     ob_start(); ?>
     <?php if ($alerta48h): ?>
     <div class="alerta-48h mb-4">
@@ -269,12 +307,11 @@ function renderTabAgenda(array $agenda, array $contagens, ?array $proxEvento, ?a
         <div class="painel">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <div class="painel-titulo mb-0">Eventos Seleccionados</div>
-            <a href="events.php" style="font-size:0.78rem;color:#6a0dad;text-decoration:none"><i class="bi bi-plus me-1"></i>Adicionar eventos</a>
           </div>
           <?php if (empty($agenda)): ?>
           <div class="text-center py-4">
             <i class="bi bi-calendar-x" style="font-size:2rem;color:#333"></i>
-            <p class="mt-2" style="color:#555;font-size:0.85rem">A tua agenda está vazia. <a href="events.php" style="color:#6a0dad">Adiciona eventos!</a></p>
+            <p class="mt-2" style="color:#555;font-size:0.85rem">A tua agenda está vazia. Adiciona eventos ao lado!</p>
           </div>
           <?php else: ?>
           <div class="d-flex flex-column gap-2">
@@ -307,6 +344,48 @@ function renderTabAgenda(array $agenda, array $contagens, ?array $proxEvento, ?a
         </div>
       </div>
       <div class="col-lg-4">
+        <!-- Formulário para adicionar à agenda -->
+        <div class="painel mb-3">
+          <div class="painel-titulo">Adicionar à Agenda</div>
+          <form method="POST" id="form-agenda">
+            <input type="hidden" name="acao" value="adicionar_agenda">
+            <div class="mb-3">
+              <div class="form-label-q">Tipo de Evento</div>
+              <select class="form-control-q" name="tipo_evento" id="sel-tipo" onchange="filtrarEventos()">
+                <option value="">— Selecionar tipo —</option>
+                <?php foreach (array_keys($eventosPorTipo) as $tipo): ?>
+                <option value="<?= htmlspecialchars($tipo) ?>"><?= htmlspecialchars($tipo) ?></option>
+                <?php endforeach; ?>
+              </select>
+            </div>
+            <div class="mb-3">
+              <div class="form-label-q">Evento</div>
+              <select class="form-control-q" name="event_id" id="sel-evento" onchange="mostrarInfoEvento()">
+                <option value="">— Selecionar evento —</option>
+                <?php foreach ($eventosPorTipo as $tipo => $eventos): ?>
+                  <?php foreach ($eventos as $ev): ?>
+                  <option value="<?= $ev['id'] ?>"
+                          data-tipo="<?= htmlspecialchars($tipo) ?>"
+                          data-data="<?= date('j M', strtotime($ev['date_time'])) ?>"
+                          data-hora="<?= date('H\hi', strtotime($ev['date_time'])) ?>"
+                          data-local="<?= htmlspecialchars($ev['location']) ?>"
+                          data-classe="<?= $tipoClasse[$tipo] ?? 'tipo-cultural' ?>">
+                    <?= htmlspecialchars($ev['name']) ?>
+                  </option>
+                  <?php endforeach; ?>
+                <?php endforeach; ?>
+              </select>
+            </div>
+            <!-- Info do evento seleccionado -->
+            <div id="info-evento" style="display:none;background:#111;border:1px solid #222;border-radius:6px;padding:0.75rem;margin-bottom:1rem;font-size:0.8rem">
+              <div id="info-tipo" class="mb-1"></div>
+              <div style="color:#ccc"><i class="bi bi-calendar3 me-1"></i><span id="info-data"></span> · <i class="bi bi-clock me-1"></i><span id="info-hora"></span></div>
+              <div style="color:#888;margin-top:0.25rem"><i class="bi bi-geo-alt me-1"></i><span id="info-local"></span></div>
+            </div>
+            <button type="submit" class="btn-roxo w-100"><i class="bi bi-calendar-plus me-1"></i>Adicionar à Agenda</button>
+          </form>
+        </div>
+        <!-- Resumo e próximo evento -->
         <div class="painel mb-3">
           <div class="painel-titulo">Resumo da Agenda</div>
           <div class="row g-3 text-center">
@@ -327,6 +406,33 @@ function renderTabAgenda(array $agenda, array $contagens, ?array $proxEvento, ?a
         <?php endif; ?>
       </div>
     </div>
+    <script>
+    const eventosPorTipo = <?= json_encode($eventosPorTipo) ?>;
+
+    function filtrarEventos() {
+      const tipo      = document.getElementById('sel-tipo').value;
+      const selEvento = document.getElementById('sel-evento');
+      const opts      = selEvento.querySelectorAll('option');
+      opts.forEach(opt => {
+        if (!opt.value) return;
+        opt.style.display = (!tipo || opt.dataset.tipo === tipo) ? '' : 'none';
+      });
+      selEvento.value = '';
+      document.getElementById('info-evento').style.display = 'none';
+    }
+
+    function mostrarInfoEvento() {
+      const sel  = document.getElementById('sel-evento');
+      const opt  = sel.options[sel.selectedIndex];
+      const info = document.getElementById('info-evento');
+      if (!opt.value) { info.style.display = 'none'; return; }
+      document.getElementById('info-tipo').innerHTML  = '<span class="evento-tipo ' + opt.dataset.classe + '">' + opt.dataset.tipo + '</span>';
+      document.getElementById('info-data').textContent = opt.dataset.data;
+      document.getElementById('info-hora').textContent = opt.dataset.hora;
+      document.getElementById('info-local').textContent = opt.dataset.local;
+      info.style.display = 'block';
+    }
+    </script>
     <?php return ob_get_clean();
 }
 
@@ -433,13 +539,15 @@ function renderTabAvaliacoes(array $avEventos, array $avBarracas, array $stats, 
 }
 
 /* Renderiza o tab de segurança */
-function renderTabSeguranca(?array $msgPw): string {
+function renderTabSeguranca(?array $msgPw, ?string $msgPwGet = null): string {
     ob_start(); ?>
-    <div class="row g-4">
-      <div class="col-lg-6">
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-5">
         <div class="painel">
           <div class="painel-titulo">Alterar Palavra-passe</div>
-          <?php if ($msgPw): ?>
+          <?php if ($msgPwGet === 'ok'): ?>
+          <div class="alerta-sucesso mb-3"><i class="bi bi-check-circle me-1"></i>Palavra-passe actualizada com sucesso.</div>
+          <?php elseif ($msgPw): ?>
           <div class="<?= $msgPw[0]==='ok' ? 'alerta-sucesso' : 'alerta-erro' ?> mb-3">
             <?= htmlspecialchars($msgPw[1]) ?>
           </div>

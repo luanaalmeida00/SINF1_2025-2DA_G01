@@ -12,6 +12,22 @@ function db_getUserProfile(PDO $pdo, int $uid): array|false {
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
 
+function db_addToAgenda(PDO $pdo, int $uid, int $eventId): void {
+    $stmt = $pdo->prepare("
+        INSERT IGNORE INTO personal_agenda (user_id, event_id) VALUES (?, ?)
+    ");
+    $stmt->execute([$uid, $eventId]);
+}
+
+/* Verifica se um evento já está na agenda */
+function db_isInAgenda(PDO $pdo, int $uid, int $eventId): bool {
+    $stmt = $pdo->prepare("
+        SELECT COUNT(*) FROM personal_agenda WHERE user_id = ? AND event_id = ?
+    ");
+    $stmt->execute([$uid, $eventId]);
+    return (bool) $stmt->fetchColumn();
+}
+
 /* Actualiza as informações pessoais do utilizador */
 function db_updateUserProfile(PDO $pdo, int $uid, string $nome, string $email, string $bio, ?int $facultyId): void {
     $stmt = $pdo->prepare("UPDATE user SET name=?, email=?, bio=?, faculty_id=? WHERE id=?");
