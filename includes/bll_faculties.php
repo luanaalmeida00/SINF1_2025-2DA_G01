@@ -138,6 +138,8 @@ function renderFaculdadesGrid(array $faculdades): string {
       <?php endforeach; ?>
     </div>
     <?php return ob_get_clean();
+}
+
 /* Devolve as cores claras que precisam de texto escuro */
 function getLightColors(): array {
     return ['#E9C46A', '#F4A261', '#FFFFFF', '#FFD700'];
