@@ -1,3 +1,8 @@
+<?php
+include '../../includes/bll_admin.php';
+requireAdmin();
+?>
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>

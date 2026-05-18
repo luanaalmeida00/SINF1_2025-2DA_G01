@@ -1,6 +1,8 @@
 <?php
 include '../../includes/db.php';
 include '../../includes/bll_event.php';
+include '../../includes/bll_admin.php';
+requireAdmin();
 
 $result = processarCriacaoEvento($pdo);
 $types  = getEventTypes($pdo);

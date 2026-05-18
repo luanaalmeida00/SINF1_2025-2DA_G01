@@ -1,6 +1,8 @@
 <?php
 include '../../includes/db.php';
 include '../../includes/bll_ratings.php';
+include '../../includes/bll_admin.php';
+requireAdmin();
 
 handleRatingState($pdo);
 

@@ -1,6 +1,8 @@
 <?php
 include '../../includes/db.php';
 include '../../includes/bll_ratings.php';
+include '../../includes/bll_admin.php';
+requireAdmin();
 
 $id   = isset($_GET['id'])   ? (int)$_GET['id'] : 0;
 $type = isset($_GET['type']) ? $_GET['type']     : '';

@@ -1,6 +1,8 @@
 <?php
 include '../../includes/db.php';
 include '../../includes/bll_import_export.php';
+include '../../includes/bll_admin.php';
+requireAdmin();
 
 isset($_GET['export']) && exportCSV($pdo, $_GET['export']);
 

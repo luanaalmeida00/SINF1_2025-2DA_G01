@@ -1,6 +1,8 @@
 <?php
 include '../../includes/db.php';
 include '../../includes/bll_artist.php';
+include '../../includes/bll_admin.php';
+requireAdmin();
 
 $result   = processarCriacaoArtista($pdo);
 $concerts = getAllConcerts($pdo);

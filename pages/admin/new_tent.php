@@ -1,6 +1,8 @@
 <?php
 include '../../includes/db.php';
 include '../../includes/bll_tents.php';
+include '../../includes/bll_admin.php';
+requireAdmin();
 
 $result = processarCriacaoTent($pdo);
 ?>

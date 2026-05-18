@@ -2,6 +2,8 @@
 include '../../includes/db.php';
 include '../../includes/bll_user.php';
 include '../../includes/header.php';
+include '../../includes/bll_admin.php';
+requireAdmin();
 
 handleUserActions($pdo);
 $users = getAllUsersForTable($pdo);
