@@ -141,4 +141,18 @@ function db_createEvent(PDO $pdo, array $data): int {
     ]);
     return (int) $pdo->lastInsertId();
 }
+
+function db_getEvents(PDO $pdo): array {
+    $stmt = $pdo->query("
+        SELECT e.*, et.name AS tipo,
+               COALESCE(ROUND(AVG(re.score), 1), 0) AS avg_rating
+        FROM event e
+        JOIN event_type et ON et.id = e.event_type_id
+        LEFT JOIN rating_events re ON re.event_id = e.id
+        WHERE e.state = 1
+        GROUP BY e.id
+        ORDER BY e.date_time
+    ");
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 ?>

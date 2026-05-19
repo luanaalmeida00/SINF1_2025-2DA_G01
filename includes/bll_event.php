@@ -8,7 +8,7 @@ function getAllEventsForTable(PDO $pdo): array {
 
 /* Vai buscar todos os eventos ordenados por data */
 function getEventos(PDO $pdo): array {
-    return db_getEventos($pdo);
+    return db_getEvents($pdo);
 }
 
 /* Agrupa eventos por dia (uso interno) */
@@ -579,5 +579,77 @@ function processarCriacaoEvento(PDO $pdo): array {
     }
 
     return ['errors' => $errors, 'success' => $success];
+}
+/* Devolve os dias distintos com eventos para os botões de filtro */
+function getDiasFiltro(array $porDia): array {
+    $diasPT = [
+        'Sunday'=>'Dom','Monday'=>'Seg','Tuesday'=>'Ter',
+        'Wednesday'=>'Qua','Thursday'=>'Qui','Friday'=>'Sex','Saturday'=>'Sáb',
+    ];
+    $result = [];
+    foreach ($porDia as $dia => $d) {
+        $ts = strtotime($dia);
+        $result[] = [
+            'valor'  => $dia,
+            'label'  => $diasPT[date('l', $ts)] . ' ' . date('j/m', $ts),
+        ];
+    }
+    return $result;
+}
+
+/* Gera os botões de filtro por dia */
+function renderFiltrosDia(array $diasFiltro): string {
+    $html = '<button class="filtro-btn" onclick="filtrarDia(this,\'todos\')">Todos os dias</button>';
+    foreach ($diasFiltro as $d) {
+        $html .= '<button class="filtro-btn" onclick="filtrarDia(this,\'' . $d['valor'] . '\')">'
+               . $d['label'] . '</button>';
+    }
+    return $html;
+}
+
+/* Gera o HTML do programa completo com atributos para filtro por dia e rating */
+function renderEventosProgramaCompletoV2(array $porDia): string {
+    $html = '';
+    foreach ($porDia as $dia => $d) {
+        $html .= '
+        <div class="dia-header" data-dia="' . $dia . '">
+          <span>' . $d['label_data'] . '</span>
+          <span class="dia-count">' . $d['count_label'] . '</span>
+        </div>
+        <div class="row g-3 mb-4 dia-row" data-dia="' . $dia . '">';
+
+        foreach ($d['eventos'] as $ev) {
+            $rating     = $ev['avg_rating'] ?? 0;
+            $ratingDisp = $rating > 0
+                ? '<div class="evento-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i> ' . number_format((float)$rating, 1) . '</div>'
+                : '';
+
+            $html .= '
+            <div class="col-md-4 evento-col"
+                 data-tipo="'   . $ev['tipo_key']   . '"
+                 data-nome="'   . $ev['nome_lower']  . '"
+                 data-dia="'    . $dia               . '"
+                 data-rating="' . (float)$rating      . '">
+              <a href="event_detail.php?id=' . $ev['id'] . '" class="evento-card">
+                <span class="evento-tipo ' . $ev['classe'] . '">' . htmlspecialchars($ev['tipo']) . '</span>
+                <div class="evento-data"><i class="bi bi-calendar3 me-1"></i>' . $ev['hora'] . '</div>
+                <div class="evento-nome">' . htmlspecialchars($ev['name']) . '</div>
+                <div class="evento-local"><i class="bi bi-geo-alt me-1"></i>' . htmlspecialchars($ev['location']) . '</div>
+                ' . $ratingDisp . '
+              </a>
+            </div>';
+        }
+        $html .= '</div>';
+    }
+    return $html;
+}
+
+/* Devolve contagens por tipo para a stats bar */
+function getEventsCount(array $eventos): array {
+    $total = count($eventos);
+    $concertos  = count(array_filter($eventos, fn($e) => str_contains(strtolower($e['tipo']), 'concerto')));
+    $cerimonias = count(array_filter($eventos, fn($e) => str_contains(strtolower($e['tipo']), 'cerim')));
+    $culturais  = count(array_filter($eventos, fn($e) => str_contains(strtolower($e['tipo']), 'cultural')));
+    return compact('total', 'concertos', 'cerimonias', 'culturais');
 }
 ?>
