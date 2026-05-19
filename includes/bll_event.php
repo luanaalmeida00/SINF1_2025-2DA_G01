@@ -660,9 +660,18 @@ function renderEventosProgramaCompletoV2(array $porDia): string {
 
         foreach ($d['eventos'] as $ev) {
             $rating     = $ev['avg_rating'] ?? 0;
-            $ratingDisp = $rating > 0
-                ? '<div class="evento-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i> ' . number_format((float)$rating, 1) . '</div>'
-                : '';
+            if ($rating > 0) {
+                $stars = '';
+                for ($i = 1; $i <= 5; $i++) {
+                    if ($rating >= $i)          $icon = 'bi-star-fill';
+                    elseif ($rating >= $i - .5) $icon = 'bi-star-half';
+                    else                        $icon = 'bi-star';
+                    $stars .= '<i class="bi ' . $icon . '" style="color:#f5c518"></i>';
+                }
+                $ratingDisp = '<div class="evento-rating">' . $stars . ' ' . number_format((float)$rating, 1) . '</div>';
+            } else {
+                $ratingDisp = '';
+            }
 
             $html .= '
             <div class="col-md-4 evento-col"
