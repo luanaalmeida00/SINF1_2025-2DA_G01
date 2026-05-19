@@ -79,7 +79,7 @@ function db_getUserEventRatings(PDO $pdo, int $uid): array {
         FROM rating_events re
         JOIN event e       ON e.id  = re.event_id
         JOIN event_type et ON et.id = e.event_type_id
-        WHERE re.user_id = ?
+        WHERE re.user_id = ? AND re.state = 1
         ORDER BY re.created_at DESC
     ");
     $stmt->execute([$uid]);
@@ -88,7 +88,7 @@ function db_getUserEventRatings(PDO $pdo, int $uid): array {
 
 /* Apaga uma avaliação de evento */
 function db_deleteUserEventRating(PDO $pdo, int $uid, int $eventId): void {
-    $stmt = $pdo->prepare("DELETE FROM rating_events WHERE user_id=? AND event_id=?");
+    $stmt = $pdo->prepare("UPDATE rating_events SET state = 0 WHERE user_id = ? AND event_id = ?");
     $stmt->execute([$uid, $eventId]);
 }
 
@@ -99,7 +99,7 @@ function db_getUserTentRatings(PDO $pdo, int $uid): array {
         FROM rating_tent rt
         JOIN tent t    ON t.id = rt.tent_id
         JOIN faculty f ON f.id = t.faculty_id
-        WHERE rt.user_id = ?
+        WHERE rt.user_id = ? AND rt.state = 1
         ORDER BY rt.created_at DESC
     ");
     $stmt->execute([$uid]);
@@ -108,7 +108,7 @@ function db_getUserTentRatings(PDO $pdo, int $uid): array {
 
 /* Apaga uma avaliação de barraca */
 function db_deleteUserTentRating(PDO $pdo, int $uid, int $tentId): void {
-    $stmt = $pdo->prepare("DELETE FROM rating_tent WHERE user_id=? AND tent_id=?");
+    $stmt = $pdo->prepare("UPDATE rating_tent SET state = 0 WHERE user_id = ? AND tent_id = ?");
     $stmt->execute([$uid, $tentId]);
 }
 
