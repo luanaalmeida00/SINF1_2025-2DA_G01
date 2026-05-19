@@ -38,7 +38,7 @@ $htmlFiltrosDia = renderFiltrosDia($diasFiltro);
         <div class="col"><div class="stat-num"><?= $contagens['concertos'] ?></div><div class="stat-lbl">Concertos</div></div>
         <div class="col"><div class="stat-num"><?= $contagens['cerimonias'] ?></div><div class="stat-lbl">Cerimónias</div></div>
         <div class="col"><div class="stat-num"><?= $contagens['culturais'] ?></div><div class="stat-lbl">Culturais</div></div>
-        <div class="col"><div class="stat-num"><i class="bi bi-star-fill" style="font-size:0.85em;color:#f5c518"></i> <?= $contagens['mediaGlobal'] ?></div><div class="stat-lbl">Média Global</div></div>
+        <div class="col"><div class="stat-num" style="color:#f0c040"><i class="bi bi-star-fill" style="font-size:0.85em;color:#f0c040"></i> <?= $contagens['mediaGlobal'] ?></div><div class="stat-lbl">Média Global</div></div>
       </div>
     </div>
 </div>
