@@ -24,7 +24,6 @@ handleTentState($pdo);
 $tents = getAllTentsForTable($pdo);
 ?>
 
-<!-- Breadcrumb -->
 <div class="admin-breadcrumb">
   <div class="container">
     <span>

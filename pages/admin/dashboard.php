@@ -28,7 +28,6 @@ $totalAvaliacoes   = countAvaliacoes($pdo);
  
 include '../../includes/header.php'; ?>
  
-<!-- Breadcrumb -->
 <div class="admin-breadcrumb">
   <div class="container">
     <span><i class="bi bi-shield-lock me-1"></i>Painel de Administração</span>
