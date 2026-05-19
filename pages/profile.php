@@ -12,7 +12,7 @@ $msgPwGet = $_GET['msg'] ?? null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $acao = $_POST['acao'] ?? '';
     if ($acao === 'perfil') {
-        actualizarPerfil($uid, trim($_POST['nome']), trim($_POST['apelido']), trim($_POST['email']), trim($_POST['bio']), $_POST['faculty_id']);
+        atualizarPerfil($uid, trim($_POST['nome']), trim($_POST['apelido']), trim($_POST['email']), trim($_POST['bio']), $_POST['faculty_id']);
         $msgPerfil = 'Perfil actualizado com sucesso.';
     } elseif ($acao === 'password') {
         $msgPw = alterarPassword($uid, $_POST['pw_atual'], $_POST['pw_nova'], $_POST['pw_conf']);
@@ -144,5 +144,68 @@ $tabActiva     = in_array($_GET['tab'] ?? '', ['tab-perfil','tab-agenda','tab-av
       txt.style.color = cores[score-1] || '#555';
     }
   </script>
+  <?php if ($alerta48h): ?>
+<div id="toast-alerta48h" class="toast-alerta" role="alert" aria-live="assertive">
+  <div class="toast-alerta-header">
+    <i class="bi bi-alarm-fill me-2"></i>
+    <strong>Evento em menos de 48h!</strong>
+    <button class="toast-alerta-fechar" onclick="fecharToast()" aria-label="Fechar">&times;</button>
+  </div>
+  <div class="toast-alerta-body">
+    <div class="toast-alerta-nome"><?= htmlspecialchars($alerta48h['name']) ?></div>
+    <div class="toast-alerta-meta">
+      <i class="bi bi-calendar3 me-1"></i>
+      <?= date('j M', strtotime($alerta48h['date_time'])) ?>
+      às <?= $alerta48h['hora'] ?>
+    </div>
+    <div class="toast-alerta-meta">
+      <i class="bi bi-geo-alt me-1"></i>
+      <?= htmlspecialchars($alerta48h['location']) ?>
+    </div>
+    <a href="event_detail.php?id=<?= $alerta48h['id'] ?>" class="toast-alerta-link">
+      Ver detalhes <i class="bi bi-arrow-right ms-1"></i>
+    </a>
+  </div>
+</div>
+<?php endif; ?>
+ 
+<script>
+  // Mostra o toast se o utilizador estiver no tab da agenda
+  // ou se carregar no botão "A Minha Agenda"
+  (function () {
+    const toast      = document.getElementById('toast-alerta48h');
+    const tabActiva  = '<?= $tabActiva ?>';
+ 
+    // Mostra imediatamente se a agenda já está activa ao carregar a página
+    if (toast && tabActiva === 'tab-agenda') {
+      setTimeout(() => toast.classList.add('visivel'), 600);
+    }
+ 
+    // Mostra quando o utilizador clica no tab da agenda
+    document.querySelectorAll('.perfil-tab').forEach(btn => {
+      btn.addEventListener('click', function () {
+        if (!toast) return;
+        // Verifica se o tab clicado é o da agenda
+        const id = this.getAttribute('onclick') || '';
+        if (id.includes('tab-agenda')) {
+          setTimeout(() => toast.classList.add('visivel'), 300);
+        } else {
+          toast.classList.remove('visivel');
+        }
+      });
+    });
+  })();
+ 
+  function fecharToast() {
+    const toast = document.getElementById('toast-alerta48h');
+    if (toast) toast.classList.remove('visivel');
+  }
+ 
+  // Fecha automaticamente ao fim de 8 segundos
+  setTimeout(() => {
+    const t = document.getElementById('toast-alerta48h');
+    if (t) t.classList.remove('visivel');
+  }, 8000);
+</script>
 </body>
 </html>

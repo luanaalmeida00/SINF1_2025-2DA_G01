@@ -34,13 +34,14 @@ $htmlFiltrosDia = renderFiltrosDia($diasFiltro);
   <div class="stats-bar">
     <div class="container">
       <div class="row g-3">
-        <div class="col-6 col-md-3"><div class="stat-num"><?= $contagens['total'] ?></div><div class="stat-lbl">Eventos</div></div>
-        <div class="col-6 col-md-3"><div class="stat-num"><?= $contagens['concertos'] ?></div><div class="stat-lbl">Concertos</div></div>
-        <div class="col-6 col-md-3"><div class="stat-num"><?= $contagens['cerimonias'] ?></div><div class="stat-lbl">Cerimónias</div></div>
-        <div class="col-6 col-md-3"><div class="stat-num"><?= $contagens['culturais'] ?></div><div class="stat-lbl">Culturais</div></div>
+        <div class="col"><div class="stat-num"><?= $contagens['total'] ?></div><div class="stat-lbl">Eventos</div></div>
+        <div class="col"><div class="stat-num"><?= $contagens['concertos'] ?></div><div class="stat-lbl">Concertos</div></div>
+        <div class="col"><div class="stat-num"><?= $contagens['cerimonias'] ?></div><div class="stat-lbl">Cerimónias</div></div>
+        <div class="col"><div class="stat-num"><?= $contagens['culturais'] ?></div><div class="stat-lbl">Culturais</div></div>
+        <div class="col"><div class="stat-num"><i class="bi bi-star-fill" style="font-size:0.85em;color:#f5c518"></i> <?= $contagens['mediaGlobal'] ?></div><div class="stat-lbl">Média Global</div></div>
       </div>
     </div>
-  </div>
+</div>
 
   <!-- Barra de filtros -->
   <div class="filtro-bar">

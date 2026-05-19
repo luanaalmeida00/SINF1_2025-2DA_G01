@@ -1143,3 +1143,106 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
 }
 
 .csv-note em { color: #aaa; font-style: normal; }
+
+.toast-alerta {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 300px;
+  background: #1a1a1a;
+  border: 1px solid #6a0dad;
+  border-left: 4px solid #6a0dad;
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(106, 13, 173, 0.25);
+  z-index: 9999;
+ 
+  /* Começa invisível e fora do ecrã — transição suave */
+  opacity: 0;
+  transform: translateX(120%);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+}
+ 
+/* Classe que o JS adiciona para mostrar o toast */
+.toast-alerta.visivel {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+ 
+/* Cabeçalho do toast */
+.toast-alerta-header {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem 0.5rem;
+  border-bottom: 1px solid #2a2a2a;
+  font-size: 0.82rem;
+  color: #6a0dad;
+}
+ 
+.toast-alerta-header strong {
+  flex: 1;
+  color: #e0c0ff;
+}
+ 
+/* Botão fechar */
+.toast-alerta-fechar {
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 0.5rem;
+  transition: color 0.2s;
+}
+ 
+.toast-alerta-fechar:hover {
+  color: #aaa;
+}
+ 
+/* Corpo do toast */
+.toast-alerta-body {
+  padding: 0.75rem 1rem 1rem;
+}
+ 
+/* Nome do evento */
+.toast-alerta-nome {
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: #f0f0f0;
+  margin-bottom: 0.4rem;
+  line-height: 1.3;
+}
+ 
+/* Data e local */
+.toast-alerta-meta {
+  font-size: 0.75rem;
+  color: #888;
+  margin-bottom: 0.2rem;
+}
+ 
+/* Link para o detalhe do evento */
+.toast-alerta-link {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-size: 0.78rem;
+  color: #6a0dad;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.2s;
+}
+ 
+.toast-alerta-link:hover {
+  color: #9b30e0;
+}
+ 
+/* Em mobile fica em baixo centrado */
+@media (max-width: 480px) {
+  .toast-alerta {
+    width: calc(100% - 2rem);
+    right: 1rem;
+    left: 1rem;
+  }
+}
