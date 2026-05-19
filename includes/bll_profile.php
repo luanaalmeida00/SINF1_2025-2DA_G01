@@ -35,7 +35,19 @@ function getPerfilUser(int $uid): array|false {
 /* Actualiza as informações pessoais do perfil */
 function actualizarPerfil(int $uid, string $nome, string $apelido, string $email, string $bio, mixed $facultyId): void {
     global $pdo;
-    db_updateUserProfile($pdo, $uid, trim($nome . ' ' . $apelido), trim($email), trim($bio), $facultyId ?: null);
+
+    $profilePic = null;
+    if (isset($_FILES['profile_pic']) && $_FILES['profile_pic']['error'] === UPLOAD_ERR_OK) {
+        $ext       = pathinfo($_FILES['profile_pic']['name'], PATHINFO_EXTENSION);
+        $newName   = 'user_' . $uid . '_' . time() . '.' . $ext;
+        $uploadDir = '../images/profiles/';
+        if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
+        if (move_uploaded_file($_FILES['profile_pic']['tmp_name'], $uploadDir . $newName)) {
+            $profilePic = 'images/profiles/' . $newName;
+        }
+    }
+
+    db_updateUserProfile($pdo, $uid, trim($nome . ' ' . $apelido), trim($email), trim($bio), $facultyId ?: null, $profilePic);
 }
 
 /* Altera a palavra-passe — retorna ['ok'|'erro', mensagem] */
@@ -192,15 +204,20 @@ function renderTabPerfil(array $user, array $faculdades, array $avEventos, array
     <div class="row g-4">
       <div class="col-lg-4">
         <div class="painel text-center">
-          <div class="avatar-grande mx-auto mb-3"><?= $user['iniciais'] ?></div>
+          <?php if (!empty($user['profile_pic'])): ?>
+            <img src="../<?= htmlspecialchars($user['profile_pic']) ?>"
+                 alt="Foto de perfil"
+                 style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #6a0dad;margin:0 auto 1rem auto;display:block">
+          <?php else: ?>
+            <div class="avatar-grande mx-auto mb-3"><?= $user['iniciais'] ?></div>
+          <?php endif; ?>
           <div class="fw-bold mb-1" style="font-size:1.05rem"><?= htmlspecialchars($user['name']) ?></div>
           <div class="mb-2" style="font-size:0.8rem;color:#888"><?= htmlspecialchars($user['email']) ?></div>
           <span class="role-badge"><?= htmlspecialchars($user['role_name']) ?></span>
           <hr style="border-color:#222;margin:1.2rem 0">
           <div class="row g-3">
-            <div class="col-4 mini-stat"><div class="mini-num"><?= $user['n_agenda'] ?></div><div class="mini-lbl">Eventos</div></div>
-            <div class="col-4 mini-stat"><div class="mini-num"><?= $stats['total'] ?></div><div class="mini-lbl">Avaliações</div></div>
-            <div class="col-4 mini-stat"><div class="mini-num"><?= count($avBarracas) ?></div><div class="mini-lbl">Barracas</div></div>
+            <div class="col-6 mini-stat"><div class="mini-num"><?= $user['n_agenda'] ?></div><div class="mini-lbl">Eventos</div></div>
+            <div class="col-6 mini-stat"><div class="mini-num"><?= $stats['total'] ?></div><div class="mini-lbl">Avaliações</div></div>
           </div>
           <hr style="border-color:#222;margin:1.2rem 0">
           <div style="font-size:0.75rem;color:#555"><i class="bi bi-building me-1"></i><?= htmlspecialchars($user['fac_name'] ?? 'Sem faculdade') ?></div>
@@ -209,7 +226,7 @@ function renderTabPerfil(array $user, array $faculdades, array $avEventos, array
       <div class="col-lg-8">
         <div class="painel">
           <div class="painel-titulo">Informações Pessoais</div>
-          <form method="POST">
+          <form method="POST" enctype="multipart/form-data">
             <input type="hidden" name="acao" value="perfil">
             <div class="row g-3">
               <div class="col-sm-6">
@@ -227,6 +244,16 @@ function renderTabPerfil(array $user, array $faculdades, array $avEventos, array
               <div class="col-sm-6">
                 <div class="form-label-q">ID de utilizador</div>
                 <input class="form-control-q" type="text" value="#<?= $user['id'] ?>" disabled>
+              </div>
+              <div class="col-12">
+                <div class="form-label-q">Foto de Perfil</div>
+                <?php if (!empty($user['profile_pic'])): ?>
+                <div class="mb-2">
+                  <img src="../<?= htmlspecialchars($user['profile_pic']) ?>"
+                       style="height:50px;border-radius:50%;border:2px solid #6a0dad;object-fit:cover">
+                </div>
+                <?php endif; ?>
+                <input class="form-control-q" type="file" name="profile_pic" accept="image/*">
               </div>
               <div class="col-12">
                 <div class="form-label-q">Faculdade</div>

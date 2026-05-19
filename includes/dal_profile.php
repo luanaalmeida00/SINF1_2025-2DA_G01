@@ -29,9 +29,14 @@ function db_isInAgenda(PDO $pdo, int $uid, int $eventId): bool {
 }
 
 /* Actualiza as informações pessoais do utilizador */
-function db_updateUserProfile(PDO $pdo, int $uid, string $nome, string $email, string $bio, ?int $facultyId): void {
-    $stmt = $pdo->prepare("UPDATE user SET name=?, email=?, bio=?, faculty_id=? WHERE id=?");
-    $stmt->execute([$nome, $email, $bio, $facultyId, $uid]);
+function db_updateUserProfile(PDO $pdo, int $uid, string $nome, string $email, string $bio, ?int $facultyId, ?string $profilePic = null): void {
+    if ($profilePic !== null) {
+        $stmt = $pdo->prepare("UPDATE user SET name=?, email=?, bio=?, faculty_id=?, profile_pic=? WHERE id=?");
+        $stmt->execute([$nome, $email, $bio, $facultyId, $profilePic, $uid]);
+    } else {
+        $stmt = $pdo->prepare("UPDATE user SET name=?, email=?, bio=?, faculty_id=? WHERE id=?");
+        $stmt->execute([$nome, $email, $bio, $facultyId, $uid]);
+    }
 }
 
 /* Vai buscar a password de um utilizador */
