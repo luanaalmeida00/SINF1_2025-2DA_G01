@@ -20,7 +20,6 @@
         <div class="footer-titulo">Conta</div>
         <a href="/SINF1/SINF1_queima_das_fitas/pages/login.php"    class="footer-link">Login</a>
         <a href="/SINF1/SINF1_queima_das_fitas/pages/register.php" class="footer-link">Registar</a>
-        <a href="/SINF1/SINF1_queima_das_fitas/pages/agenda.php"   class="footer-link">Minha Agenda</a>
         <a href="/SINF1/SINF1_queima_das_fitas/pages/profile.php"  class="footer-link">Perfil</a>
       </div>
     </div>
