@@ -60,31 +60,48 @@ function countryFlag(string $country): string {
     };
 }
 
-/* Renderiza a grelha de artistas para a homepage (usa initials() e countryFlag()) */
+/* Gera o HTML dos artistas em destaque na homepage com foto */
 function renderArtistasHome(array $artistas, int $limite = 8): string {
-    $html = '<div class="row g-2">';
-    foreach (array_slice($artistas, 0, $limite) as $a) {
-        $sigla  = htmlspecialchars(initials($a['name']));
-        $nome   = htmlspecialchars($a['name']);
-        $genero = htmlspecialchars($a['genre'] ?? '');
+    $colors = getAvatarColors();
+    $html   = '<div class="row g-2">';
+    $count  = 0;
+
+    foreach ($artistas as $a) {
+        if ($count >= $limite) break;
+
+        $iniciais = initials($a['name']);
+        $color    = $colors[$count % count($colors)];
+        $name     = htmlspecialchars($a['name']);
+        $genre    = htmlspecialchars($a['genre'] ?? '');
         $flag   = countryFlag($a['country'] ?? '');
-        $id     = (int) $a['id'];
- 
+        $country  = htmlspecialchars($a['country'] ?? '');
+
+        if (!empty($a['image'])) {
+            $avatar = '<img src="' . htmlspecialchars(str_replace('\\', '/', $a['image'])) . '"
+                            alt="' . $name . '"
+                            style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;">';
+        } else {
+            $avatar = '<div class="artista-sigla" style="background:' . $color . '">' . $iniciais . '</div>';
+        }
+
         $html .= '
         <div class="col-6 col-md-3">
-          <a href="pages/artist_detail.php?id=' . $id . '" class="artista-item">
-            <div class="artista-sigla">' . $sigla . '</div>
+          <a href="pages/artist_detail.php?id=' . $a['id'] . '" class="artista-item">
+            ' . $avatar . '
             <div>
-              <div class="artista-nome">' . $nome   . '</div>
-              <div class="artista-genero">' . $genero . '</div>
+              <div class="artista-nome">' . $name . '</div>
+              <div class="artista-genero">' . $genre . '</div>
             </div>
             <span class="artista-flag">' . $flag . '</span>
           </a>
         </div>';
+        $count++;
     }
+
     $html .= '</div>';
     return $html;
 }
+
 
 /* Vai buscar os dados do artista e gera as iniciais para o avatar */
 function getArtistDetail(PDO $pdo, int $id): array|false {
