@@ -36,16 +36,6 @@ body {
 }
 .btn-outline-r:hover { background: #6a0dad; color: #fff; }
 
-/* COUNTDOWN */
-.countdown {
-  background: #1a1a1a;
-  border-top: 1px solid #333; border-bottom: 1px solid #333;
-  padding: 1.5rem 0; text-align: center;
-}
-.countdown small { color: #888; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
-.cd-num { font-size: 2.2rem; font-weight: bold; color: #6a0dad; line-height: 1; }
-.cd-lbl { font-size: 0.65rem; color: #666; text-transform: uppercase; }
-.cd-sep { font-size: 2rem; color: #444; margin: 0 0.25rem; }
 
 /* SECÇÕES */
 section { padding: 3rem 0; }
@@ -184,7 +174,7 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
 /* ── shared buttons ── */
 .btn-ver { border:1px solid #6a0dad; color:#6a0dad; background:transparent; border-radius:4px; padding:0.3rem 0.9rem; font-size:0.78rem; text-decoration:none; transition:all 0.2s; white-space:nowrap; margin-left:auto; }
 .btn-ver:hover { background:#6a0dad; color:#fff; }
-/* AVATAR GRANDE NA PÁGINA DE DETALHE DO ARTISTA */
+
 .artista-avatar-grande {
   width: 150px;
   height: 150px;
@@ -234,10 +224,6 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
   color: #f0f0f0;
   box-shadow: 0 0 0 2px rgba(106,13,173,0.25);
 }
-
-/* =============================================
-   ADMIN DASHBOARD
-   ============================================= */
 
 /* Breadcrumb admin */
 .admin-breadcrumb {
@@ -440,9 +426,6 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
 .alert-badge-soon {
   background: rgba(233,196,106,0.15); color: #E9C46A;
 }
-/* =============================================
-   MANAGE PAGES (Artists, Events, Tents)
-   ============================================= */
  
 /* Breadcrumb links */
 .admin-bc-link { color: #888; text-decoration: none; }
@@ -627,9 +610,6 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
   cursor: pointer; font-size: 0.88rem;
 }
 .btn-danger:hover { background: #c0303b; }
- /* =============================================
-   PERSONAL AGENDA
-   ============================================= */
  
 /* Filter tabs */
 .agenda-tabs {
@@ -859,10 +839,6 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
   vertical-align: middle;
   border: 1px solid rgba(255,255,255,0.1);
 }
- 
-/* =============================================
-   RATING DETAIL PAGE
-   ============================================= */
 
 .rating-detail-card {
   background: #1a1a1a;
@@ -1057,10 +1033,6 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
 
     /* ── alerta 48h ── */
     .alerta-48h { background:#6a0dad11; border:1px solid #6a0dad33; border-radius:6px; padding:0.75rem 1rem; font-size:0.82rem; color:#a855f7; }
-  
-/* =============================================
-   IMPORT / EXPORT PAGE
-   ============================================= */
 
 .csv-panel {
     background: #1a1a1a;
@@ -1237,8 +1209,7 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
 .toast-alerta-link:hover {
   color: #9b30e0;
 }
- 
-/* Em mobile fica em baixo centrado */
+
 @media (max-width: 480px) {
   .toast-alerta {
     width: calc(100% - 2rem);

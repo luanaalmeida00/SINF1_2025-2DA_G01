@@ -20,7 +20,6 @@ $users = getAllUsersForTable($pdo);
 </head>
 <body>
 
-<!-- Breadcrumb -->
 <div class="admin-breadcrumb">
   <div class="container">
     <span><a href="dashboard.php" class="admin-bc-link"><i class="bi bi-shield-lock me-1"></i>Dashboard</a> <span class="admin-bc-sep">/</span> Gerir Utilizadores</span>
@@ -76,7 +75,6 @@ $users = getAllUsersForTable($pdo);
   </div>
 </div>
 
-<!-- Promote modal -->
 <div class="modal-overlay" id="promoteModal">
   <div class="modal-box">
     <div class="modal-icon" style="color:#6a0dad"><i class="bi bi-shield-lock-fill"></i></div>

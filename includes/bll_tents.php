@@ -17,10 +17,6 @@ function validarTent(array|false $tent): void {
     }
 }
 
-
-
-/* ── Funções de dados ── */
-
 function getAllTentsForTable(PDO $pdo): array {
     return db_getAllTents($pdo);
 }
@@ -58,9 +54,7 @@ function getAllFaculties(PDO $pdo): array {
     return db_getAllFaculties($pdo);
 }
 
-/* ── Handlers ── */
-
-/* Trata o handler de estado (activar/desactivar) e redireciona */
+/* Trata o handler de estado (ativar/desativar) e redireciona */
 function handleTentState(PDO $pdo): void {
     if (isset($_GET['delete_id'])) {
         $id = (int) $_GET['delete_id'];
@@ -75,8 +69,6 @@ function handleTentState(PDO $pdo): void {
         exit;
     }
 }
-
-/* ── Lógica de formatação ── */
 
 /* Formata uma hora "HH:MM:SS" em "20h" ou "3h30" */
 function formatHour(string $time): string {
@@ -94,8 +86,6 @@ function tentOpenHour(string $time): int {
 function tentTextColor(string $color): string {
     return in_array($color, ['#E9C46A', '#F4A261']) ? '#111' : '#fff';
 }
-
-/* ── Render HTML ── */
 
 /* Gera o HTML do avatar (imagem ou iniciais com cor) de uma barraca */
 function renderTentAvatar(array $tent): string {
@@ -121,7 +111,7 @@ function renderTentStateBadge(int $state): string {
         : '<span class="state-badge state-inactive"><i class="bi bi-x-lg"></i> Inativo</span>';
 }
 
-/* Gera o HTML dos botões de acção */
+/* Gera o HTML dos botões de ação */
 function renderTentActions(array $tent): string {
     $toggle = $tent['state']
         ? '<a href="manage_tents.php?delete_id='  . $tent['id'] . '" class="tbl-btn tbl-btn-del"     title="Desativar"><i class="bi bi-x-lg"></i></a>'

@@ -43,13 +43,13 @@ function db_getRatingsStats(PDO $pdo): array {
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
 
-/* Actualiza o estado de uma avaliação de evento */
+/* Atualiza o estado de uma avaliação de evento */
 function db_setRatingEventState(PDO $pdo, int $id, int $state): void {
     $stmt = $pdo->prepare("UPDATE rating_events SET state = :state WHERE id = :id");
     $stmt->execute([':state' => $state, ':id' => $id]);
 }
 
-/* Actualiza o estado de uma avaliação de barraca */
+/* Atualiza o estado de uma avaliação de barraca */
 function db_setRatingTentState(PDO $pdo, int $id, int $state): void {
     $stmt = $pdo->prepare("UPDATE rating_tent SET state = :state WHERE id = :id");
     $stmt->execute([':state' => $state, ':id' => $id]);

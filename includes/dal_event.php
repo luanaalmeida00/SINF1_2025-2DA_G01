@@ -96,7 +96,7 @@ function db_getEventRating(PDO $pdo, int $eventId): array {
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
 
-/* Actualiza um evento */
+/* Atualiza um evento */
 function db_updateEvent(PDO $pdo, int $id, array $data): void {
     $stmt = $pdo->prepare("
         UPDATE event
@@ -121,7 +121,7 @@ function db_updateEvent(PDO $pdo, int $id, array $data): void {
     ]);
 }
 
-/* Actualiza o estado de um evento */
+/* Atualiza o estado de um evento */
 function db_setEventState(PDO $pdo, int $id, int $state): void {
     $stmt = $pdo->prepare("UPDATE event SET state = :state WHERE id = :id");
     $stmt->execute([':state' => $state, ':id' => $id]);

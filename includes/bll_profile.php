@@ -2,7 +2,7 @@
 include_once 'db.php';
 include_once 'dal_profile.php';
 
-/* ── Helpers internos ── */
+/* Helpers internos */
 function _tipoClasse(string $tipo): string {
     return match($tipo) {
         'Concerto'            => 'tipo-concerto',
@@ -15,8 +15,6 @@ function _mesesPT(): array {
     return ['01'=>'Jan','02'=>'Fev','03'=>'Mar','04'=>'Abr','05'=>'Mai','06'=>'Jun',
             '07'=>'Jul','08'=>'Ago','09'=>'Set','10'=>'Out','11'=>'Nov','12'=>'Dez'];
 }
-
-/* ── Utilizador ── */
 
 /* Vai buscar os dados do utilizador com iniciais e nome dividido */
 function getPerfilUser(int $uid): array|false {
@@ -32,7 +30,7 @@ function getPerfilUser(int $uid): array|false {
     return $user;
 }
 
-/* Actualiza as informações pessoais do perfil */
+/* Atualiza as informações pessoais do perfil */
 function atualizarPerfil(int $uid, string $nome, string $apelido, string $email, string $bio, mixed $facultyId): void {
     global $pdo;
 
@@ -62,8 +60,6 @@ function alterarPassword(int $uid, string $pwAtual, string $pwNova, string $pwCo
     db_updateUserPassword($pdo, $uid, $pwNova);
     return ['ok', 'Palavra-passe actualizada com sucesso.'];
 }
-
-/* ── Agenda ── */
 
 /* Vai buscar a agenda com campos de apresentação pré-calculados */
 function getAgendaUser(int $uid): array {
@@ -119,8 +115,6 @@ function getContagensAgenda(array $agenda): array {
     }
     return $contagens;
 }
-
-/* ── Avaliações ── */
 
 /* Vai buscar as avaliações de eventos com campos pré-calculados */
 function getAvaliacoesEventos(int $uid): array {
@@ -191,8 +185,6 @@ function renderEstrelas(int $score): string {
 function getFaculdades(): array    { global $pdo; return db_getProfileFaculties($pdo); }
 function getTodosEventos(): array  { global $pdo; return db_getProfileEventList($pdo); }
 function getTodasBarracas(): array { global $pdo; return db_getProfileTentList($pdo); }
-
-/* ── Render functions ── */
 
 /* Renderiza o tab de perfil */
 function renderTabPerfil(array $user, array $faculdades, array $avEventos, array $avBarracas, ?string $msgPerfil): string {

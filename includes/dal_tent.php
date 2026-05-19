@@ -59,13 +59,13 @@ function db_getTentRating(PDO $pdo, int $tentId): array {
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
 
-/* Actualiza o estado de uma barraca */
+/* Atualiza o estado de uma barraca */
 function db_setTentState(PDO $pdo, int $id, int $state): void {
     $stmt = $pdo->prepare("UPDATE tent SET state = :state WHERE id = :id");
     $stmt->execute([':state' => $state, ':id' => $id]);
 }
 
-/* Actualiza os dados de uma barraca */
+/* Atualiza os dados de uma barraca */
 function db_updateTent(PDO $pdo, int $id, array $data): void {
     $stmt = $pdo->prepare("
         UPDATE tent
