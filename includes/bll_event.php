@@ -329,14 +329,54 @@ function renderEventDetailHero(array $evento, array $rating): string {
               <i class="bi bi-house me-1"></i><?= htmlspecialchars($evento['barraca_nome']) ?>
             </p>
             <?php endif; ?>
-            <?php if ($rating['total'] > 0): ?>
             <p class="evento-rating mt-2" style="border:none;padding:0">
-              <i class="bi bi-star-fill"></i> <?= number_format($rating['media'], 1) ?> / 5
-              <span style="color:#666;font-size:0.75rem">(<?= $rating['total'] ?> avaliações)</span>
-            </p>
-            <?php endif; ?>
+                <?php if ($rating['total'] > 0): ?>
+                    <i class="bi bi-star-fill" style="color:#f5c518"></i>
+                    <?= number_format($rating['media'], 1) ?> / 5
+                    <span style="color:#666;font-size:0.75rem">(<?= $rating['total'] ?> avaliação<?= $rating['total'] != 1 ? 'ões' : '' ?>)</span>
+                <?php else: ?>
+                    <i class="bi bi-star" style="color:#666"></i>
+                    <span style="color:#666;font-size:0.85rem">Sem avaliações ainda</span>
+                <?php endif; ?>
+            </p>    
             <p class="mt-3" style="color:#aaa;max-width:600px"><?= htmlspecialchars($evento['description']) ?></p>
           </div>
+        </div>
+      </div>
+    </section>
+    <?php return ob_get_clean();
+}
+
+function renderEventRatingSection(array $rating): string {
+    $media = (float)($rating['media'] ?? 0);
+    $total = (int)($rating['total'] ?? 0);
+
+    ob_start(); ?>
+    <section style="background:#111;padding:2rem 0;border-top:1px solid #222;">
+      <div class="container">
+        <h2 style="font-size:1.3rem;margin-bottom:1.25rem">Classificação</h2>
+        <div class="d-flex align-items-center gap-4 flex-wrap">
+
+          <div class="text-center" style="min-width:90px">
+            <div style="font-size:3rem;font-weight:bold;color:#f5c518;line-height:1">
+              <?= $total > 0 ? number_format($media, 1) : '—' ?>
+            </div>
+            <div style="color:#666;font-size:0.8rem">de 5</div>
+          </div>
+
+          <div>
+            <?php for ($i = 1; $i <= 5; $i++):
+              if ($media >= $i)          $icon = 'bi-star-fill';
+              elseif ($media >= $i - .5) $icon = 'bi-star-half';
+              else                       $icon = 'bi-star';
+            ?>
+              <i class="bi <?= $icon ?>" style="font-size:1.6rem;color:#f5c518"></i>
+            <?php endfor; ?>
+            <div style="color:#666;font-size:0.85rem;margin-top:0.3rem">
+              <?= $total ?> avaliação<?= $total != 1 ? 'ões' : '' ?>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
