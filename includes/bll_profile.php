@@ -522,8 +522,8 @@ function renderTabAvaliacoes(array $avEventos, array $avBarracas, array $stats, 
             <input type="hidden" name="acao" value="avaliar">
             <div class="mb-3">
               <div class="form-label-q">Tipo</div>
-              <select class="form-control-q" name="tipo" onchange="this.form.submit()">
-                <option value="evento" <?= $avTipo==='evento'?'selected':'' ?>>Evento</option>
+                <select class="form-control-q" name="tipo" onchange="window.location='profile.php?tab=tab-avaliacoes&av_tipo='+this.value">
+                <option value="evento"  <?= $avTipo==='evento' ?'selected':'' ?>>Evento</option>
                 <option value="barraca" <?= $avTipo==='barraca'?'selected':'' ?>>Barraca</option>
               </select>
             </div>
