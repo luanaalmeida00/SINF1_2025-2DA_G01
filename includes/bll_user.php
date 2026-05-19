@@ -2,8 +2,6 @@
 include_once 'db.php';
 include_once 'dal_user.php';
 
-/* ── Funções existentes (inalteradas) ── */
-
 /* Verifica se o utilizador existe e a password está correta */
 function loginUser(string $email, string $password): array|false {
     global $pdo;
@@ -31,7 +29,7 @@ function getAllUsersForTable(PDO $pdo): array {
     return db_getAllUsers($pdo);
 }
 
-/* Ativa ou desactiva um utilizador */
+/* Ativa ou desativa um utilizador */
 function setUserState(PDO $pdo, int $id, int $state): void {
     db_setUserState($pdo, $id, $state);
 }
@@ -61,8 +59,6 @@ function processarRegisto(): array {
     return ['erro' => '', 'sucesso' => 'Conta criada com sucesso! Podes fazer login agora.'];
 }
 
-/* ── Handlers ── */
-
 /* Trata os handlers de estado e promoção e redireciona */
 function handleUserActions(PDO $pdo): void {
     if (isset($_GET['delete_id'])) {
@@ -84,8 +80,6 @@ function handleUserActions(PDO $pdo): void {
         exit;
     }
 }
-
-/* ── Render HTML ── */
 
 /* Gera as iniciais de um nome */
 function userInitials(string $name): string {

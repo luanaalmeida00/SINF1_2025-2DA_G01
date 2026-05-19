@@ -93,12 +93,12 @@ function getEventById(PDO $pdo, int $id): array|false {
     return db_getEventByIdForEdit($pdo, $id);
 }
 
-/* Actualiza um evento */
+/* Atualiza um evento */
 function updateEvent(PDO $pdo, int $id, array $data): void {
     db_updateEvent($pdo, $id, $data);
 }
 
-/* Activa ou desactiva um evento */
+/* Ativa ou desativa um evento */
 function setEventState(PDO $pdo, int $id, int $state): void {
     db_setEventState($pdo, $id, $state);
 }
@@ -172,7 +172,7 @@ function renderErrosEvento(array $errors): string {
     </div>';
 }
 
-/* Gera o HTML da imagem actual do evento */
+/* Gera o HTML da imagem atual do evento */
 function renderImagemEvento(array $evento): string {
     if (empty($evento['image'])) return '';
     return '<div class="mb-2">
@@ -372,7 +372,7 @@ function renderEventArtistasSection(array $artistas): string {
     </section>
     <?php return ob_get_clean();
 }
-/* Trata o handler de estado (activar/desactivar) */
+/* Trata o handler de estado (ativar/desativar) */
 function handleEventState(PDO $pdo): void {
     isset($_GET['delete_id'])  && setEventState($pdo, (int)$_GET['delete_id'],  0);
     isset($_GET['restore_id']) && setEventState($pdo, (int)$_GET['restore_id'], 1);
@@ -424,7 +424,7 @@ function renderEventStateBadge(int $state): string {
         : '<span class="state-badge state-inactive"><i class="bi bi-x-lg"></i> Inativo</span>';
 }
 
-/* Gera o HTML dos botões de acção do evento */
+/* Gera o HTML dos botões de ação do evento */
 function renderEventActions(array $ev): string {
     $toggle = $ev['state']
         ? '<a href="manage_events.php?delete_id='  . $ev['id'] . '" class="tbl-btn tbl-btn-del"     title="Desativar"><i class="bi bi-x-lg"></i></a>'

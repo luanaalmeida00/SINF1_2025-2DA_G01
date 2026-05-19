@@ -21,7 +21,7 @@ function setRatingTentState(PDO $pdo, int $id, int $state): void {
     db_setRatingTentState($pdo, $id, $state);
 }
 
-/* Trata o handler de estado (activar/desactivar) */
+/* Trata o handler de estado (ativar/desativar) */
 function handleRatingState(PDO $pdo): void {
     $type = $_GET['type'] ?? '';
     if (isset($_GET['delete_id'])) {
@@ -107,7 +107,7 @@ function renderRatingStateBadge(int $state): string {
         : '<span class="state-badge state-inactive"><i class="bi bi-x-lg"></i> Inativa</span>';
 }
 
-/* Gera o HTML dos botões de acção da avaliação */
+/* Gera o HTML dos botões de ação da avaliação */
 function renderRatingActions(array $r): string {
     $toggle = $r['state']
         ? '<a href="manage_ratings.php?delete_id='  . $r['id'] . '&type=' . $r['type'] . '" class="tbl-btn tbl-btn-del"     title="Desativar"><i class="bi bi-x-lg"></i></a>'

@@ -28,7 +28,7 @@ function db_isInAgenda(PDO $pdo, int $uid, int $eventId): bool {
     return (bool) $stmt->fetchColumn();
 }
 
-/* Actualiza as informações pessoais do utilizador */
+/* Atualiza as informações pessoais do utilizador */
 function db_updateUserProfile(PDO $pdo, int $uid, string $nome, string $email, string $bio, ?int $facultyId, ?string $profilePic = null): void {
     if ($profilePic !== null) {
         $stmt = $pdo->prepare("UPDATE user SET name=?, email=?, bio=?, faculty_id=?, profile_pic=? WHERE id=?");
@@ -112,7 +112,7 @@ function db_deleteUserTentRating(PDO $pdo, int $uid, int $tentId): void {
     $stmt->execute([$uid, $tentId]);
 }
 
-/* Insere ou actualiza uma avaliação de evento */
+/* Insere ou atualiza uma avaliação de evento */
 function db_upsertEventRating(PDO $pdo, int $uid, int $eventId, int $score, ?string $comment): void {
     $stmt = $pdo->prepare("
         INSERT INTO rating_events (user_id, event_id, score, comment) VALUES (?,?,?,?)
@@ -121,7 +121,7 @@ function db_upsertEventRating(PDO $pdo, int $uid, int $eventId, int $score, ?str
     $stmt->execute([$uid, $eventId, $score, $comment]);
 }
 
-/* Insere ou actualiza uma avaliação de barraca */
+/* Insere ou atualiza uma avaliação de barraca */
 function db_upsertTentRating(PDO $pdo, int $uid, int $tentId, int $score, ?string $comment): void {
     $stmt = $pdo->prepare("
         INSERT INTO rating_tent (user_id, tent_id, score, comment) VALUES (?,?,?,?)

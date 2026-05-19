@@ -6,7 +6,7 @@ function getAllArtistsForTable(PDO $pdo): array {
     return db_getAllArtists($pdo);
 }
 
-/* Activa ou desactiva um artista */
+/* Ativa ou desativa um artista */
 function setArtistState(PDO $pdo, int $id, int $state): void {
     db_setArtistState($pdo, $id, $state);
 }
@@ -26,7 +26,7 @@ function getAllConcerts(PDO $pdo): array {
     return db_getAllConcerts($pdo);
 }
 
-/* Actualiza um artista e os seus eventos associados */
+/* Atualiza um artista e os seus eventos associados */
 function updateArtist(PDO $pdo, int $id, array $data): void {
     db_updateArtist($pdo, $id, $data);
     db_deleteArtistEvents($pdo, $id);
@@ -44,7 +44,6 @@ function createArtist(PDO $pdo, array $data): int {
     return $artistId;
 }
 
-/* Mapeia país (texto) para emoji de bandeira — usado na homepage */
 function countryFlag(string $country): string {
     return match(strtolower(trim($country))) {
         'portugal'       => '🇵🇹',
@@ -233,7 +232,7 @@ function getArtistas(PDO $pdo): array {
     return db_getArtistas($pdo);
 }
 
-/* Trata o handler de estado (activar/desactivar) */
+/* Trata o handler de estado (ativar/desativar) */
 function handleArtistState(PDO $pdo): void {
     isset($_GET['delete_id'])  && setArtistState($pdo, (int)$_GET['delete_id'],  0);
     isset($_GET['restore_id']) && setArtistState($pdo, (int)$_GET['restore_id'], 1);
@@ -281,7 +280,7 @@ function renderStateBadge(int $state): string {
         : '<span class="state-badge state-inactive"><i class="bi bi-x-lg"></i> Inativo</span>';
 }
 
-/* Gera o HTML dos botões de acção */
+/* Gera o HTML dos botões de ação */
 function renderArtistActions(array $a): string {
     $toggle = $a['state']
         ? '<a href="manage_artists.php?delete_id='  . $a['id'] . '" class="tbl-btn tbl-btn-del"     title="Desativar"><i class="bi bi-x-lg"></i></a>'
@@ -320,7 +319,7 @@ function renderArtistCount(array $artists): string {
     return $total . ' artista' . ($total != 1 ? 's' : '');
 }
 
-/* Gera o HTML das opções de concertos para o formulário de criação (sem pré-seleção de BD) */
+/* Gera o HTML das opções de concertos para o formulário de criação */
 function renderOpcoesConcertosNew(array $concerts): string {
     $html = '';
     $selected = (array) ($_POST['event_ids'] ?? []);
@@ -385,7 +384,7 @@ function processarCriacaoArtista(PDO $pdo): array {
     return ['errors' => $errors, 'success' => $success];
 }
 
-/* Gera as iniciais de um nome (máx. 2 chars) */
+/* Gera as iniciais de um nome */
 function artistInitials(string $name): string {
     return substr(implode('', array_map(fn($w) => strtoupper($w[0]), explode(' ', trim($name)))), 0, 2);
 }

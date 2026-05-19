@@ -33,7 +33,7 @@ function db_getAllArtists(PDO $pdo): array {
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
-/* Actualiza o estado de um artista */
+/* Atualiza o estado de um artista */
 function db_setArtistState(PDO $pdo, int $id, int $state): void {
     $stmt = $pdo->prepare("UPDATE artist SET state = :state WHERE id = :id");
     $stmt->execute([':state' => $state, ':id' => $id]);
@@ -56,7 +56,7 @@ function db_getAllConcerts(PDO $pdo): array {
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
-/* Actualiza os dados de um artista */
+/* Atualiza os dados de um artista */
 function db_updateArtist(PDO $pdo, int $id, array $data): void {
     $stmt = $pdo->prepare("
         UPDATE artist

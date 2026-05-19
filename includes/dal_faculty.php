@@ -32,13 +32,13 @@ function db_getFacultyById(PDO $pdo, int $id): array|false {
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
 
-/* Actualiza o estado de uma faculdade */
+/* Atualiza o estado de uma faculdade */
 function db_setFacultyState(PDO $pdo, int $id, int $state): void {
     $stmt = $pdo->prepare("UPDATE faculty SET state = :state WHERE id = :id");
     $stmt->execute([':state' => $state, ':id' => $id]);
 }
 
-/* Actualiza os dados de uma faculdade */
+/* Atualiza os dados de uma faculdade */
 function db_updateFaculty(PDO $pdo, int $id, array $data): void {
     $stmt = $pdo->prepare("
         UPDATE faculty

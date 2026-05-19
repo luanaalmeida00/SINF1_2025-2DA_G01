@@ -134,7 +134,7 @@ function getPanels(): array {
     ];
 }
 
-/* Devolve os painéis a mostrar consoante a entidade activa */
+/* Devolve os painéis a mostrar consoante a entidade ativa */
 function getPanelsToShow(array $panels, string|null $entity): array {
     return ($entity && isset($panels[$entity])) ? [$entity => $panels[$entity]] : $panels;
 }

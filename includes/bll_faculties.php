@@ -23,12 +23,12 @@ function getFacultyById(PDO $pdo, int $id): array|false {
     return db_getFacultyById($pdo, $id);
 }
 
-/* Activa ou desactiva uma faculdade */
+/* Ativa ou desativa uma faculdade */
 function setFacultyState(PDO $pdo, int $id, int $state): void {
     db_setFacultyState($pdo, $id, $state);
 }
 
-/* Actualiza uma faculdade */
+/* Atualiza uma faculdade */
 function updateFaculty(PDO $pdo, int $id, array $data): void {
     db_updateFaculty($pdo, $id, $data);
 }
@@ -38,7 +38,7 @@ function createFaculty(PDO $pdo, array $data): int {
     return db_createFaculty($pdo, $data);
 }
 
-/* Trata o handler de estado (activar/desactivar) */
+/* Trata o handler de estado (ativar/desativar) */
 function handleFacultyState(PDO $pdo): void {
     isset($_GET['delete_id'])  && setFacultyState($pdo, (int)$_GET['delete_id'],  0);
     isset($_GET['restore_id']) && setFacultyState($pdo, (int)$_GET['restore_id'], 1);

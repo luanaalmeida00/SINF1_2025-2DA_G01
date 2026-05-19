@@ -30,13 +30,13 @@ function db_getAllUsers(PDO $pdo): array {
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
-/* Actualiza o estado de um utilizador */
+/* Atualiza o estado de um utilizador */
 function db_setUserState(PDO $pdo, int $id, int $state): void {
     $stmt = $pdo->prepare("UPDATE user SET state = :state WHERE id = :id");
     $stmt->execute([':state' => $state, ':id' => $id]);
 }
 
-/* Actualiza o role de um utilizador */
+/* Atualiza o role de um utilizador */
 function db_setUserRole(PDO $pdo, int $id, int $roleId): void {
     $stmt = $pdo->prepare("UPDATE user SET role_id = :role_id WHERE id = :id");
     $stmt->execute([':role_id' => $roleId, ':id' => $id]);
