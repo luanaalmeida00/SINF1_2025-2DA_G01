@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 15, 2026 at 10:51 PM
+-- Generation Time: May 19, 2026 at 05:32 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -231,24 +231,25 @@ CREATE TABLE `rating_events` (
   `event_id` int(10) UNSIGNED NOT NULL,
   `score` int(1) NOT NULL,
   `comment` varchar(100) DEFAULT NULL,
-  `created_at` datetime NOT NULL DEFAULT current_timestamp()
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `state` int(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `rating_events`
 --
 
-INSERT INTO `rating_events` (`id`, `user_id`, `event_id`, `score`, `comment`, `created_at`) VALUES
-(1, 2, 1, 5, 'Espectacular, muito emotivo!', '2026-05-08 01:15:00'),
-(2, 3, 1, 4, 'Muito bom ambiente.', '2026-05-08 01:30:00'),
-(3, 4, 4, 5, 'Melhor concerto da Queima!', '2026-05-08 02:00:00'),
-(4, 5, 4, 3, 'Bom mas esperava mais.', '2026-05-08 01:45:00'),
-(5, 6, 4, 4, NULL, '2026-05-08 02:10:00'),
-(6, 2, 7, 5, 'Noite incrível!', '2026-05-11 01:00:00'),
-(7, 3, 7, 4, NULL, '2026-05-11 01:20:00'),
-(8, 4, 9, 2, 'Não era bem o meu estilo.', '2026-05-13 01:30:00'),
-(9, 5, 5, 5, 'The Neighbourhood foram incríveis!', '2026-05-09 00:45:00'),
-(10, 6, 6, 3, NULL, '2026-05-10 01:00:00');
+INSERT INTO `rating_events` (`id`, `user_id`, `event_id`, `score`, `comment`, `created_at`, `state`) VALUES
+(1, 2, 1, 5, 'Espectacular, muito emotivo!', '2026-05-08 01:15:00', 1),
+(2, 3, 1, 4, 'Muito bom ambiente.', '2026-05-08 01:30:00', 1),
+(3, 4, 4, 5, 'Melhor concerto da Queima!', '2026-05-08 02:00:00', 1),
+(4, 5, 4, 3, 'Bom mas esperava mais.', '2026-05-08 01:45:00', 1),
+(5, 6, 4, 4, NULL, '2026-05-08 02:10:00', 1),
+(6, 2, 7, 5, 'Noite incrível!', '2026-05-11 01:00:00', 1),
+(7, 3, 7, 4, NULL, '2026-05-11 01:20:00', 1),
+(8, 4, 9, 2, 'Não era bem o meu estilo.', '2026-05-13 01:30:00', 1),
+(9, 5, 5, 5, 'The Neighbourhood foram incríveis!', '2026-05-09 00:45:00', 1),
+(10, 6, 6, 3, NULL, '2026-05-10 01:00:00', 1);
 
 -- --------------------------------------------------------
 
@@ -262,24 +263,25 @@ CREATE TABLE `rating_tent` (
   `tent_id` int(10) UNSIGNED NOT NULL,
   `score` int(1) NOT NULL,
   `comment` varchar(100) DEFAULT NULL,
-  `created_at` datetime NOT NULL DEFAULT current_timestamp()
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `state` int(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `rating_tent`
 --
 
-INSERT INTO `rating_tent` (`id`, `user_id`, `tent_id`, `score`, `comment`, `created_at`) VALUES
-(1, 2, 1, 5, 'Melhor barraca da Queima!', '2026-05-08 02:30:00'),
-(2, 3, 1, 4, NULL, '2026-05-09 03:00:00'),
-(3, 4, 2, 5, 'Arte por todo o lado, adorei.', '2026-05-10 02:00:00'),
-(4, 5, 3, 3, 'Ambiente ok.', '2026-05-09 02:45:00'),
-(5, 6, 4, 4, 'Boa animação.', '2026-05-10 03:00:00'),
-(6, 2, 5, 2, 'Podia ser melhor.', '2026-05-11 02:15:00'),
-(7, 3, 6, 5, NULL, '2026-05-11 03:30:00'),
-(8, 4, 7, 4, 'Muito divertida!', '2026-05-12 02:00:00'),
-(9, 5, 8, 3, NULL, '2026-05-12 03:00:00'),
-(10, 6, 1, 4, 'Voltava com certeza.', '2026-05-13 01:45:00');
+INSERT INTO `rating_tent` (`id`, `user_id`, `tent_id`, `score`, `comment`, `created_at`, `state`) VALUES
+(1, 2, 1, 5, 'Melhor barraca da Queima!', '2026-05-08 02:30:00', 1),
+(2, 3, 1, 4, NULL, '2026-05-09 03:00:00', 1),
+(3, 4, 2, 5, 'Arte por todo o lado, adorei.', '2026-05-10 02:00:00', 1),
+(4, 5, 3, 3, 'Ambiente ok.', '2026-05-09 02:45:00', 1),
+(5, 6, 4, 4, 'Boa animação.', '2026-05-10 03:00:00', 1),
+(6, 2, 5, 2, 'Podia ser melhor.', '2026-05-11 02:15:00', 1),
+(7, 3, 6, 5, NULL, '2026-05-11 03:30:00', 1),
+(8, 4, 7, 4, 'Muito divertida!', '2026-05-12 02:00:00', 1),
+(9, 5, 8, 3, NULL, '2026-05-12 03:00:00', 1),
+(10, 6, 1, 4, 'Voltava com certeza.', '2026-05-13 01:45:00', 1);
 
 -- --------------------------------------------------------
 
@@ -355,12 +357,12 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`id`, `name`, `email`, `password`, `role_id`, `faculty_id`, `profile_pic`, `bio`, `state`) VALUES
-(1, 'Admin Geral', 'admin@queima.pt', 'admin123', 1, NULL, NULL, NULL, 1),
-(2, 'Ana Silva', 'ana@fe.up.pt', 'ana123', 2, 1, NULL, NULL, 1),
-(3, 'Bruno Costa', 'bruno@fbaup.pt', 'bruno123', 2, 2, NULL, NULL, 1),
-(4, 'Catarina Lopes', 'cat@fmup.pt', 'catarina123', 2, 3, NULL, NULL, 1),
-(5, 'Diogo Fernandes', 'diogo@direito.up.pt', 'diogo123', 2, 4, NULL, NULL, 1),
-(6, 'Erica Santos', 'erica@letras.up.pt', 'erica123', 2, 5, NULL, NULL, 1);
+(1, 'Admin Geral', 'admin@queima.pt', 'admin123', 1, NULL, 'images/profiles/user_1_1779204373.jpeg', '', 1),
+(2, 'Ana Silva', 'ana@fe.up.pt', 'ana123', 2, 1, 'images/profiles/user_2_1779204428.jpeg', '', 1),
+(3, 'Bruno Costa', 'bruno@fbaup.pt', 'bruno123', 2, 2, 'images/profiles/user_3_1779204472.jpeg', '', 1),
+(4, 'Catarina Lopes', 'cat@fmup.pt', 'catarina123', 2, 3, 'images/profiles/user_4_1779204522.jpeg', '', 1),
+(5, 'Diogo Fernandes', 'diogo@direito.up.pt', 'diogo123', 2, 4, 'images/profiles/user_5_1779204572.jpeg', '', 1),
+(6, 'Erica Santos', 'erica@letras.up.pt', 'erica123', 2, 5, 'images/profiles/user_6_1779204621.jpeg', '', 1);
 
 --
 -- Indexes for dumped tables
@@ -457,13 +459,13 @@ ALTER TABLE `user`
 -- AUTO_INCREMENT for table `artist`
 --
 ALTER TABLE `artist`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT for table `event`
 --
 ALTER TABLE `event`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 
 --
 -- AUTO_INCREMENT for table `event_type`
@@ -481,7 +483,7 @@ ALTER TABLE `faculty`
 -- AUTO_INCREMENT for table `personal_agenda`
 --
 ALTER TABLE `personal_agenda`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT for table `rating_events`
