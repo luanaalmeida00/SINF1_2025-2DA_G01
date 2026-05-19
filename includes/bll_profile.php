@@ -33,7 +33,7 @@ function getPerfilUser(int $uid): array|false {
 }
 
 /* Actualiza as informações pessoais do perfil */
-function actualizarPerfil(int $uid, string $nome, string $apelido, string $email, string $bio, mixed $facultyId): void {
+function atualizarPerfil(int $uid, string $nome, string $apelido, string $email, string $bio, mixed $facultyId): void {
     global $pdo;
 
     $profilePic = null;
