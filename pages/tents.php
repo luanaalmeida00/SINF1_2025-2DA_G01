@@ -32,13 +32,13 @@ $mediaGlobal    = getMediaGlobalBarracas($pdo);
         <div class="col"><div class="stat-num">7</div><div class="stat-lbl">Noites</div></div>
         <div class="col"><div class="stat-num">19h</div><div class="stat-lbl">Abertura Mais Cedo</div></div>
         <div class="col"><div class="stat-num">4h</div><div class="stat-lbl">Encerramento Mais Tarde</div></div>
-        <div class="col">
-          <div class="stat-num" style="color:#f0c040">
-            <i class="bi bi-star-fill" style="font-size:0.85em;margin-right:0.15em"></i>
-            <?= $mediaGlobal > 0 ? $mediaGlobal : '—' ?>
-          </div>
-          <div class="stat-lbl">Média Global</div>
+        <div class="col-4 col-md-3">
+        <div class="stat-num" style="color:#f0c040">
+          <i class="bi bi-star-fill" style="font-size:0.85em;margin-right:0.15em"></i>
+          <?= $mediaGlobal > 0 ? $mediaGlobal : '—' ?>
         </div>
+        <div class="stat-lbl">Média Global</div>
+      </div>
       </div>
     </div>
   </div>

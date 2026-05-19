@@ -397,8 +397,6 @@ function getTentRating(PDO $pdo, int $tentId): array {
 
 /* Calcula a média global de todas as avaliações de barracas */
 function getMediaGlobalBarracas(PDO $pdo): float {
-    $stmt = $pdo->query("SELECT ROUND(AVG(score), 1) AS media FROM rating_tent");
-    $row  = $stmt->fetch(PDO::FETCH_ASSOC);
-    return (float) ($row['media'] ?? 0);
+    return db_getMediaGlobalBarracas($pdo);
 }
 ?>

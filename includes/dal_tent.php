@@ -138,4 +138,15 @@ function db_getBarracasPublic(PDO $pdo): array {
     ");
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
+
+function db_getMediaGlobalBarracas(PDO $pdo): float {
+    $stmt = $pdo->query("
+        SELECT ROUND(AVG(rt.score), 1) AS media
+        FROM rating_tent rt
+        JOIN tent t ON t.id = rt.tent_id
+        WHERE t.state = 1
+    ");
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    return (float) ($row['media'] ?? 0);
+}
 ?>
