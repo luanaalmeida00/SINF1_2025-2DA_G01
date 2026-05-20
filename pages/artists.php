@@ -28,7 +28,7 @@ $artistas = getArtistas($pdo);
 
 <div class="stats-bar">
   <div class="container">
-    <?= renderArtistStats($artistas) ?>
+    <?= renderArtistStats($pdo, $artistas) ?>
   </div>
 </div>
 

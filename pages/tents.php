@@ -1,8 +1,9 @@
 <?php
 require_once '../includes/db.php';
 require_once '../includes/bll_tents.php';
-$barracas = getBarracas($pdo);
-$mediaGlobal    = getMediaGlobalBarracas($pdo);
+$barracas    = getBarracas($pdo);
+$stats       = getBarracasStats($pdo);
+$mediaGlobal = $stats['media_global'];
 ?>
 <!DOCTYPE html>
 <html lang="pt">
@@ -28,17 +29,17 @@ $mediaGlobal    = getMediaGlobalBarracas($pdo);
   <div class="stats-bar">
     <div class="container">
       <div class="row g-3">
-        <div class="col"><div class="stat-num"><?= count($barracas) ?></div><div class="stat-lbl">Barracas</div></div>
-        <div class="col"><div class="stat-num">7</div><div class="stat-lbl">Noites</div></div>
-        <div class="col"><div class="stat-num">19h</div><div class="stat-lbl">Abertura Mais Cedo</div></div>
-        <div class="col"><div class="stat-num">4h</div><div class="stat-lbl">Encerramento Mais Tarde</div></div>
-        <div class="col-4 col-md-3">
-        <div class="stat-num" style="color:#f0c040">
-          <i class="bi bi-star-fill" style="font-size:0.85em;margin-right:0.15em"></i>
-          <?= $mediaGlobal > 0 ? $mediaGlobal : '—' ?>
+        <div class="col"><div class="stat-num"><?= $stats['total_barracas'] ?></div><div class="stat-lbl">Barracas</div></div>
+        <div class="col"><div class="stat-num"><?= $stats['total_noites'] ?></div><div class="stat-lbl">Noites</div></div>
+        <div class="col"><div class="stat-num"><?= $stats['abertura_fmt'] ?>h</div><div class="stat-lbl">Abertura Mais Cedo</div></div>
+        <div class="col"><div class="stat-num"><?= $stats['encerramento_fmt'] ?>h</div><div class="stat-lbl">Encerramento Mais Tarde</div></div>
+        <div class="col">
+          <div class="stat-num" style="color:#f0c040">
+            <i class="bi bi-star-fill" style="font-size:0.85em;margin-right:0.15em"></i>
+            <?= $mediaGlobal > 0 ? $mediaGlobal : '—' ?>
+          </div>
+          <div class="stat-lbl">Média Global</div>
         </div>
-        <div class="stat-lbl">Média Global</div>
-      </div>
       </div>
     </div>
   </div>

@@ -400,16 +400,18 @@ function renderArtistListAvatar(array $a): string {
 }
 
 /* Gera as estatísticas da listagem de artistas */
-function renderArtistStats(array $artistas): string {
+function renderArtistStats(PDO $pdo, array $artistas): string {
     $total     = count($artistas);
     $paises    = count(array_unique(array_column($artistas, 'country')));
     $portugues = count(array_filter($artistas, fn($a) => $a['country'] === 'Portugal'));
+    $concertos = db_getTotalConcertos($pdo);
+
     return '
     <div class="row g-3">
       <div class="col-6 col-md-3"><div class="stat-num">' . $total     . '</div><div class="stat-lbl">Artistas</div></div>
       <div class="col-6 col-md-3"><div class="stat-num">' . $paises    . '</div><div class="stat-lbl">Países</div></div>
       <div class="col-6 col-md-3"><div class="stat-num">' . $portugues . '</div><div class="stat-lbl">Portugueses</div></div>
-      <div class="col-6 col-md-3"><div class="stat-num">21</div><div class="stat-lbl">Concertos</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num">' . $concertos . '</div><div class="stat-lbl">Concertos</div></div>
     </div>';
 }
 

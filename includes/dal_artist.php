@@ -89,6 +89,14 @@ function db_insertArtistEvent(PDO $pdo, int $eventId, int $artistId): void {
         ->execute([$eventId, $artistId]);
 }
 
+function db_getTotalConcertos(PDO $pdo): int {
+    $stmt = $pdo->query("
+        SELECT COUNT(*) AS total FROM event
+        WHERE event_type_id = 2 AND state = 1
+    ");
+    return (int) $stmt->fetch(PDO::FETCH_ASSOC)['total'];
+}
+
 /* Insere um novo artista */
 function db_createArtist(PDO $pdo, array $data): int {
     $stmt = $pdo->prepare("

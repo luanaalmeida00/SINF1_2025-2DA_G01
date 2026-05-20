@@ -399,4 +399,12 @@ function getTentRating(PDO $pdo, int $tentId): array {
 function getMediaGlobalBarracas(PDO $pdo): float {
     return db_getMediaGlobalBarracas($pdo);
 }
+
+function getBarracasStats(PDO $pdo): array {
+    $stats = db_getBarracasStats($pdo);
+    $stats['abertura_fmt']     = substr($stats['abertura_mais_cedo']       ?? '00:00', 0, 5);
+    $stats['encerramento_fmt'] = substr($stats['encerramento_mais_tarde']  ?? '00:00', 0, 5);
+    return $stats;
+}
+
 ?>

@@ -149,4 +149,21 @@ function db_getMediaGlobalBarracas(PDO $pdo): float {
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
     return (float) ($row['media'] ?? 0);
 }
+
+function db_getBarracasStats(PDO $pdo): array {
+    $stmt = $pdo->query("
+        SELECT
+            (SELECT COUNT(*) FROM tent WHERE state = 1) AS total_barracas,
+            (SELECT COUNT(DISTINCT DATE(date_time)) FROM event WHERE state = 1) AS total_noites,
+            (SELECT MIN(opening_time) FROM tent WHERE state = 1) AS abertura_mais_cedo,
+            (SELECT MAX(closing_time) FROM tent WHERE state = 1) AS encerramento_mais_tarde,
+            ROUND((
+                SELECT AVG(rt.score) FROM rating_tent rt
+                JOIN tent t ON t.id = rt.tent_id
+                WHERE t.state = 1 AND rt.state = 1
+            ), 1) AS media_global
+    ");
+    return $stmt->fetch(PDO::FETCH_ASSOC);
+}
+
 ?>
