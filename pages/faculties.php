@@ -24,17 +24,6 @@ $faculdades = getFaculdades($pdo);
     </div>
   </div>
 
-  <div class="stats-bar">
-    <div class="container">
-      <div class="row g-3">
-        <div class="col-6 col-md-3"><div class="stat-num"><?= count($faculdades) ?></div><div class="stat-lbl">Faculdades</div></div>
-        <div class="col-6 col-md-3"><div class="stat-num">32 000</div><div class="stat-lbl">Alunos</div></div>
-        <div class="col-6 col-md-3"><div class="stat-num"><?= count($faculdades) ?></div><div class="stat-lbl">Barracas</div></div>
-        <div class="col-6 col-md-3"><div class="stat-num">1908</div><div class="stat-lbl">Ano de Fundação da UP</div></div>
-      </div>
-    </div>
-  </div>
-
   <section>
     <div class="container">
       <h2>Faculdades Participantes</h2>

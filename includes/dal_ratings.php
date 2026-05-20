@@ -30,14 +30,15 @@ function db_getAllRatings(PDO $pdo): array {
 function db_getRatingsStats(PDO $pdo): array {
     $stmt = $pdo->query("
         SELECT
-            (SELECT COUNT(*) FROM rating_events) +
-            (SELECT COUNT(*) FROM rating_tent) AS total,
-            (SELECT COUNT(*) FROM rating_events) AS total_eventos,
-            (SELECT COUNT(*) FROM rating_tent)   AS total_barracas,
+            (SELECT COUNT(*) FROM rating_events WHERE state = 1) +
+            (SELECT COUNT(*) FROM rating_tent   WHERE state = 1) AS total,
+            (SELECT COUNT(*) FROM rating_events WHERE state = 1) AS total_eventos,
+            (SELECT COUNT(*) FROM rating_tent   WHERE state = 1) AS total_barracas,
             ROUND((
                 SELECT (SUM(re.score) + SUM(rt.score)) /
                        (COUNT(re.id)  + COUNT(rt.id))
                 FROM rating_events re, rating_tent rt
+                WHERE re.state = 1 AND rt.state = 1
             ), 1) AS media_geral
     ");
     return $stmt->fetch(PDO::FETCH_ASSOC);

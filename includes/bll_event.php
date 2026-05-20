@@ -694,16 +694,13 @@ function renderEventosProgramaCompletoV2(array $porDia): string {
 }
 
 /* Devolve contagens por tipo para a stats bar */
-function getEventsCount(array $eventos): array {
+function getEventsCount(array $eventos, PDO $pdo): array {
     $total      = count($eventos);
     $concertos  = count(array_filter($eventos, fn($e) => str_contains(strtolower($e['tipo']), 'concerto')));
     $cerimonias = count(array_filter($eventos, fn($e) => str_contains(strtolower($e['tipo']), 'cerim')));
     $culturais  = count(array_filter($eventos, fn($e) => str_contains(strtolower($e['tipo']), 'cultural')));
 
-    $comRating   = array_filter($eventos, fn($e) => ($e['avg_rating'] ?? 0) > 0);
-    $mediaGlobal = count($comRating) > 0
-        ? number_format(array_sum(array_column(array_values($comRating), 'avg_rating')) / count($comRating), 1)
-        : '—';
+    $mediaGlobal = db_getGlobalAvgRating($pdo); // <-- só esta linha calcula a média
 
     return compact('total', 'concertos', 'cerimonias', 'culturais', 'mediaGlobal');
 }

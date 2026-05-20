@@ -4,7 +4,7 @@ require_once '../includes/bll_event.php';
 
 $porDia    = getEventosPorDia($pdo);
 $eventos   = getEventos($pdo);
-$contagens = getEventsCount($eventos);
+$contagens = getEventsCount($eventos, $pdo);
 $diasFiltro = getDiasFiltro($porDia);
 
 $htmlPrograma  = renderEventosProgramaCompletoV2($porDia);

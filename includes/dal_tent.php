@@ -16,7 +16,7 @@ function db_getAllTents(PDO $pdo): array {
             COALESCE(ROUND(AVG(rt.score), 1), 0) AS avg_rating
         FROM tent t
         JOIN faculty f ON f.id = t.faculty_id
-        LEFT JOIN rating_tent rt ON rt.tent_id = t.id
+        LEFT JOIN rating_tent rt ON rt.tent_id = t.id AND rt.state = 1
         GROUP BY t.id, t.name, t.location, t.opening_time, t.closing_time, t.image, t.state,
                  f.name, f.acronym, f.color
         ORDER BY f.acronym ASC
@@ -53,7 +53,7 @@ function db_getTentEvents(PDO $pdo, int $tentId): array {
 function db_getTentRating(PDO $pdo, int $tentId): array {
     $stmt = $pdo->prepare("
         SELECT AVG(score) AS media, COUNT(*) AS total
-        FROM rating_tent WHERE tent_id = ?
+        FROM rating_tent WHERE tent_id = ? AND state = 1
     ");
     $stmt->execute([$tentId]);
     return $stmt->fetch(PDO::FETCH_ASSOC);
@@ -130,7 +130,7 @@ function db_getBarracasPublic(PDO $pdo): array {
             COALESCE(ROUND(AVG(rt.score), 1), 0) AS avg_rating
         FROM tent t
         JOIN faculty f ON f.id = t.faculty_id
-        LEFT JOIN rating_tent rt ON rt.tent_id = t.id
+        LEFT JOIN rating_tent rt ON rt.tent_id = t.id AND rt.state = 1
         WHERE t.state = 1
         GROUP BY t.id, t.name, t.location, t.opening_time, t.closing_time, t.image, t.state,
                  f.name, f.acronym, f.color
@@ -144,7 +144,7 @@ function db_getMediaGlobalBarracas(PDO $pdo): float {
         SELECT ROUND(AVG(rt.score), 1) AS media
         FROM rating_tent rt
         JOIN tent t ON t.id = rt.tent_id
-        WHERE t.state = 1
+        WHERE t.state = 1 AND rt.state = 1
     ");
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
     return (float) ($row['media'] ?? 0);

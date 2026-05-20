@@ -32,7 +32,8 @@ function db_getAllEvents(PDO $pdo): array {
                COALESCE(ROUND(AVG(re.score), 1), 0) AS avg_rating
         FROM event e
         JOIN event_type et ON et.id = e.event_type_id
-        LEFT JOIN rating_events re ON re.event_id = e.id
+        LEFT JOIN rating_events re ON re.event_id = e.id AND re.state = 1
+        WHERE e.state = 1
         GROUP BY e.id, e.name, e.date_time, e.location, e.event_type_id, e.state, et.name
         ORDER BY e.date_time ASC
     ");
@@ -46,7 +47,7 @@ function db_getEventos(PDO $pdo): array {
                COALESCE(ROUND(AVG(re.score), 1), 0) AS avg_rating
         FROM event e
         JOIN event_type et ON et.id = e.event_type_id
-        LEFT JOIN rating_events re ON re.event_id = e.id
+        LEFT JOIN rating_events re ON re.event_id = e.id AND re.state = 1
         WHERE e.state = 1
         GROUP BY e.id
         ORDER BY e.date_time
@@ -90,7 +91,7 @@ function db_getEventArtists(PDO $pdo, int $eventId): array {
 function db_getEventRating(PDO $pdo, int $eventId): array {
     $stmt = $pdo->prepare("
         SELECT AVG(score) AS media, COUNT(*) AS total
-        FROM rating_events WHERE event_id = ?
+        FROM rating_events WHERE event_id = ? AND state = 1
     ");
     $stmt->execute([$eventId]);
     return $stmt->fetch(PDO::FETCH_ASSOC);
@@ -151,11 +152,23 @@ function db_getEvents(PDO $pdo): array {
                COALESCE(ROUND(AVG(re.score), 1), 0) AS avg_rating
         FROM event e
         JOIN event_type et ON et.id = e.event_type_id
-        LEFT JOIN rating_events re ON re.event_id = e.id
+        LEFT JOIN rating_events re ON re.event_id = e.id AND re.state = 1
         WHERE e.state = 1
         GROUP BY e.id
         ORDER BY e.date_time
     ");
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+/* Vai buscar a média global de ratings apenas de eventos activos */
+function db_getGlobalAvgRating(PDO $pdo): string {
+    $stmt = $pdo->query("
+        SELECT ROUND(AVG(re.score), 1) AS media
+        FROM rating_events re
+        JOIN event e ON e.id = re.event_id
+        WHERE e.state = 1 AND re.state = 1
+    ");
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    return $row['media'] !== null ? number_format((float)$row['media'], 1) : '—';
 }
 ?>
