@@ -6,9 +6,22 @@ include_once 'dal_user.php';
 function loginUser(string $email, string $password): array|false {
     global $pdo;
     $user = db_getUserByEmail($pdo, $email);
-    if ($user && $password == $user['password']) {
+    if (!$user) return false;
+
+    // Suporte a passwords legadas (texto simples) com migração automática
+    if (password_verify($password, $user['password'])) {
         return $user;
     }
+
+    // Fallback para passwords antigas em texto simples
+    if ($password === $user['password']) {
+        // Migra automaticamente para hash
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+        $pdo->prepare("UPDATE user SET password = ? WHERE id = ?")
+            ->execute([$hash, $user['id']]);
+        return $user;
+    }
+
     return false;
 }
 

@@ -51,15 +51,23 @@ function atualizarPerfil(int $uid, string $nome, string $apelido, string $email,
 /* Altera a palavra-passe — retorna ['ok'|'erro', mensagem] */
 function alterarPassword(int $uid, string $pwAtual, string $pwNova, string $pwConf): array {
     global $pdo;
-    $pwGuardada = db_getUserPassword($pdo, $uid);
+    $hash = db_getUserPassword($pdo, $uid);
 
-    if ($pwAtual !== $pwGuardada) return ['erro', 'Palavra-passe actual incorrecta.'];
-    if (strlen($pwNova) < 8)      return ['erro', 'A nova palavra-passe deve ter pelo menos 8 caracteres.'];
-    if ($pwNova !== $pwConf)      return ['erro', 'As palavras-passe não coincidem.'];
+    if (!password_verify($pwAtual, $hash)) {
+        return ['erro', 'A password atual está incorreta.'];
+    }
+    if ($pwNova !== $pwConf) {
+        return ['erro', 'As novas passwords não coincidem.'];
+    }
+    if (strlen($pwNova) < 6) {
+        return ['erro', 'A nova password deve ter pelo menos 6 caracteres.'];
+    }
 
-    db_updateUserPassword($pdo, $uid, $pwNova);
-    return ['ok', 'Palavra-passe actualizada com sucesso.'];
+    $novoHash = password_hash($pwNova, PASSWORD_DEFAULT);
+    db_updateUserPassword($pdo, $uid, $novoHash);
+    return ['ok', 'Password alterada com sucesso.'];
 }
+
 
 /* Vai buscar a agenda com campos de apresentação pré-calculados */
 function getAgendaUser(int $uid): array {

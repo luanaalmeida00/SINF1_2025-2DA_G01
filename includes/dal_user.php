@@ -8,8 +8,9 @@ function db_getUserByEmail(PDO $pdo, string $email): array|false {
 
 /* Insere um novo utilizador na base de dados */
 function db_createUser(PDO $pdo, string $name, string $email, string $password): void {
+    $hash = password_hash($password, PASSWORD_DEFAULT);
     $stmt = $pdo->prepare("INSERT INTO user (name, email, password, role_id) VALUES (?, ?, ?, 2)");
-    $stmt->execute([$name, $email, $password]);
+    $stmt->execute([$name, $email, $hash]);
 }
 
 /* Vai buscar todos os utilizadores com o seu role */

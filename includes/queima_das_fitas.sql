@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 19, 2026 at 05:32 PM
+-- Generation Time: May 26, 2026 at 07:23 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -357,12 +357,12 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`id`, `name`, `email`, `password`, `role_id`, `faculty_id`, `profile_pic`, `bio`, `state`) VALUES
-(1, 'Admin Geral', 'admin@queima.pt', 'admin123', 1, NULL, 'images/profiles/user_1_1779204373.jpeg', '', 1),
-(2, 'Ana Silva', 'ana@fe.up.pt', 'ana123', 2, 1, 'images/profiles/user_2_1779204428.jpeg', '', 1),
-(3, 'Bruno Costa', 'bruno@fbaup.pt', 'bruno123', 2, 2, 'images/profiles/user_3_1779204472.jpeg', '', 1),
-(4, 'Catarina Lopes', 'cat@fmup.pt', 'catarina123', 2, 3, 'images/profiles/user_4_1779204522.jpeg', '', 1),
-(5, 'Diogo Fernandes', 'diogo@direito.up.pt', 'diogo123', 2, 4, 'images/profiles/user_5_1779204572.jpeg', '', 1),
-(6, 'Erica Santos', 'erica@letras.up.pt', 'erica123', 2, 5, 'images/profiles/user_6_1779204621.jpeg', '', 1);
+(1, 'Admin Geral', 'admin@queima.pt', '$2y$10$VaXWvJOd8DL7Kr7ZGBOTTe0yF9v93ZQW1CUvvLLQIjfbyYn0Ms7JS', 1, NULL, 'images/profiles/user_1_1779204373.jpeg', '', 1),
+(2, 'Ana Silva', 'ana@fe.up.pt', '$2y$10$kZ3TfRiZ/rSk.fBUVc46U.2cC/gxHQwL19mLvol.tj.VcmuE0qSOW', 2, 1, 'images/profiles/user_2_1779204428.jpeg', '', 1),
+(3, 'Bruno Costa', 'bruno@fbaup.pt', '$2y$10$pKVUxHPLPbl29qRBCAdx2O.OLV/jK6CpD3JM1Be5yvXNPMmcDbjQe', 2, 2, 'images/profiles/user_3_1779204472.jpeg', '', 1),
+(4, 'Catarina Lopes', 'cat@fmup.pt', '$2y$10$ImxSeYTatu3CEN1OhlUlhOuOBGoX6FI9bixPC4YOBlKdjwoGMZ23y', 2, 3, 'images/profiles/user_4_1779204522.jpeg', '', 1),
+(5, 'Diogo Fernandes', 'diogo@direito.up.pt', '$2y$10$HSy12GHpWGstF5zBmCHS0.MkiY7W0tShA.znA0STBN/1xg4gQNJ/m', 2, 4, 'images/profiles/user_5_1779204572.jpeg', '', 1),
+(6, 'Erica Santos', 'erica@letras.up.pt', '$2y$10$y46XxccUVPGCf4EBJbYdfOzE4bDmUBeVHCD65R86aXzrL.47Y8BZa', 2, 5, 'images/profiles/user_6_1779204621.jpeg', '', 1);
 
 --
 -- Indexes for dumped tables
@@ -513,7 +513,7 @@ ALTER TABLE `tent`
 -- AUTO_INCREMENT for table `user`
 --
 ALTER TABLE `user`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- Constraints for dumped tables
