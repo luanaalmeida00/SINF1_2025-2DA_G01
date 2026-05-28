@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $acao = $_POST['acao'] ?? '';
     if ($acao === 'perfil') {
         atualizarPerfil($uid, trim($_POST['nome']), trim($_POST['apelido']), trim($_POST['email']), trim($_POST['bio']), $_POST['faculty_id']);
-        $msgPerfil = 'Perfil actualizado com sucesso.';
+        $msgPerfil = 'Perfil atualizado com sucesso.';
     } elseif ($acao === 'password') {
         $msgPw = alterarPassword($uid, $_POST['pw_atual'], $_POST['pw_nova'], $_POST['pw_conf']);
         if ($msgPw[0] === 'ok') {

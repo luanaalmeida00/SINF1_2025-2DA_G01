@@ -573,7 +573,7 @@ function renderTabSeguranca(?array $msgPw, ?string $msgPwGet = null): string {
         <div class="painel">
           <div class="painel-titulo">Alterar Palavra-passe</div>
           <?php if ($msgPwGet === 'ok'): ?>
-          <div class="alerta-sucesso mb-3"><i class="bi bi-check-circle me-1"></i>Palavra-passe actualizada com sucesso.</div>
+          <div class="alerta-sucesso mb-3"><i class="bi bi-check-circle me-1"></i>Palavra-passe atualizada com sucesso.</div>
           <?php elseif ($msgPw): ?>
           <div class="<?= $msgPw[0]==='ok' ? 'alerta-sucesso' : 'alerta-erro' ?> mb-3">
             <?= htmlspecialchars($msgPw[1]) ?>
@@ -582,7 +582,7 @@ function renderTabSeguranca(?array $msgPw, ?string $msgPwGet = null): string {
           <form method="POST">
             <input type="hidden" name="acao" value="password">
             <div class="mb-3">
-              <div class="form-label-q">Palavra-passe actual</div>
+              <div class="form-label-q">Palavra-passe atual</div>
               <input class="form-control-q" type="password" name="pw_atual" placeholder="••••••••" required>
             </div>
             <div class="mb-3">
@@ -595,7 +595,7 @@ function renderTabSeguranca(?array $msgPw, ?string $msgPwGet = null): string {
               <div class="form-label-q">Confirmar nova palavra-passe</div>
               <input class="form-control-q" type="password" name="pw_conf" placeholder="••••••••" required>
             </div>
-            <button type="submit" class="btn-roxo"><i class="bi bi-shield-check me-1"></i>Actualizar Palavra-passe</button>
+            <button type="submit" class="btn-roxo"><i class="bi bi-shield-check me-1"></i>Atualizar Palavra-passe</button>
           </form>
         </div>
       </div>

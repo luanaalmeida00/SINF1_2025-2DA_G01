@@ -3,7 +3,7 @@ include_once 'dal_event.php';
 
 /* Vai buscar todos os eventos para a tabela */
 function getAllEventsForTable(PDO $pdo): array {
-    return db_getAllEvents($pdo);
+    return db_getAllEventsForAdmin($pdo);
 }
 
 /* Vai buscar todos os eventos ordenados por data */

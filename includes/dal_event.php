@@ -171,4 +171,18 @@ function db_getGlobalAvgRating(PDO $pdo): string {
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
     return $row['media'] !== null ? number_format((float)$row['media'], 1) : '—';
 }
+/* Vai buscar todos os eventos para a tabela de gestão (inclui inativos) */
+function db_getAllEventsForAdmin(PDO $pdo): array {
+    $stmt = $pdo->query("
+        SELECT e.id, e.name, e.date_time, e.location, e.event_type_id, e.state,
+               et.name AS type_name,
+               COALESCE(ROUND(AVG(re.score), 1), 0) AS avg_rating
+        FROM event e
+        JOIN event_type et ON et.id = e.event_type_id
+        LEFT JOIN rating_events re ON re.event_id = e.id AND re.state = 1
+        GROUP BY e.id, e.name, e.date_time, e.location, e.event_type_id, e.state, et.name
+        ORDER BY e.date_time ASC
+    ");
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 ?>
