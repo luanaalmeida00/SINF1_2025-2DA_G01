@@ -2,8 +2,8 @@
 include_once 'db.php';
 include_once 'dal_profile.php';
 
-/* Helpers internos */
-function _tipoClasse(string $tipo): string {
+/* helpers internos */
+function _tipoClasse(string $tipo): string { // mapeia tipo de evento para classe CSS
     return match($tipo) {
         'Concerto'            => 'tipo-concerto',
         'Cerimónia Académica' => 'tipo-ceremonia',
@@ -21,11 +21,11 @@ function getPerfilUser(int $uid): array|false {
     global $pdo;
     $user = db_getUserProfile($pdo, $uid);
     if (!$user) return false;
-    $partes            = explode(' ', $user['name'], 2);
+    $partes            = explode(' ', $user['name'], 2); // divide o nome em nome próprio e apelido
     $user['nome_proprio'] = $partes[0] ?? '';
     $user['apelido']      = $partes[1] ?? '';
     $user['iniciais']     = substr(
-        implode('', array_map(fn($w) => strtoupper($w[0]), explode(' ', $user['name']))), 0, 2
+        implode('', array_map(fn($w) => strtoupper($w[0]), explode(' ', $user['name']))), 0, 2 
     );
     return $user;
 }
@@ -108,7 +108,7 @@ function getAlerta48h(array $agenda): array|null {
     $agora = new DateTime();
     foreach ($agenda as $ev) {
         $dt    = new DateTime($ev['date_time']);
-        $diff  = $dt->diff($agora);
+        $diff  = $dt->diff($agora); 
         $horas = $diff->h + ($diff->days * 24);
         if ($horas <= 48 && $dt > $agora) return $ev;
     }

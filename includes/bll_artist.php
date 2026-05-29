@@ -3,12 +3,12 @@ include_once 'dal_artist.php';
 
 /* Vai buscar todos os artistas para a tabela */
 function getAllArtistsForTable(PDO $pdo): array {
-    return db_getAllArtists($pdo);
+    return db_getAllArtists($pdo); 
 }
 
 /* Ativa ou desativa um artista */
 function setArtistState(PDO $pdo, int $id, int $state): void {
-    db_setArtistState($pdo, $id, $state);
+    db_setArtistState($pdo, $id, $state); 
 }
 
 /* Vai buscar um artista pelo id */
@@ -29,8 +29,8 @@ function getAllConcerts(PDO $pdo): array {
 /* Atualiza um artista e os seus eventos associados */
 function updateArtist(PDO $pdo, int $id, array $data): void {
     db_updateArtist($pdo, $id, $data);
-    db_deleteArtistEvents($pdo, $id);
-    foreach ($data['event_ids'] as $eventId) {
+    db_deleteArtistEvents($pdo, $id); 
+    foreach ($data['event_ids'] as $eventId) { 
         db_insertArtistEvent($pdo, $eventId, $id);
     }
 }
@@ -63,7 +63,7 @@ function countryFlag(string $country): string {
 function renderArtistasHome(array $artistas, int $limite = 8): string {
     $colors = getAvatarColors();
     $html   = '<div class="row g-2">';
-    $count  = 0;
+    $count  = 0; 
 
     foreach ($artistas as $a) {
         if ($count >= $limite) break;
@@ -75,7 +75,7 @@ function renderArtistasHome(array $artistas, int $limite = 8): string {
         $flag   = countryFlag($a['country'] ?? '');
         $country  = htmlspecialchars($a['country'] ?? '');
 
-        if (!empty($a['image'])) {
+        if (!empty($a['image'])) { 
             $avatar = '<img src="' . htmlspecialchars(str_replace('\\', '/', $a['image'])) . '"
                             alt="' . $name . '"
                             style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;">';
@@ -94,7 +94,7 @@ function renderArtistasHome(array $artistas, int $limite = 8): string {
             <span class="artista-flag">' . $flag . '</span>
           </a>
         </div>';
-        $count++;
+        $count++; 
     }
 
     $html .= '</div>';

@@ -1,12 +1,12 @@
 <?php
 require_once '../includes/bll_user.php';
 
-$id      = isset($_GET['id']) ? (int)$_GET['id'] : 0;
-$user    = getUserDetail($id);
+$id      = isset($_GET['id']) ? (int)$_GET['id'] : 0; 
+$user    = getUserDetail($id); 
 $agenda  = getUserAgenda($id);
 $ratings = getUserRatings($id);
 
-if (!$user) {
+if (!$user) { 
     include '../includes/header.php';
     echo '<div class="container" style="padding:3rem 0"><p style="color:#aaa">Utilizador não encontrado.</p></div>';
     include '../includes/footer.php';
@@ -39,13 +39,13 @@ if (!$user) {
     </div>
   </div>
 
-  <?= renderUserHero($user) ?>
+  <?= renderUserHero($user) ?> 
 
   <div class="container" style="padding:2rem 0 4rem">
     <div class="row g-4">
       <div class="col-lg-6">
         <h2>Agenda Pessoal</h2>
-        <?= renderUserAgendaSection($agenda) ?>
+        <?= renderUserAgendaSection($agenda) ?> 
       </div>
       <div class="col-lg-6">
         <h2>Avaliações</h2>

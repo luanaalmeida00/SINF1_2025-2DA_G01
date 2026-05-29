@@ -14,8 +14,8 @@ function getEventos(PDO $pdo): array {
 /* Agrupa eventos por dia (uso interno) */
 function agruparEventosPorDia(array $eventos): array {
     $porDia = [];
-    foreach ($eventos as $ev) {
-        $dia = date('Y-m-d', strtotime($ev['date_time']));
+    foreach ($eventos as $ev) { 
+        $dia = date('Y-m-d', strtotime($ev['date_time'])); 
         $porDia[$dia][] = $ev;
     }
     return $porDia;
@@ -109,7 +109,7 @@ function createEvent(PDO $pdo, array $data): int {
 }
 
 /* Vai buscar os dados completos de um evento para a página de detalhe */
-function getEventDetail(PDO $pdo, int $id): array|false {
+function getEventDetail(PDO $pdo, int $id): array|false { 
     $evento = db_getEventById($pdo, $id);
     if (!$evento) return false;
     $badge_class = 'tipo-cultural';

@@ -22,23 +22,23 @@ $eventos  = getEventos($pdo);
 
 <?php include 'includes/header.php'; ?>
 
-  <!-- Secção principal (hero) com o título do festival, botões e imagem -->
+  <!-- secção principal com o título, botões e imagem -->
   <section class="hero">
     <div class="container">
       <div class="row align-items-center">
-        <!-- Coluna da esquerda: texto, botões e estatísticas -->
+        <!-- coluna da esquerda: texto, botões e estatísticas -->
         <div class="col-lg-7" style="width: 50.33333333%;">
           <p style="color:#6a0dad;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.15em">Porto · 3 a 9 de Maio de 2026</p>
           <h1>QUEIMA DAS<br><span>FITAS</span> 2026</h1>
           <p class="mt-3 mb-4">O maior festival académico do norte de Portugal.<br>7 dias de cerimónias, concertos e atividades culturais.</p>
-          <!-- Botões de ação principal -->
+          <!-- botões de ação principal -->
           <div class="d-flex gap-3 flex-wrap">
               <a href="pages/events.php" class="btn-roxo"><i class="bi bi-calendar3 me-2"></i>Ver Programa</a>
               <?php if (empty($_SESSION['user_id'])): ?>
                   <a href="pages/register.php" class="btn-outline-r"><i class="bi bi-person-plus me-2"></i>Registar</a>
               <?php endif; ?>
           </div>
-          <!-- Estatísticas rápidas do festival -->
+          <!-- estatísticas rápidas do festival -->
           <div class="d-flex gap-4 mt-4 flex-wrap">
             <div><span style="font-size:1.5rem;font-weight:bold;color:#6a0dad">21</span><br><small style="color:#666;font-size:0.72rem">EVENTOS</small></div>
             <div><span style="font-size:1.5rem;font-weight:bold;color:#6a0dad">16</span><br><small style="color:#666;font-size:0.72rem">ARTISTAS</small></div>
@@ -46,7 +46,7 @@ $eventos  = getEventos($pdo);
             <div><span style="font-size:1.5rem;font-weight:bold;color:#6a0dad">7</span><br><small style="color:#666;font-size:0.72rem">DIAS</small></div>
           </div>
         </div>
-        <!-- Coluna da direita: imagem do festival (escondida no telemóvel) -->
+        <!-- coluna da direita: imagem do festival (escondida no telemóvel) -->
         <div class="col-lg-5 d-none d-lg-block">
           <img src="images/queima.jpg" alt="Queima das Fitas" style="width:120%;border-radius:8px;object-fit:cover;max-height:380px;">
         </div>
@@ -54,7 +54,7 @@ $eventos  = getEventos($pdo);
     </div>
   </section>
 
-  <!-- Listagem dos próximos eventos com data, local e avaliação -->
+  <!-- listagem dos próximos eventos com data, local e avaliação -->
   <section>
     <div class="container">
       <div class="d-flex justify-content-between align-items-center mb-3">
@@ -65,7 +65,7 @@ $eventos  = getEventos($pdo);
     </div>
   </section>
 
-  <!-- Artistas em destaque no festival -->
+  <!-- artistas em destaque no festival -->
   <section style="background:#161616;border-top:1px solid #222;border-bottom:1px solid #222">
     <div class="container">
       <div class="d-flex justify-content-between align-items-center mb-3">
@@ -76,7 +76,7 @@ $eventos  = getEventos($pdo);
     </div>
   </section>
 
-  <!-- Barracas das faculdades com horários e cores identificativas -->
+  <!-- barracas das faculdades com horários e cores identificativas -->
   <section>
     <div class="container">
       <div class="d-flex justify-content-between align-items-center mb-3">

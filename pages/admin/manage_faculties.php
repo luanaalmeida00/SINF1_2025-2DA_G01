@@ -4,7 +4,7 @@ include '../../includes/bll_faculties.php';
 include '../../includes/bll_admin.php';
 requireAdmin();
 
-handleFacultyState($pdo);
+handleFacultyState($pdo); 
 
 $faculties = getAllFacultiesForTable($pdo);
 
@@ -42,7 +42,7 @@ include '../../includes/header.php';
   <div class="manage-toolbar">
     <div class="manage-search">
       <i class="bi bi-search"></i>
-      <input type="text" placeholder="Pesquisar faculdade..." id="searchInput" oninput="filterTable()">
+      <input type="text" placeholder="Pesquisar faculdade..." id="searchInput" oninput="filterTable()"> 
     </div>
     <div class="manage-filters">
       <select id="filterState" onchange="filterTable()" class="manage-select">
@@ -57,7 +57,7 @@ include '../../includes/header.php';
     <table class="manage-table" id="facultyTable">
       <thead>
         <tr>
-          <th style="width:48px"></th>
+          <th style="width:48px"></th> 
           <th>Sigla</th>
           <th>Nome</th>
           <th>Cor</th>
@@ -80,10 +80,10 @@ include '../../includes/header.php';
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-function filterTable() {
-  const search = document.getElementById('searchInput').value.toLowerCase();
+function filterTable() { 
+  const search = document.getElementById('searchInput').value.toLowerCase(); 
   const state  = document.getElementById('filterState').value;
-  const rows   = document.querySelectorAll('#facultyTable tbody tr');
+  const rows   = document.querySelectorAll('#facultyTable tbody tr'); 
   let visible  = 0;
   rows.forEach(row => {
     const show = row.dataset.name.includes(search)

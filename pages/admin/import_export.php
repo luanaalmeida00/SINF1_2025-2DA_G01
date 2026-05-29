@@ -4,12 +4,12 @@ include '../../includes/bll_import_export.php';
 include '../../includes/bll_admin.php';
 requireAdmin();
 
-isset($_GET['export']) && exportCSV($pdo, $_GET['export']);
+isset($_GET['export']) && exportCSV($pdo, $_GET['export']); 
 
 $resultado    = processarImport($pdo);
-$activeEntity = $_GET['entity'] ?? $_POST['entity'] ?? null;
+$activeEntity = $_GET['entity'] ?? $_POST['entity'] ?? null; 
 $panels       = getPanels();
-$toShow       = getPanelsToShow($panels, $activeEntity);
+$toShow       = getPanelsToShow($panels, $activeEntity); 
 $colClass     = getColClass($toShow);
 
 include '../../includes/header.php';
@@ -54,7 +54,7 @@ include '../../includes/header.php';
 
   <div class="csv-note mt-4">
     <i class="bi bi-info-circle me-2"></i>
-    O import ignora a coluna <code>id</code> — os IDs são gerados automaticamente.
+    O import ignora a coluna <code>id</code> — os IDs são gerados automaticamente. 
     Para eventos, <code>type</code> deve ser o nome exacto (ex: <em>Concerto</em>).
     Para barracas, <code>faculty</code> deve ser a sigla exacta (ex: <em>FEUP</em>).
   </div>

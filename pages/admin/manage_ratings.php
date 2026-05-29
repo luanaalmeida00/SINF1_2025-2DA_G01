@@ -4,10 +4,10 @@ include '../../includes/bll_ratings.php';
 include '../../includes/bll_admin.php';
 requireAdmin();
 
-handleRatingState($pdo);
+handleRatingState($pdo); 
 
 $ratings = getAllRatingsForTable($pdo);
-$stats   = getRatingsStats($pdo);
+$stats   = getRatingsStats($pdo); 
 
 include '../../includes/header.php';
 ?>

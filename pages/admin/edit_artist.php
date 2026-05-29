@@ -4,8 +4,8 @@ include '../../includes/bll_artist.php';~
 include '../../includes/bll_admin.php';
 requireAdmin();
 
-$id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
-validarIdArtista($id);
+$id = isset($_GET['id']) ? (int)$_GET['id'] : 0; // aqui garantimos que o ID é um inteiro válido
+validarIdArtista($id); 
 
 $resultado      = processarEdicaoArtista($pdo, $id);
 $errors         = $resultado['errors'];
@@ -14,7 +14,7 @@ $artista        = $resultado['artista'];
 $artistEventIds = $resultado['artistEventIds'];
 $concerts       = getAllConcerts($pdo);
 
-validarArtista($artista);
+validarArtista($artista); 
 ?>
 <!DOCTYPE html>
 <html lang="pt">
@@ -40,11 +40,11 @@ validarArtista($artista);
       <h2 style="margin:0;">Editar Artista</h2>
     </div>
 
-    <?= renderSucesso($success) ?>
-    <?= renderErros($errors) ?>
+    <?= renderSucesso($success) ?> // render é uma função que retorna o HTML formatado para mensagens de sucesso ou erro
+    <?= renderErros($errors) ?> 
 
     <div class="form-card">
-      <form action="edit_artist.php?id=<?= $id ?>" method="POST" enctype="multipart/form-data">
+      <form action="edit_artist.php?id=<?= $id ?>" method="POST" enctype="multipart/form-data"> 
 
         <div class="row g-3">
 
@@ -69,7 +69,7 @@ validarArtista($artista);
           <div class="col-md-6">
             <label class="form-label">Eventos associados <span style="color:#555">(opcional)</span></label>
             <select name="event_ids[]" class="form-control form-dark" multiple size="4">
-              <?= renderOpcoesConcertos($concerts, $artistEventIds) ?>
+              <?= renderOpcoesConcertos($concerts, $artistEventIds) ?> 
             </select>
             <small style="color:#555;font-size:0.72rem">Ctrl+clique para selecionar vários</small>
           </div>

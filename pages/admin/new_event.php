@@ -32,7 +32,7 @@ $tents  = getAllTents($pdo);
       <h2 style="margin:0;">Novo Evento</h2>
     </div>
 
-    <?= $result['success'] ? renderSucessoCriacaoEvento() : '' ?>
+    <?= $result['success'] ? renderSucessoCriacaoEvento() : '' ?> 
     <?= renderErrosEvento($result['errors']) ?>
 
     <div class="form-card">

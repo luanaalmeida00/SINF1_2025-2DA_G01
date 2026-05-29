@@ -94,7 +94,7 @@ section h2 { font-size: 1.5rem; font-weight: bold; border-left: 4px solid #6a0da
 .barraca-fac { font-size: 0.72rem; color: #888; }
 .barraca-hora { font-size: 0.7rem; color: #6a0dad; }
 
-/* CTA */
+/* call to action - usado para botoes como ver programa */
 .cta { background: #1a1a1a; border-top: 1px solid #333; border-bottom: 1px solid #333; padding: 3rem 0; text-align: center; }
 .cta h2 { border: none; padding: 0; font-size: 1.8rem; }
 .cta h2 span { color: #6a0dad; }
@@ -107,18 +107,18 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
 .footer-link:hover { color: #6a0dad; }
 .footer-copy { font-size: 0.75rem; color: #444; }
 
-/* ── page header ── */
+/* page header */
 .page-header { background:#000; border-bottom:1px solid #333; padding:2.5rem 0 1.75rem; }
 .page-header h1 { font-size:2rem; font-weight:bold; }
 .page-header h1 span { color:#6a0dad; }
 .page-header > .container > p { color:#aaa; font-size:0.88rem; }
 
-/* ── stats bar ── */
+/* stats bar para mostrar estatísticas */
 .stats-bar { background:#161616; border-top:1px solid #222; border-bottom:1px solid #222; padding:1.5rem 0; text-align:center; }
 .stat-num { font-size:1.8rem; font-weight:bold; color:#6a0dad; line-height:1; }
 .stat-lbl { font-size:0.65rem; color:#666; text-transform:uppercase; letter-spacing:0.08em; margin-top:0.15rem; }
 
-/* ── filter bar (events + artists) ── */
+/* filter bar (events + artists) */
 .filtro-bar { background:#161616; border-bottom:1px solid #222; padding:0.85rem 0; }
 .filtro-btn { border:1px solid #333; background:transparent; color:#aaa; padding:0.3rem 0.9rem; border-radius:20px; font-size:0.8rem; cursor:pointer; transition:all 0.2s; }
 .filtro-btn:hover, .filtro-btn.activo { border-color:#6a0dad; background:#6a0dad; color:#fff; }
@@ -126,10 +126,10 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
 .search-input:focus { outline:none; border-color:#6a0dad; }
 .search-input::placeholder { color:#555; }
 
-/* ── info bar (tents) ── */
+/* info bar (tents) */
 .info-bar { background:#161616; border-top:1px solid #222; border-bottom:1px solid #222; padding:1.25rem 0; }
 
-/* ── faculties cards ── */
+/* faculties cards */
 .fac-card { background:#1a1a1a; border:1px solid #2a2a2a; border-radius:6px; overflow:hidden; transition:border-color 0.2s, transform 0.15s; height:100%; }
 .fac-card:hover { border-color:#6a0dad; transform:translateY(-2px); }
 .fac-topo { height:80px; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:1.6rem; letter-spacing:0.05em; }
@@ -140,7 +140,7 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
 .fac-meta i { color:#6a0dad; margin-right:0.3rem; }
 .fac-alunos { font-size:0.72rem; color:#6a0dad; margin-top:0.5rem; border-top:1px solid #2a2a2a; padding-top:0.5rem; }
 
-/* ── tents cards ── */
+/* tents cards */
 .barraca-full-card { background:#1a1a1a; border:1px solid #2a2a2a; border-radius:6px; overflow:hidden; transition:border-color 0.2s, transform 0.15s; height:100%; }
 .barraca-full-card:hover { border-color:#6a0dad; transform:translateY(-2px); }
 .barraca-full-topo { height:80px; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:1.6rem; letter-spacing:0.05em; }
@@ -152,12 +152,12 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
 .btn-detalhes { border:1px solid #6a0dad; color:#6a0dad; background:transparent; border-radius:4px; padding:0.3rem 0.9rem; font-size:0.78rem; text-decoration:none; transition:all 0.2s; display:inline-block; margin-top:0.75rem; }
 .btn-detalhes:hover { background:#6a0dad; color:#fff; }
 
-/* ── events list ── */
+/* events list */
 .dia-header { border-left:4px solid #6a0dad; padding:0.4rem 0.75rem; margin:2rem 0 0.75rem; background:#161616; border-radius:0 4px 4px 0; }
 .dia-header-data { font-size:0.95rem; font-weight:bold; }
 .dia-header-info { font-size:0.72rem; color:#888; }
 
-/* ── lista cards (events + artists) ── */
+/* lista cards (events + artists) */
 .lista-card { background:#1a1a1a; border:1px solid #2a2a2a; border-radius:6px; padding:1.1rem; transition:border-color 0.2s, transform 0.15s; height:100%; }
 .lista-card-flex { display:flex; align-items:center; gap:1rem; }
 .lista-card:hover { border-color:#6a0dad; transform:translateY(-2px); }
@@ -168,10 +168,10 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
 .card-pais { font-size:0.75rem; color:#666; }
 .card-data { font-size:0.72rem; color:#6a0dad; margin-top:0.5rem; }
 
-/* ── artists ── */
+/* artists */
 .avatar { width:48px; height:48px; border-radius:50%; background:#6a0dad; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:0.85rem; flex-shrink:0; }
 
-/* ── shared buttons ── */
+/* shared buttons */
 .btn-ver { border:1px solid #6a0dad; color:#6a0dad; background:transparent; border-radius:4px; padding:0.3rem 0.9rem; font-size:0.78rem; text-decoration:none; transition:all 0.2s; white-space:nowrap; margin-left:auto; }
 .btn-ver:hover { background:#6a0dad; color:#fff; }
 
@@ -225,7 +225,7 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
   box-shadow: 0 0 0 2px rgba(106,13,173,0.25);
 }
 
-/* Breadcrumb admin */
+/* breadcrumb admin para o localizar */
 .admin-breadcrumb {
   background: #0d0d0d;
   border-bottom: 1px solid #2a2a2a;
@@ -249,7 +249,7 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
   border-radius: 3px;
 }
 
-/* Welcome header */
+/* welcome header */
 .dash-welcome {
   display: flex;
   align-items: flex-start;
@@ -262,7 +262,7 @@ footer { background: #000; border-top: 1px solid #222; padding: 2.5rem 0 1.5rem;
 .dash-subtitle { color: #888; font-size: 0.9rem; margin: 0; }
 .dash-date { color: #6a0dad; font-size: 0.82rem; white-space: nowrap; margin-top: 0.4rem; }
 
-/* Stat cards */
+/* stat cards */
 .stat-card {
   background: #1a1a1a;
   border: 1px solid #2a2a2a;
